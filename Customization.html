@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Customization (Tabularium User Manual)</title>
+
+<meta name="description" content="Customization (Tabularium User Manual)">
+<meta name="keywords" content="Customization (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Backends-and-Synchronization.html#Backends-and-Synchronization" rel="next" title="Backends and Synchronization">
+<link href="Menus-and-Key-Bindings.html#Menus-and-Key-Bindings" rel="prev" title="Menus and Key Bindings">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Customization.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Customization (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Customization.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Customization.html" aria-current="page"><span class="pr-num">25</span><span class="pr-title">Customization</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Customization.html#General-Options"><span class="pr-num">25.1</span><span class="pr-title">General Options</span></a></li>
+<li><a href="Customization.html#Display-Options"><span class="pr-num">25.2</span><span class="pr-title">Display Options</span></a></li>
+<li><a href="Customization.html#Entry-Options"><span class="pr-num">25.3</span><span class="pr-title">Entry Options</span></a></li>
+<li><a href="Customization.html#Database-Options"><span class="pr-num">25.4</span><span class="pr-title">Database Options</span></a></li>
+<li><a href="Customization.html#Registry-Options"><span class="pr-num">25.5</span><span class="pr-title">Registry Options</span></a></li>
+<li><a href="Customization.html#Schema-Options"><span class="pr-num">25.6</span><span class="pr-title">Schema Options</span></a></li>
+<li><a href="Customization.html#Export-Options"><span class="pr-num">25.7</span><span class="pr-title">Export Options</span></a></li>
+<li><a href="Customization.html#Undo-Options"><span class="pr-num">25.8</span><span class="pr-title">Undo Options</span></a></li>
+<li><a href="Customization.html#Menu-Options"><span class="pr-num">25.9</span><span class="pr-title">Menu Options</span></a></li>
+<li><a href="Customization.html#Mode-Line-Options"><span class="pr-num">25.10</span><span class="pr-title">Mode Line Options</span></a></li>
+<li><a href="Customization.html#Faces-Palette-Options"><span class="pr-num">25.11</span><span class="pr-title">Faces Palette Options</span></a></li>
+<li><a href="Customization.html#Faces"><span class="pr-num">25.12</span><span class="pr-title">Faces</span></a></li>
+<li><a href="Customization.html#Mode-Line"><span class="pr-num">25.13</span><span class="pr-title">Mode Line</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Customization">
+<h2 class="chapter" id="Customization-1"><span><span class="pr-hnum">25</span> Customization<a class="copiable-link" href="#Customization-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-customization"></a>
+<a class="index-entry-id" id="index-options"></a>
+<a class="index-entry-id" id="index-tabularium_002dcustomize"></a>
+
+<p>The command <code class="code">tabularium-customize</code> opens the Customize interface for the package, whose options are arranged in groups beneath the group <code class="code">tabularium</code>.  This chapter lists every option by group, with its default value.  An option whose default is too long to state is marked so, and its documentation, displayed by <code class="code">describe-variable</code> (default key sequence <kbd class="kbd">C-h v</kbd>), states it.  Settings that belong to a single table (such as its default sort, quick-entry columns, saved views, and highlight rules) are properties of its schema rather than options (<em class="emph">see</em> <a class="ref" href="Schema-Files.html#Schema-Properties">23.2 Schema Properties</a>).
+</p>
+
+<ul class="mini-toc">
+<li><a href="#General-Options">General Options</a></li>
+<li><a href="#Display-Options">Display Options</a></li>
+<li><a href="#Entry-Options">Entry Options</a></li>
+<li><a href="#Database-Options">Database Options</a></li>
+<li><a href="#Registry-Options">Registry Options</a></li>
+<li><a href="#Schema-Options">Schema Options</a></li>
+<li><a href="#Export-Options">Export Options</a></li>
+<li><a href="#Undo-Options">Undo Options</a></li>
+<li><a href="#Menu-Options">Menu Options</a></li>
+<li><a href="#Mode-Line-Options">Mode Line Options</a></li>
+<li><a href="#Faces-Palette-Options">Faces Palette Options</a></li>
+<li><a href="#Faces">Faces</a></li>
+<li><a href="#Mode-Line">Mode Line</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="General-Options">
+<h3 class="section" id="General-Options-1"><span><span class="pr-hnum">25.1</span> General Options<a class="copiable-link" href="#General-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dfk_002ddisplay_002dseparator"></a>
+<a class="index-entry-id" id="index-tabularium_002ddebug"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dsqlite_002dwal_002dmode"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dsqlite_002dcheckpoint_002don_002dclose"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dclose_002don_002dsuspend"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dclose_002don_002dkill"></a>
+<a class="index-entry-id" id="index-tabularium_002dpost_002dfetch_002drow_002dcap-1"></a>
+<a class="index-entry-id" id="index-tabularium_002djoin_002dsymbols"></a>
+<a class="index-entry-id" id="index-tabularium_002djoin_002dsymbols_002dascii"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002ddraft_002dside"></a>
+<a class="index-entry-id" id="index-tabularium_002dheader_002dpersists"></a>
+<a class="index-entry-id" id="index-tabularium_002dzebra_002dstripes_002dcolor"></a>
+<a class="index-entry-id" id="index-tabularium_002dzebra_002dstripes_002dstrength"></a>
+<a class="index-entry-id" id="index-tabularium_002dhighlight_002dprimary_002dkey"></a>
+<a class="index-entry-id" id="index-tabularium_002dzebra_002dstripes"></a>
+
+<div class="float" id="tab_003aoptions_002dgeneral">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-fk-display-separator</code></td><td>&quot; | &quot;</td><td>Separator between the parts of a foreign key column&rsquo;s completion candidate.</td></tr>
+<tr><td><code class="code">tabularium-debug</code></td><td><code class="code">nil</code></td><td>When non-nil, print debug messages for troubleshooting.</td></tr>
+<tr><td><code class="code">tabularium-db-sqlite-wal-mode</code></td><td><code class="code">nil</code></td><td>Whether SQLite databases keep a write-ahead log.</td></tr>
+<tr><td><code class="code">tabularium-db-sqlite-checkpoint-on-close</code></td><td><code class="code">t</code></td><td>Whether to fold the write-ahead log into its file as a database closes.</td></tr>
+<tr><td><code class="code">tabularium-db-close-on-suspend</code></td><td><code class="code">t</code></td><td>Whether to close all connections when Emacs suspends.</td></tr>
+<tr><td><code class="code">tabularium-db-close-on-kill</code></td><td><code class="code">t</code></td><td>Whether to close all connections when Emacs exits.</td></tr>
+<tr><td><code class="code">tabularium-post-fetch-row-cap</code></td><td><code class="code">20000</code></td><td>Maximum rows fetched when a filter or sort runs in Emacs Lisp.</td></tr>
+<tr><td><code class="code">tabularium-join-symbols</code></td><td>(see the variable)</td><td>Symbols naming each join type in a suggested label.</td></tr>
+<tr><td><code class="code">tabularium-join-symbols-ascii</code></td><td>(see the variable)</td><td>Symbols used when the frame cannot display the ones above.</td></tr>
+<tr><td><code class="code">tabularium-schema-draft-side</code></td><td><code class="code">right</code></td><td>Where the schema draft buffer opens: <code class="code">right</code> or <code class="code">below</code>.</td></tr>
+<tr><td><code class="code">tabularium-header-persists</code></td><td><code class="code">t</code></td><td>Whether the column header keeps its color in an unselected window.</td></tr>
+<tr><td><code class="code">tabularium-zebra-stripes-color</code></td><td><code class="code">nil</code></td><td>Background for striped rows, or nil to work one out.</td></tr>
+<tr><td><code class="code">tabularium-zebra-stripes-strength</code></td><td><code class="code">0.10</code></td><td>How far a striped row&rsquo;s background moves, as a fraction.</td></tr>
+<tr><td><code class="code">tabularium-highlight-primary-key</code></td><td><code class="code">nil</code></td><td>Whether to draw the primary-key column in its own face.</td></tr>
+<tr><td><code class="code">tabularium-zebra-stripes</code></td><td><code class="code">nil</code></td><td>Whether to shade alternate rows.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.1: </strong>General options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Display-Options">
+<h3 class="section" id="Display-Options-1"><span><span class="pr-hnum">25.2</span> Display Options<a class="copiable-link" href="#Display-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002ddate_002dformat"></a>
+<a class="index-entry-id" id="index-tabularium_002dtime_002dformat"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatetime_002dformat"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dpage_002dsize"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dsort_002dascending"></a>
+<a class="index-entry-id" id="index-tabularium_002dcase_002dsensitive-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dlabel_002dmax_002dwidth-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dpopup_002dwidth"></a>
+<a class="index-entry-id" id="index-tabularium_002dpivot_002ddecimals"></a>
+<a class="index-entry-id" id="index-tabularium_002dpivot_002dtotal_002dlabel-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dcolumn_002dgap"></a>
+
+<div class="float" id="tab_003aoptions_002ddisplay">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-date-format</code></td><td><code class="code">&quot;%Y-%m-%d&quot;</code></td><td>Format for the entry and display of dates.</td></tr>
+<tr><td><code class="code">tabularium-time-format</code></td><td><code class="code">&quot;%H:%M:%S&quot;</code></td><td>Format for the entry and display of times, and of <code class="code">:default now</code> values.</td></tr>
+<tr><td><code class="code">tabularium-datetime-format</code></td><td><code class="code">&quot;%Y-%m-%d %H:%M:%S&quot;</code></td><td>Format for the entry and display of timestamps, and of <code class="code">:default now</code> values.</td></tr>
+<tr><td><code class="code">tabularium-view-page-size</code></td><td><code class="code">500</code></td><td>Number of rows to display per page in list view.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-ascending</code></td><td><code class="code">nil</code></td><td>Whether to sort list view in ascending order (oldest first).</td></tr>
+<tr><td><code class="code">tabularium-case-sensitive</code></td><td><code class="code">t</code></td><td>When non-nil, replace and mark operations use case-sensitive matching.</td></tr>
+<tr><td><code class="code">tabularium-form-label-max-width</code></td><td><code class="code">32</code></td><td>Widest a column&rsquo;s label may run in a form, in columns.</td></tr>
+<tr><td><code class="code">tabularium-popup-width</code></td><td><code class="code">nil</code></td><td>Columns of text a window Tabularium opens beside another is given.</td></tr>
+<tr><td><code class="code">tabularium-pivot-decimals</code></td><td><code class="code">2</code></td><td>Decimal places a pivot rounds a mean or median to, or nil to leave it.</td></tr>
+<tr><td><code class="code">tabularium-pivot-total-label</code></td><td><code class="code">&quot;T&quot;</code></td><td>What a pivot&rsquo;s total column is called, before its measure.</td></tr>
+<tr><td><code class="code">tabularium-column-gap</code></td><td><code class="code">2</code></td><td>Spaces between the columns of a view.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.2: </strong>Display options.</p></div></div>
+<a class="index-entry-id" id="index-window-placement"></a>
+<a class="index-entry-id" id="index-display_002dbuffer_002dalist"></a>
+<p>The windows that Tabularium opens for its details, lists, and forms are placed by Emacs&rsquo;s own rules for the display of buffers, so that they appear where the user&rsquo;s other buffers do; only the form (<code class="code">tabularium-form-display</code>), the long-text editor (<code class="code">tabularium-long-column-display</code>), and the schema draft (<code class="code">tabularium-schema-draft-side</code>) ask for a side of their own.  A user who would keep the rows of a view in sight, at the cost of some of its columns, may send these buffers to the right through <code class="code">display-buffer-alist</code>, whose entries take precedence over the placement that a command asks for:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-to-list 'display-buffer-alist
+             '(<span class="pr-s">&quot;\\`\\*Tabularium </span><span class="pr-s">\\</span><span class="pr-s">(?:</span><span class="pr-s">Form</span><span class="pr-s">\\</span><span class="pr-s">|</span><span class="pr-s">.* Details</span><span class="pr-s">\\</span><span class="pr-s">|</span><span class="pr-s">.* Rule List</span><span class="pr-s">\\</span><span class="pr-s">)</span><span class="pr-s">\\*\\'&quot;</span>
+               (display-buffer-reuse-window display-buffer-in-direction)
+               (direction . right)
+               (window-width . 0.4)))
+</pre></div>
+
+<p>The entry covers the form, the details buffers, and the lists of filter, highlight, and sort rules.  A window so placed is narrower than the 80 columns in which Tabularium draws these buffers when the frame is narrower than 200 columns, and setting <code class="code">tabularium-popup-width</code> to <code class="code">80</code> widens it to fit them.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Entry-Options">
+<h3 class="section" id="Entry-Options-1"><span><span class="pr-hnum">25.3</span> Entry Options<a class="copiable-link" href="#Entry-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002ddata_002dentry_002dmethod-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002ddisplay-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dshow_002dtype_002dhints"></a>
+<a class="index-entry-id" id="index-tabularium_002dlong_002dcolumn_002dmode-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dlong_002dcolumn_002ddisplay-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dautofill_002dmethod-1"></a>
+
+<div class="float" id="tab_003aoptions_002dentry">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-data-entry-method</code></td><td><code class="code">form</code></td><td>Preferred method for data entry.</td></tr>
+<tr><td><code class="code">tabularium-form-display</code></td><td><code class="code">side</code></td><td>How to display the form buffer.</td></tr>
+<tr><td><code class="code">tabularium-form-show-type-hints</code></td><td><code class="code">nil</code></td><td>Whether the form buffer shows an inline column-type marker.</td></tr>
+<tr><td><code class="code">tabularium-long-column-mode</code></td><td><code class="code">text-mode</code></td><td>Default major mode for editing <code class="code">:long</code> columns.</td></tr>
+<tr><td><code class="code">tabularium-long-column-display</code></td><td><code class="code">side</code></td><td>Where to display the long-column editing buffer.</td></tr>
+<tr><td><code class="code">tabularium-autofill-method</code></td><td><code class="code">recent</code></td><td>How a column whose <code class="code">:autofill</code> names another is filled.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.3: </strong>Entry options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Database-Options">
+<h3 class="section" id="Database-Options-1"><span><span class="pr-hnum">25.4</span> Database Options<a class="copiable-link" href="#Database-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dcache_002dttl"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dname"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dforeign_002dkeys"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dlabels"></a>
+<a class="index-entry-id" id="index-tabularium_002ddefault_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dorder"></a>
+<a class="index-entry-id" id="index-tabularium_002dfollow_002dkey"></a>
+
+<div class="float" id="tab_003aoptions_002ddatabase">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-cache-ttl</code></td><td><code class="code">300</code></td><td>Time-to-live for completion cache in seconds.</td></tr>
+<tr><td><code class="code">tabularium-table-name</code></td><td><code class="code">&quot;data&quot;</code></td><td>Relation name used by a schema that does not declare one.</td></tr>
+<tr><td><code class="code">tabularium-db-foreign-keys</code></td><td><code class="code">t</code></td><td>Whether to enforce foreign key constraints.</td></tr>
+<tr><td><code class="code">tabularium-database-labels</code></td><td><code class="code">nil</code></td><td>Labels of databases, as an alist of (FILE . LABEL).</td></tr>
+<tr><td><code class="code">tabularium-default-table</code></td><td><code class="code">nil</code></td><td>Per-database table to open first, as an alist of (DATABASE-FILE . NAME).</td></tr>
+<tr><td><code class="code">tabularium-table-order</code></td><td><code class="code">nil</code></td><td>Per-database table order, as an alist of (DATABASE-FILE . NAMES).</td></tr>
+<tr><td><code class="code">tabularium-follow-key</code></td><td><code class="code">nil</code></td><td>Per-database column that identifies a row across tables.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.4: </strong>Database options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Registry-Options">
+<h3 class="section" id="Registry-Options-1"><span><span class="pr-hnum">25.5</span> Registry Options<a class="copiable-link" href="#Registry-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dfile-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dmax_002drecent-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dauto_002dregister_002don_002dopen"></a>
+
+<div class="float" id="tab_003aoptions_002dregistry">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-file</code></td><td>(computed)</td><td>File to store the list of known databases, or nil to keep none.</td></tr>
+<tr><td><code class="code">tabularium-registry-max-recent</code></td><td><code class="code">100</code></td><td>Maximum number of databases to track in registry.</td></tr>
+<tr><td><code class="code">tabularium-registry-auto-register-on-open</code></td><td><code class="code">t</code></td><td>Whether to automatically register databases when opened.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.5: </strong>Registry options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Schema-Options">
+<h3 class="section" id="Schema-Options-1"><span><span class="pr-hnum">25.6</span> Schema Options<a class="copiable-link" href="#Schema-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dschemata"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dfile_002dsuffix"></a>
+<a class="index-entry-id" id="index-tabularium_002dpivot_002dmax_002dvalues"></a>
+
+<div class="float" id="tab_003aoptions_002dschema">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-schemata</code></td><td><code class="code">nil</code></td><td>Alist of named schemata for different databases.</td></tr>
+<tr><td><code class="code">tabularium-schema-file-suffix</code></td><td><code class="code">&quot;.schema.el&quot;</code></td><td>Suffix for schema files paired with database files.</td></tr>
+<tr><td><code class="code">tabularium-pivot-max-values</code></td><td><code class="code">24</code></td><td>Most values of an <code class="code">:across</code> column a pivot gives columns to.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.6: </strong>Schema options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Export-Options">
+<h3 class="section" id="Export-Options-1"><span><span class="pr-hnum">25.7</span> Export Options<a class="copiable-link" href="#Export-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dexport_002dformat-1"></a>
+
+<div class="float" id="tab_003aoptions_002dexport">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-export-format</code></td><td><code class="code">tsv</code></td><td>Default export format.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.7: </strong>Export options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Undo-Options">
+<h3 class="section" id="Undo-Options-1"><span><span class="pr-hnum">25.8</span> Undo Options<a class="copiable-link" href="#Undo-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dundo_002dlimit-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dkill_002dring_002dmax-1"></a>
+
+<div class="float" id="tab_003aoptions_002dundo">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-undo-limit</code></td><td><code class="code">100</code></td><td>Maximum number of operations each table keeps to undo.</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-max</code></td><td><code class="code">10</code></td><td>Maximum number of batches in the tabularium kill ring.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.8: </strong>Undo options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Menu-Options">
+<h3 class="section" id="Menu-Options-1"><span><span class="pr-hnum">25.9</span> Menu Options<a class="copiable-link" href="#Menu-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dmenu_002dsystem-1"></a>
+
+<div class="float" id="tab_003aoptions_002dmenu">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-menu-system</code></td><td><code class="code">none</code></td><td>The menu system Tabularium uses, if any.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.9: </strong>Menu options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Mode-Line-Options">
+<h3 class="section" id="Mode-Line-Options-1"><span><span class="pr-hnum">25.10</span> Mode Line Options<a class="copiable-link" href="#Mode-Line-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002duse_002dicon"></a>
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002dicon"></a>
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002dnerd_002dfont_002dicon"></a>
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002dshow_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002dformat"></a>
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002dcontextual"></a>
+
+<div class="float" id="tab_003aoptions_002dmode_002dline">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-modeline-use-icon</code></td><td><code class="code">nil</code></td><td>Whether to use an icon in the modeline segment.</td></tr>
+<tr><td><code class="code">tabularium-modeline-icon</code></td><td><code class="code">nil</code></td><td>Icon string for the modeline when <code class="code">tabularium-modeline-use-icon</code> is t.</td></tr>
+<tr><td><code class="code">tabularium-modeline-nerd-font-icon</code></td><td><code class="code">nil</code></td><td>Nerd Font icon to use when nerd-icons is available.</td></tr>
+<tr><td><code class="code">tabularium-modeline-show-table</code></td><td><code class="code">t</code></td><td>Whether the segment names the current table after the database.</td></tr>
+<tr><td><code class="code">tabularium-modeline-format</code></td><td><code class="code">full</code></td><td>Format of the modeline segment.</td></tr>
+<tr><td><code class="code">tabularium-modeline-contextual</code></td><td><code class="code">nil</code></td><td>Whether the segment is shown only in the buffers of Tabularium.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.10: </strong>Mode line options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Faces-Palette-Options">
+<h3 class="section" id="Faces-Palette-Options-1"><span><span class="pr-hnum">25.11</span> Faces Palette Options<a class="copiable-link" href="#Faces-Palette-Options-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dhighlight_002dfaces-1"></a>
+
+<div class="float" id="tab_003aoptions_002dfaces_002dpalette">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-highlight-faces</code></td><td>(see the variable)</td><td>Palette offered when adding a highlight rule.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.11: </strong>Face palette options.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Faces">
+<h3 class="section" id="Faces-1"><span><span class="pr-hnum">25.12</span> Faces<a class="copiable-link" href="#Faces-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-faces"></a>
+
+<p>Every face of the package belongs to the group <code class="code">tabularium-faces</code> and inherits from a standard face, so that the package follows the current theme without further configuration.  The principal faces are the following.
+</p>
+<div class="float" id="tab_003afaces">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Face</th><th>Purpose</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-list-header</code></td><td>The header line of a view</td></tr>
+<tr><td><code class="code">tabularium-column-header</code></td><td>The column headers of an ordinary table</td></tr>
+<tr><td><code class="code">tabularium-join-header</code></td><td>The header line of a join, in amber</td></tr>
+<tr><td><code class="code">tabularium-pivot-header</code></td><td>The header line of a pivot, in blue</td></tr>
+<tr><td><code class="code">tabularium-primary-key</code></td><td>The primary-key column, when <code class="code">tabularium-highlight-primary-key</code> is non-<code class="code">nil</code></td></tr>
+<tr><td><code class="code">tabularium-marked</code></td><td>Marked rows</td></tr>
+<tr><td><code class="code">tabularium-frozen-row</code></td><td>Frozen rows and their indicator</td></tr>
+<tr><td><code class="code">tabularium-sort-indicator</code></td><td>The arrows of sorted columns</td></tr>
+<tr><td><code class="code">tabularium-sentinel</code></td><td>Sentinels in prompts, such as <samp class="samp">&lt;&lt;ALL&gt;&gt;</samp></td></tr>
+<tr><td><code class="code">tabularium-query-replace</code></td><td>Matches during query replacement</td></tr>
+<tr><td><code class="code">tabularium-form-current-field</code></td><td>The field at point in a form</td></tr>
+<tr><td><code class="code">tabularium-open-indicator</code></td><td>The indicator of the open database or table, in the registry and the table list</td></tr>
+<tr><td><code class="code">tabularium-fk-arrow-forward</code></td><td>The arrow of an outgoing foreign key, in the table list</td></tr>
+<tr><td><code class="code">tabularium-fk-arrow-backward</code></td><td>The arrow of an incoming foreign key, in the table list</td></tr>
+<tr><td><code class="code">tabularium-modeline-filter</code></td><td>The description of the filter in force, in the view&rsquo;s lighter</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 25.12: </strong>Principal faces.</p></div></div>
+<p>The highlight palette consists of the faces <code class="code">tabularium-highlight-bg-COLOR</code>, <code class="code">tabularium-highlight-fg-COLOR</code>, and <code class="code">tabularium-highlight-style-STYLE</code> (<em class="emph">see</em> <a class="ref" href="Highlighting.html#Faces-and-Stacking">13.2 Faces and Stacking</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Mode-Line">
+<h3 class="section" id="Mode-Line-1"><span><span class="pr-hnum">25.13</span> Mode Line<a class="copiable-link" href="#Mode-Line-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-mode-line"></a>
+<a class="index-entry-id" id="index-tabularium_002dmodeline_002dmode"></a>
+
+<p>The module <code class="code">tabularium-modeline</code> adds to the mode line a segment that names the database in use by its label.  When <code class="code">tabularium-modeline-show-table</code> is non-<code class="code">nil</code>, the segment names the current table as well (<em class="emph">e.g.</em>, <samp class="samp">[SQLite | Clinic:Cases]</samp>).  A table that bears the label of its database is not named twice.  The minor mode <code class="code">tabularium-modeline-mode</code> enables the segment in the standard mode line.  The function <code class="code">tabularium-modeline-setup</code> loads doom-modeline, powerline, spaceline, or awesome-tray, and defines the segment for it, and the commentary of the module shows how the segment is added to mood-line, simple-modeline, and telephone-line.  In every case the segment is shown only while the minor mode is enabled.  The options of the Mode Line group above govern its form, and the faces <code class="code">tabularium-modeline-database</code>, <code class="code">tabularium-modeline-table</code>, <code class="code">tabularium-modeline-backend</code>, and <code class="code">tabularium-modeline-bracket</code> its appearance.
+</p>
+<p>The view&rsquo;s own indicator (its <em class="emph">lighter</em>) is separate from the segment and needs no module.  It reads <samp class="samp">Tabularium</samp>, followed by <samp class="samp">[RO]</samp> when the table refuses modification, and then by the description of the filter in force or, when there is none, the name of the saved view in force.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Menus-and-Key-Bindings.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></span></a>
+<a class="pr-pager-next" href="Backends-and-Synchronization.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

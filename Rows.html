@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Rows (Tabularium User Manual)</title>
+
+<meta name="description" content="Rows (Tabularium User Manual)">
+<meta name="keywords" content="Rows (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Columns.html#Columns" rel="next" title="Columns">
+<link href="The-Table-View.html#The-Table-View" rel="prev" title="The Table View">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Rows.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Rows (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Rows.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Rows.html" aria-current="page"><span class="pr-num">8</span><span class="pr-title">Rows</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Rows.html#Methods-of-Entry"><span class="pr-num">8.1</span><span class="pr-title">Methods of Entry</span></a></li>
+<li><a href="Rows.html#The-Form-Buffer"><span class="pr-num">8.2</span><span class="pr-title">The Form Buffer</span></a></li>
+<li><a href="Rows.html#Prompted-and-Quick-Entry"><span class="pr-num">8.3</span><span class="pr-title">Prompted and Quick Entry</span></a></li>
+<li><a href="Rows.html#Editing-Long-Text"><span class="pr-num">8.4</span><span class="pr-title">Editing Long Text</span></a></li>
+<li><a href="Rows.html#Row-Operations-in-the-View"><span class="pr-num">8.5</span><span class="pr-title">Row Operations in the View</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Rows">
+<h2 class="chapter" id="Rows-1"><span><span class="pr-hnum">8</span> Rows<a class="copiable-link" href="#Rows-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-entry"></a>
+<a class="index-entry-id" id="index-editing-rows"></a>
+
+<p>Rows are entered and edited through one of three methods, and they are altered in bulk through commands of the view buffer.  This chapter describes the methods of entry, the form buffer, the editing of long text, and the operations on whole rows.  Undo and redo, which apply to every change, and the kill ring, which holds the rows and columns that are copied or cut, are described in <a class="ref" href="Undo-and-the-Kill-Ring.html#Undo-and-the-Kill-Ring">10 Undo and the Kill Ring</a>.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Methods-of-Entry">Methods of Entry</a></li>
+<li><a href="#The-Form-Buffer">The Form Buffer</a></li>
+<li><a href="#Prompted-and-Quick-Entry">Prompted and Quick Entry</a></li>
+<li><a href="#Editing-Long-Text">Editing Long Text</a></li>
+<li><a href="#Row-Operations-in-the-View">Row Operations in the View</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Methods-of-Entry">
+<h3 class="section" id="Methods-of-Entry-1"><span><span class="pr-hnum">8.1</span> Methods of Entry<a class="copiable-link" href="#Methods-of-Entry-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-methods-of-entry"></a>
+<a class="index-entry-id" id="index-tabularium_002dentry_002dform-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dentry_002dprompt"></a>
+<a class="index-entry-id" id="index-tabularium_002dentry_002dquick"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dedit"></a>
+<a class="index-entry-id" id="index-tabularium_002ddata_002dentry_002dmethod"></a>
+
+<p>Three methods of entry are provided, each by a command of the view buffer and of the command map.
+</p>
+<div class="float" id="tab_003aentry_002dmethods">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-entry-form</code></td><td><kbd class="kbd">N</kbd></td><td>Enter a new row in a form, one column to a line</td></tr>
+<tr><td><code class="code">tabularium-entry-prompt</code></td><td><kbd class="kbd">P</kbd></td><td>Enter a new row by prompting for each column in turn</td></tr>
+<tr><td><code class="code">tabularium-entry-quick</code></td><td><kbd class="kbd">Q</kbd></td><td>Enter a new row by prompting for its quick-entry columns alone</td></tr>
+<tr><td><code class="code">tabularium-view-edit</code></td><td><kbd class="kbd">E</kbd></td><td>Edit the row at point by the method of <code class="code">tabularium-data-entry-method</code></td></tr>
+<tr><td><code class="code">tabularium-view-open-form</code></td><td><kbd class="kbd">RET</kbd></td><td>Edit the row at point in its form</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 8.1: </strong>Methods of entry.  View buffer key bindings listed.</p></div></div>
+<p><em class="emph">Form entry</em> suits careful entry and tables of many columns.  <em class="emph">Prompted entry</em> reads the value of each column in turn in the minibuffer, and suits rapid but thorough entry from the keyboard.  <em class="emph">Quick entry</em> reads only the columns named by the <code class="code">:quick-entry-columns</code> property of the schema, the remaining columns taking their defaults, and suits the expedited entry of many similar rows.
+</p>
+<p>The option <code class="code">tabularium-data-entry-method</code> selects the method by which <code class="code">tabularium-view-edit</code> edits a row: <code class="code">form</code> (default) or <code class="code">prompt</code>; with a prefix argument, the command uses the other method.  With a prefix argument, <code class="code">tabularium-entry-form</code> edits the row at point, or a row read by its identifier, in place of a new row.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="The-Form-Buffer">
+<h3 class="section" id="The-Form-Buffer-1"><span><span class="pr-hnum">8.2</span> The Form Buffer<a class="copiable-link" href="#The-Form-Buffer-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-form"></a>
+<a class="index-entry-id" id="index-form-mode"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002ddisplay"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dlabel_002dmax_002dwidth"></a>
+
+<p>The form buffer displays a single row, one column to a line, for its entry or its editing.  It is opened by the methods of entry (<em class="emph">see</em> <a class="ref" href="#Methods-of-Entry">8.1 Methods of Entry</a>) and by <code class="code">tabularium-view-open-form</code> (default key sequence <kbd class="kbd">RET</kbd> in the view buffer).  One form buffer, <samp class="samp">*Tabularium Form*</samp>, serves every table, and it is reused for each row that it displays.  The option <code class="code">tabularium-form-display</code> places it in a side window (<code class="code">side</code>, default) or in the current window (<code class="code">buffer</code>).  Its title names the table and the row, as described at the end of this section.
+</p>
+<p>Each line of the form holds the label of a column and its value.  The labels are aligned to the width of the longest, up to <code class="code">tabularium-form-label-max-width</code> columns.  A longer label, and a value that exceeds the width of the form, is shortened with an ellipsis.  When <code class="code">tabularium-form-show-type-hints</code> is non-<code class="code">nil</code>, each label is followed by the type of its column.  The choices of a <code class="code">choice</code> column, and the pair of a <code class="code">boolean</code> column, are shown after its value, in a column two places past the widest value of any column so annotated.
+</p>
+<p>A required column is marked <samp class="samp">*</samp> after its label.  A column that a function of <code class="code">tabularium-form-required-field-functions</code> declares required for the current row is marked <samp class="samp">+</samp> (<em class="emph">see</em> <a class="ref" href="Extending-Tabularium.html#Hooks">28.7 Hooks</a>).  A foreign key shows its parent row by the columns that its <code class="code">:display</code> names, joined with <code class="code">tabularium-fk-display-separator</code>, as its completion shows them.  The key itself is shown only when the foreign key names no display column or when no row holds the key.
+</p>
+<a class="anchor" id="fig_003aprocedure_002dform"></a><div class="float" id="figprocedure_002dform">
+<img class="image" src="img/screenshots/procedure-form.png" style="width: 98.4%" alt="The form of a new procedure">
+<div class="caption"><p><strong class="strong">Figure 8.1: </strong>The form of a new procedure opened from the procedures of a case: its order follows the last procedure of the case, and its site and subsite were filled when the procedure was entered.</p></div></div>
+<p>The form shows the essential fields of its row, as a view buffer shows the essential columns of its table.  The fields of the auxiliary columns (<em class="emph">see</em> <a class="ref" href="Columns.html#Column-Visibility">9.1 Column Visibility</a>) are hidden, with one exception: a required field that was empty when the form opened remains shown until the form is closed, since the row cannot be stored without it.  The command <code class="code">tabularium-form-toggle-auxiliary-fields</code> (default key sequence <kbd class="kbd">~</kbd>) shows every field, and then the essential ones again.  The choice holds for the forms that follow, and the hint of the command is absent from a form to which it would add nothing.  The order column of a table ordered by hand is among the auxiliary fields unless it declares otherwise.  Once shown, its value may be edited, which places the row by hand (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a>).
+</p>
+<p>The computed columns of a saved row are shown in their declared order, the auxiliary ones with the auxiliary fields, with the values stored when the form opened.  They are dimmed, and they cannot be edited.  A new row has no computed values until it is stored, and its form shows none.
+</p>
+<p>The assigned key of a saved row is never shown, since Tabularium gives it and the title of the form names the row.  It cannot be edited, emptied, or reset to its default.  The key of a new row is shown, since it may be given (<em class="emph">see</em> <a class="ref" href="Fundamental-Concepts.html#Keys-and-Row-Identifiers">4.4 Keys and Row Identifiers</a>).
+</p>
+<p>The commands of the form buffer are the following.
+</p>
+<a class="index-entry-id" id="index-tabularium_002dform_002dnext_002dfield"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dedit_002dfield"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dsubmit"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dcancel"></a>
+<div class="float" id="tab_003aform_002dcommands">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-form-next-field</code></td><td><kbd class="kbd">TAB</kbd>, <kbd class="kbd">&lt;down&gt;</kbd>, <kbd class="kbd">M-]</kbd>, <kbd class="kbd">C-c C-n</kbd></td><td>Move to the next column</td></tr>
+<tr><td><code class="code">tabularium-form-previous-field</code></td><td><kbd class="kbd">S-TAB</kbd>, <kbd class="kbd">&lt;up&gt;</kbd>, <kbd class="kbd">M-[</kbd>, <kbd class="kbd">C-c C-p</kbd></td><td>Move to the previous column</td></tr>
+<tr><td><code class="code">tabularium-form-edit-field</code></td><td><kbd class="kbd">RET</kbd>, <kbd class="kbd">C-c C-e</kbd></td><td>Edit the current column, then advance</td></tr>
+<tr><td><code class="code">tabularium-form-set-default</code></td><td><kbd class="kbd">=</kbd>, <kbd class="kbd">C-c C-d</kbd></td><td>Set the current column to its default</td></tr>
+<tr><td><code class="code">tabularium-form-clear-field</code></td><td><kbd class="kbd">DEL</kbd>, <kbd class="kbd">x</kbd>, <kbd class="kbd">&lt;delete&gt;</kbd>, <kbd class="kbd">C-c C-r</kbd></td><td>Empty the current column</td></tr>
+<tr><td><code class="code">tabularium-form-clear-and-edit</code></td><td><kbd class="kbd">X</kbd>, <kbd class="kbd">C-c C-x</kbd></td><td>Empty the current column and read a new value</td></tr>
+<tr><td><code class="code">tabularium-form-submit</code></td><td><kbd class="kbd">.</kbd>, <kbd class="kbd">C-c C-c</kbd>, <kbd class="kbd">C-c C-s</kbd>, <kbd class="kbd">C-&lt;return&gt;</kbd>, <kbd class="kbd">C-x C-s</kbd></td><td>Store the row</td></tr>
+<tr><td><code class="code">tabularium-form-cancel</code></td><td><kbd class="kbd">q</kbd>, <kbd class="kbd">C-c C-k</kbd></td><td>Abandon the form</td></tr>
+<tr><td><code class="code">tabularium-form-new</code></td><td><kbd class="kbd">N</kbd></td><td>Store the row and begin a new one</td></tr>
+<tr><td><code class="code">tabularium-form-duplicate</code></td><td><kbd class="kbd">+</kbd></td><td>Store the row and begin a copy of it</td></tr>
+<tr><td><code class="code">tabularium-form-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Begin a new row placed before the row of the form</td></tr>
+<tr><td><code class="code">tabularium-form-delete</code></td><td><kbd class="kbd">D</kbd></td><td>Delete the row being edited</td></tr>
+<tr><td><code class="code">tabularium-form-next-row</code></td><td><kbd class="kbd">M-n</kbd></td><td>Store the row and edit the next one</td></tr>
+<tr><td><code class="code">tabularium-form-previous-row</code></td><td><kbd class="kbd">M-p</kbd></td><td>Store the row and edit the previous one</td></tr>
+<tr><td><code class="code">tabularium-form-goto-view</code></td><td><kbd class="kbd">v</kbd></td><td>Store the row and return to the view</td></tr>
+<tr><td><code class="code">tabularium-form-goto-row</code></td><td><kbd class="kbd">'</kbd></td><td>Center the view on the row, without storing it</td></tr>
+<tr><td><code class="code">tabularium-form-toggle-auxiliary-fields</code></td><td><kbd class="kbd">~</kbd></td><td>Show every field, or the essential ones again</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 8.2: </strong>Commands of the form buffer.  Form buffer key bindings listed.</p></div></div>
+
+<p>Once the row is stored, the view from which the form was opened is refreshed with point on the row.  The rows in sight keep their lines, and a row stored outside them is brought into the window by the least scrolling, on its first or its last line.  Abandoning the form asks for confirmation only when the form has been changed.  The commands <code class="code">tabularium-form-next-row</code> and <code class="code">tabularium-form-previous-row</code> follow the order of the view, filters included, so that a filtered set of rows may be reviewed one after another.  The command <code class="code">tabularium-form-insert</code> is available in a table ordered by hand (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a>).  Undo and redo (<em class="emph">see</em> <a class="ref" href="Undo-and-the-Kill-Ring.html#Undo-and-Redo">10.1 Undo and Redo</a>) work in the form buffer as in the view buffer.
+</p>
+<a class="index-entry-id" id="index-_003adisplay_002dcolumn-property"></a>
+<a class="index-entry-id" id="index-display-column"></a>
+<p>The title of the form names its row by its key (<em class="emph">e.g.</em>, <samp class="samp">Edit #73</samp>).  A schema may instead name a <em class="emph">display column</em> with the property <code class="code">:display-column</code>, in which case the row is named by the label of that column and its value in the row, the <em class="emph">display value</em> (<em class="emph">e.g.</em>, <samp class="samp">Edit No. 51a</samp>).  A computed column may serve, which suits a table whose rows are numbered by a formula rather than by their keys:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted"><span class="pr-b">:display-column</span> 'case_no
+</pre></div>
+
+<p>The same name is used wherever a row is named: in the messages that report a row saved or deleted from the form, and in the listings of rules, as in the rows that limit a rule.  The messages of the form name a field by the label of its column, or by its internal name when the column declares no label.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Prompted-and-Quick-Entry">
+<h3 class="section" id="Prompted-and-Quick-Entry-1"><span><span class="pr-hnum">8.3</span> Prompted and Quick Entry<a class="copiable-link" href="#Prompted-and-Quick-Entry-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-prompted-entry"></a>
+<a class="index-entry-id" id="index-quick-entry"></a>
+
+<p>Prompted entry reads the columns in their schema order, offering for each the completion and default that the form would offer, and validating each value as it is given.  An empty response leaves a column empty, unless the column is required, in which case the prompt is repeated.  Quick entry proceeds in the same manner over the columns of <code class="code">:quick-entry-columns</code> alone.  Computed columns are never prompted for.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Editing-Long-Text">
+<h3 class="section" id="Editing-Long-Text-1"><span><span class="pr-hnum">8.4</span> Editing Long Text<a class="copiable-link" href="#Editing-Long-Text-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-long-text"></a>
+<a class="index-entry-id" id="index-tabularium_002dlong_002dsave"></a>
+<a class="index-entry-id" id="index-tabularium_002dlong_002dcancel"></a>
+<a class="index-entry-id" id="index-tabularium_002dlong_002dcolumn_002dmode"></a>
+<a class="index-entry-id" id="index-tabularium_002dlong_002dcolumn_002ddisplay"></a>
+
+<p>A column with <code class="code">:long t</code> is edited in the long text buffer rather than in the minibuffer.  The buffer is in <code class="code">tabularium-long-edit-mode</code>, derived from <code class="code">text-mode</code> with <code class="code">visual-line-mode</code> and <code class="code">outline-minor-mode</code>, unless the column names another mode with <code class="code">:long-mode</code> or the option <code class="code">tabularium-long-column-mode</code> names one.  The buffer opens beside the form or below it, according to <code class="code">tabularium-long-column-display</code>.  It is named for the labels of the table and the column, or for their internal names where they have none; a column edited again while its buffer holds text not yet saved returns to that text.  The buffer has the following commands.
+</p>
+<div class="float" id="tab_003along_002dtext">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-long-save</code></td><td><kbd class="kbd">C-c C-c</kbd></td><td>Store the text in its column and close the buffer</td></tr>
+<tr><td><code class="code">tabularium-long-cancel</code></td><td><kbd class="kbd">C-c C-k</kbd></td><td>Abandon the text and close the buffer</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 8.3: </strong>Editing long text.  Long text buffer key bindings listed.</p></div></div>
+<a class="anchor" id="fig_003along_002dtext"></a><div class="float" id="figlong_002dtext">
+<img class="image" src="img/screenshots/long-text.png" style="width: 98.4%" alt="A long text column edited in its own buffer">
+<div class="caption"><p><strong class="strong">Figure 8.2: </strong>The note of a case, edited in a buffer of its own in Org mode below the form.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Row-Operations-in-the-View">
+<h3 class="section" id="Row-Operations-in-the-View-1"><span><span class="pr-hnum">8.5</span> Row Operations in the View<a class="copiable-link" href="#Row-Operations-in-the-View-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-row-operations"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dinsert"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dduplicate"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002ddelete"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcopy"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcut"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dpaste"></a>
+
+<p>The following commands of the view buffer act on the marked rows when any are marked, and on the row at point otherwise, except where stated.
+</p>
+<div class="float" id="tab_003arow_002doperations">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-edit</code></td><td><kbd class="kbd">E</kbd></td><td>Edit the row at point (<em class="emph">see</em> <a class="ref" href="#Methods-of-Entry">8.1 Methods of Entry</a>)</td></tr>
+<tr><td><code class="code">tabularium-view-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Insert a new row before the row at point</td></tr>
+<tr><td><code class="code">tabularium-view-duplicate</code></td><td><kbd class="kbd">+</kbd></td><td>Duplicate the rows</td></tr>
+<tr><td><code class="code">tabularium-view-delete</code></td><td><kbd class="kbd">D</kbd></td><td>Delete the rows</td></tr>
+<tr><td><code class="code">tabularium-view-copy</code></td><td><kbd class="kbd">C</kbd></td><td>Copy the rows to the kill ring</td></tr>
+<tr><td><code class="code">tabularium-view-cut</code></td><td><kbd class="kbd">X</kbd></td><td>Copy the rows to the kill ring and delete them</td></tr>
+<tr><td><code class="code">tabularium-view-paste</code></td><td><kbd class="kbd">V</kbd></td><td>Paste the latest batch of the kill ring at point</td></tr>
+<tr><td><code class="code">tabularium-view-paste-append</code></td><td><kbd class="kbd">A</kbd></td><td>Paste the latest batch of the kill ring at the end</td></tr>
+<tr><td><code class="code">tabularium-view-move</code></td><td><kbd class="kbd">M</kbd></td><td>Move the rows to another position</td></tr>
+<tr><td><code class="code">tabularium-view-swap</code></td><td><kbd class="kbd">W</kbd></td><td>Exchange the positions of two rows</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-view</code></td><td><kbd class="kbd">y</kbd></td><td>Display the kill ring (<em class="emph">see</em> <a class="ref" href="Undo-and-the-Kill-Ring.html#Kill-Ring">10.2 Kill Ring</a>)</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 8.4: </strong>Row operations in the view buffer.  View buffer key bindings listed.</p></div></div>
+<p>Inserting at a position, moving, and swapping are available only in a table ordered by hand, and they write its order column alone.  Elsewhere a row stands where its data places it, and these commands refuse before they ask any question.  They are described in <a class="ref" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a>.  No command changes a key.
+</p>
+<p>A row pasted into the table from which it was copied or cut keeps its key when no row holds it.  A row cut and pasted back is thus the row it was.  A copy of a row that remains, and a row from another table, receive new keys.  In a table ordered by hand, <code class="code">tabularium-view-paste</code> places the pasted rows before the row at point and <code class="code">tabularium-view-paste-append</code> after the last row; elsewhere the two place the rows alike, where their data places them.
+</p>
+<p>The deletion of a row to which other rows refer follows the referential action of each foreign key: it is refused under <code class="code">restrict</code>, the default; it deletes the child rows under <code class="code">cascade</code>; and it empties their child keys under <code class="code">set-null</code>.  The action propagates as far as the foreign keys extend, and the confirmation names the rows affected in every table.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="The-Table-View.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">7</span><span class="pr-title">The Table View</span></span></a>
+<a class="pr-pager-next" href="Columns.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">9</span><span class="pr-title">Columns</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

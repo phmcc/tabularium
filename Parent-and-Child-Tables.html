@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Parent and Child Tables (Tabularium User Manual)</title>
+
+<meta name="description" content="Parent and Child Tables (Tabularium User Manual)">
+<meta name="keywords" content="Parent and Child Tables (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Joins.html#Joins" rel="next" title="Joins">
+<link href="Computed-Columns.html#Computed-Columns" rel="prev" title="Computed Columns">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Parent-and-Child-Tables.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Parent and Child Tables (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Parent-and-Child-Tables.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Parent-and-Child-Tables.html" aria-current="page"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Parent-and-Child-Tables.html#Declaring-a-Foreign-Key"><span class="pr-num">18.1</span><span class="pr-title">Declaring a Foreign Key</span></a></li>
+<li><a href="Parent-and-Child-Tables.html#Referential-Actions"><span class="pr-num">18.2</span><span class="pr-title">Referential Actions</span></a></li>
+<li><a href="Parent-and-Child-Tables.html#Composite-Foreign-Keys"><span class="pr-num">18.3</span><span class="pr-title">Composite Foreign Keys</span></a></li>
+<li><a href="Parent-and-Child-Tables.html#Scoped-Foreign-Keys"><span class="pr-num">18.4</span><span class="pr-title">Scoped Foreign Keys</span></a></li>
+<li><a href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children"><span class="pr-num">18.5</span><span class="pr-title">Navigating Between Parents and Children</span></a></li>
+<li><a href="Parent-and-Child-Tables.html#Integrity"><span class="pr-num">18.6</span><span class="pr-title">Integrity</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Parent-and-Child-Tables">
+<h2 class="chapter" id="Parent-and-Child-Tables-1"><span><span class="pr-hnum">18</span> Parent and Child Tables<a class="copiable-link" href="#Parent-and-Child-Tables-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-parent-and-child-tables"></a>
+<a class="index-entry-id" id="index-foreign-keys"></a>
+
+<p>A foreign key relates the rows of one table to the rows of another, as each line of an order relates to the order on which it stands.  This chapter describes the declaration of foreign keys, the actions taken when a parent is deleted, foreign keys over several columns, navigation between parents and children, and the checking of integrity.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Declaring-a-Foreign-Key">Declaring a Foreign Key</a></li>
+<li><a href="#Referential-Actions">Referential Actions</a></li>
+<li><a href="#Composite-Foreign-Keys">Composite Foreign Keys</a></li>
+<li><a href="#Scoped-Foreign-Keys">Scoped Foreign Keys</a></li>
+<li><a href="#Navigating-Between-Parents-and-Children">Navigating Between Parents and Children</a></li>
+<li><a href="#Integrity">Integrity</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Declaring-a-Foreign-Key">
+<h3 class="section" id="Declaring-a-Foreign-Key-1"><span><span class="pr-hnum">18.1</span> Declaring a Foreign Key<a class="copiable-link" href="#Declaring-a-Foreign-Key-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-_003afk-property"></a>
+
+<p>A foreign key is declared with the property <code class="code">:fk</code> on its child key, a column of the child table:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> order_id <span class="pr-b">:type</span> integer <span class="pr-b">:label</span> <span class="pr-s">&quot;Order&quot;</span>
+ <span class="pr-b">:fk</span> (<span class="pr-b">:schema</span> <span class="pr-s">&quot;orders&quot;</span> <span class="pr-b">:on-delete</span> cascade
+      <span class="pr-b">:display</span> (order_no ordered_on customer)))
+</pre></div>
+
+<p>The properties of a foreign key are the following.
+</p>
+<dl class="table">
+<dt><code class="code">:schema</code></dt>
+<dd><p>The internal name of the parent table.
+</p></dd>
+<dt><code class="code">:column</code></dt>
+<dd><p>The column of the parent to which the foreign key refers.  It defaults to the key of the parent, which is almost always intended.
+</p></dd>
+<dt><code class="code">:on-delete</code></dt>
+<dd><p>The referential action, described in the following section.  It defaults to <code class="code">restrict</code>.
+</p></dd>
+<dt><code class="code">:display</code></dt>
+<dd><p>A column of the parent, or a list of columns, shown beside each candidate when the foreign key is entered, so that a parent may be recognized by more than its key.  A column that the parent computes in SQL may be shown.  The parts of a candidate are separated by <code class="code">tabularium-fk-display-separator</code>.
+</p></dd>
+<dt><code class="code">:scope</code></dt>
+<dd><p>A list of columns on which the child row and the parent row must agree (<em class="emph">see</em> <a class="ref" href="#Scoped-Foreign-Keys">18.4 Scoped Foreign Keys</a>).
+</p></dd>
+</dl>
+
+<p>The database enforces foreign keys when <code class="code">tabularium-db-foreign-keys</code> is non-<code class="code">nil</code>, as it is by default.  A foreign key declared on a column that its table already had takes effect when the table is rebuilt with <code class="code">tabularium-table-rebuild</code> (default key sequence <kbd class="kbd">t B</kbd>; <em class="emph">see</em> <a class="ref" href="Schema-Files.html#Rebuilding-Tables">23.12 Rebuilding Tables</a>).  A foreign key column added to a schema later is added with its foreign key.  Until the rebuild, the database cannot refuse rows that violate the foreign key, and such rows may be found and repaired (<em class="emph">see</em> <a class="ref" href="#Integrity">18.6 Integrity</a>).
+</p>
+<p>SQLite indexes the key of a parent but not the column of a child that refers to it.  Each foreign key column is therefore indexed, under the name <samp class="samp">tabularium_fk_TABLE_COLUMN</samp>, so that deleting a parent, cascading, counting children, and opening a detail view do not read the whole child table.  A foreign key column that declares <code class="code">:index nil</code> is not indexed; the indices are described in <a class="ref" href="Schema-Files.html#Indices">23.10 Indices</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Referential-Actions">
+<h3 class="section" id="Referential-Actions-1"><span><span class="pr-hnum">18.2</span> Referential Actions<a class="copiable-link" href="#Referential-Actions-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-referential-actions"></a>
+<a class="index-entry-id" id="index-cascade"></a>
+
+<p>The referential action of a foreign key determines what becomes of the children when their parent is deleted.
+</p>
+<dl class="table">
+<dt><code class="code">restrict</code></dt>
+<dd><p>The deletion is refused while children exist.  This is the default, being the only action that cannot lose data.
+</p></dd>
+<dt><code class="code">cascade</code></dt>
+<dd><p>The children are deleted with the parent, and their own children according to their own foreign keys.
+</p></dd>
+<dt><code class="code">set-null</code></dt>
+<dd><p>The foreign keys of the children are emptied, and the children remain.
+</p></dd>
+<dt><code class="code">no-action</code></dt>
+<dd><p>The database decides at the end of the statement, which for SQLite is equivalent to <code class="code">restrict</code>.
+</p></dd>
+</dl>
+
+<p>A deletion that cascades is recorded as a single change in every table it reaches, and it is undone as one (<em class="emph">see</em> <a class="ref" href="Undo-and-the-Kill-Ring.html#Undo-and-Redo">10.1 Undo and Redo</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Composite-Foreign-Keys">
+<h3 class="section" id="Composite-Foreign-Keys-1"><span><span class="pr-hnum">18.3</span> Composite Foreign Keys<a class="copiable-link" href="#Composite-Foreign-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-composite-foreign-keys"></a>
+
+<p>A foreign key over several columns is declared on one of them, naming all of them with <code class="code">:columns</code> and the columns of the parent with <code class="code">:target</code>.  In a table of grades, for instance, each grade refers to the enrollment of one student in one course:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> student_id <span class="pr-b">:type</span> integer
+ <span class="pr-b">:fk</span> (<span class="pr-b">:schema</span> <span class="pr-s">&quot;enrollments&quot;</span>
+      <span class="pr-b">:columns</span> (student_id course_id)
+      <span class="pr-b">:target</span>  (student_id course_id)))
+</pre></div>
+
+<p>The parent must have a composite key on the same columns, since the database accepts a foreign key only to a key.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Scoped-Foreign-Keys">
+<h3 class="section" id="Scoped-Foreign-Keys-1"><span><span class="pr-hnum">18.4</span> Scoped Foreign Keys<a class="copiable-link" href="#Scoped-Foreign-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-scoped-foreign-keys"></a>
+<a class="index-entry-id" id="index-_003ascope-property"></a>
+
+<p>When a child and its parent both refer to a third table, the foreign key may be restricted to the parent rows that refer to the same row of that table as the child.  In a database of projects, the tables <samp class="samp">tasks</samp> and <samp class="samp">milestones</samp> both refer to <samp class="samp">projects</samp> through <samp class="samp">project_id</samp>, and <samp class="samp">tasks.milestone_id</samp> refers to <samp class="samp">milestones</samp>; a task may meaningfully refer only to a milestone of its own project.  The property <code class="code">:scope</code> of the foreign key names the columns of the child whose values the parent row must match:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> milestone_id <span class="pr-b">:label</span> <span class="pr-s">&quot;Milestone&quot;</span> <span class="pr-b">:type</span> integer
+ <span class="pr-b">:fk</span> (<span class="pr-b">:schema</span> <span class="pr-s">&quot;milestones&quot;</span> <span class="pr-b">:on-delete</span> set-null
+      <span class="pr-b">:display</span> (title due_on)
+      <span class="pr-b">:scope</span> (project_id)))
+</pre></div>
+
+<p>Each element of the list is either a symbol, which names a column present under the same name in both tables, or a cons cell <samp class="samp">(LOCAL . PARENT)</samp>, which pairs a column of the child with a differently named column of the parent.  Several elements combine conjunctively.  A scoped foreign key behaves as follows.
+</p>
+<ol class="enumerate">
+<li> The candidates offered when the foreign key is entered are restricted to the parent rows whose scoped columns equal those of the row being entered.  The candidates are otherwise as for any foreign key.
+</li><li> The command refuses before it prompts when a scoped column of the row is empty, as in <samp class="samp">Column ‘Project’ is empty.  Set it before choosing ‘Milestone’</samp>, and when no parent row matches, as in <samp class="samp">No rows in ‘Milestones’ match ‘Project’ 42</samp>; the columns and the table are named by their labels.  In prompted and quick entry, an optional foreign key that cannot be chosen is passed by with that message, and a required one is refused.
+</li><li> A row that sets the foreign key to a parent row outside its scope is refused, however its value was entered: by completion, by typing, or by import.  The check is made by the package, since SQLite cannot express the constraint without a composite key.  A fill or a replacement passes such a row by, and counts it.
+</li><li> A change to a scoped column of a row whose foreign key is set takes the row out from under the foreign key.  The change is refused unless the foreign key is changed or cleared in the same operation, or the user agrees to clear it when asked.
+</li></ol>
+
+<p>A scope that names a column absent from either table, or columns of different types, is refused when the schema is loaded.  A foreign key without <code class="code">:scope</code> behaves as before.  A row added in a detail view whose foreign key is scoped begins with its scoped columns taken from the parent row, so that a task added among the tasks of a milestone begins in the project of that milestone.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Navigating-Between-Parents-and-Children">
+<h3 class="section" id="Navigating-Between-Parents-and-Children-1"><span><span class="pr-hnum">18.5</span> Navigating Between Parents and Children<a class="copiable-link" href="#Navigating-Between-Parents-and-Children-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-detail-view"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dchildren"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dparent"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dwiden-1"></a>
+
+<p>The following commands move between parent and child tables.
+</p>
+<div class="float" id="tab_003aparent_002dchild">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-children</code></td><td><kbd class="kbd">l</kbd></td><td>Open the rows of a child table that refer to the row at point</td></tr>
+<tr><td><code class="code">tabularium-view-parent</code></td><td><kbd class="kbd">L</kbd></td><td>Return to the parent row, or follow the foreign key at point to its parent</td></tr>
+<tr><td><code class="code">tabularium-view-parents-of-shown</code></td><td><kbd class="kbd">C-u L</kbd></td><td>Open the parents of every row that the filter keeps</td></tr>
+<tr><td><code class="code">tabularium-view-widen</code></td><td><kbd class="kbd">w</kbd></td><td>Remove the filter rule added last, a foreign key rule included</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 18.1: </strong>Navigation between parents and children.  View buffer key bindings listed.</p></div></div>
+<p>In the view of a parent table, <code class="code">tabularium-view-children</code> opens the rows of a child table that refer to the row at point, in a <em class="emph">detail view</em>.  The detail view is the child table under a <em class="emph">foreign key rule</em>, a filter rule that keeps the rows referring to that parent and is marked in the list of rules with the parent table.  The foreign key rule takes the place of any foreign key rule that the child table had, and the other rules of its filter remain.  It is joined to them by <samp class="samp">and</samp>, whatever their connectives, so that it narrows the whole filter.  It has no connective of its own to cycle.  It is removed as any filter rule is, and <code class="code">tabularium-view-widen</code> removes it when it is the rule added last; the rules of a foreign key over several columns are removed together.
+</p>
+<p>A row added in a detail view begins with its foreign key filled, since it belongs to the parent shown.  The command <code class="code">tabularium-view-parent</code> returns to the parent row, and the parent table is found as it was left.  When the view was not opened from a parent row, <code class="code">tabularium-view-parent</code> follows the foreign key of the row at point to its parent row, and it says so when the filter of the parent table hides that row.
+</p>
+<a class="anchor" id="fig_003adetail_002dview"></a><div class="float" id="figdetail_002dview">
+<img class="image" src="img/screenshots/detail-view.png" style="width: 98.4%" alt="A detail view of the procedures of one case">
+<div class="caption"><p><strong class="strong">Figure 18.1: </strong>The procedures of one case in a detail view, opened from the cases; the mode line shows the foreign key rule.</p></div></div>
+<a class="index-entry-id" id="index-tabularium_002dview_002dparents_002dof_002dshown"></a>
+<p>Given a prefix argument, <code class="code">tabularium-view-parent</code> runs <code class="code">tabularium-view-parents-of-shown</code>, which goes up from a set of rows rather than from one.  It narrows the parent table by a foreign key rule to the parents of every row that the filter of the child table keeps, including those beyond the page.  A view of procedures filtered to the robotic ones thus leads to the cases that had a robotic procedure.  The rule tests the column to which the foreign key points against the list of those parents, and is described as <samp class="samp">∈</samp> followed by the list; it takes the place of a foreign key rule of the parent table, and <code class="code">tabularium-view-widen</code> removes it.  A foreign key of several columns cannot be followed in this manner.
+</p>
+<p>When a foreign key is entered in a form, its candidates are the rows of the parent, each shown by its key followed by its display columns.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Integrity">
+<h3 class="section" id="Integrity-1"><span><span class="pr-hnum">18.6</span> Integrity<a class="copiable-link" href="#Integrity-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-integrity"></a>
+<a class="index-entry-id" id="index-orphan-rows"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dcheck_002dintegrity"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002drepair_002dorphans"></a>
+
+<p>Since an assigned key never changes and is never given to another row, a foreign key once made continues to name the row it named (<em class="emph">see</em> <a class="ref" href="Fundamental-Concepts.html#Keys-and-Row-Identifiers">4.4 Keys and Row Identifiers</a>).  A column to which a foreign key refers, which it displays, or by which it is scoped cannot be deleted until the foreign key is changed.  A renamed column is renamed in the foreign keys, sorts, and order columns that name it.
+</p>
+<p>The rows of a table may nevertheless violate a foreign key when the table was created before its foreign key was declared, since the database then had no constraint by which to refuse them.  Such rows are found and repaired with the following commands.
+</p>
+<div class="float" id="tab_003aintegrity">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-table-check-integrity</code></td><td><kbd class="kbd">t o</kbd></td><td>Report the foreign keys that cannot hold, and the orphan rows</td></tr>
+<tr><td><code class="code">tabularium-table-repair-orphans</code></td><td><kbd class="kbd">t O</kbd></td><td>Repair the orphan rows of the current table</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 18.2: </strong>Integrity of foreign keys.  View buffer key bindings listed.</p></div></div>
+<p>An <em class="emph">orphan</em> row is one whose foreign key names a parent that does not exist.  The repair offers, for each foreign key, three remedies: <samp class="samp">Reassign</samp>, which assigns every orphan to one chosen parent; <samp class="samp">Clear</samp>, which empties the foreign key; and <samp class="samp">Delete</samp>, which removes the rows.  The default, <samp class="samp">Skip</samp>, leaves the rows of that foreign key as they are.  The repair may be undone.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Computed-Columns.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></span></a>
+<a class="pr-pager-next" href="Joins.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">19</span><span class="pr-title">Joins</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

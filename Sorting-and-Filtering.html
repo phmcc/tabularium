@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Sorting and Filtering (Tabularium User Manual)</title>
+
+<meta name="description" content="Sorting and Filtering (Tabularium User Manual)">
+<meta name="keywords" content="Sorting and Filtering (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Highlighting.html#Highlighting" rel="next" title="Highlighting">
+<link href="Filling-and-Replacing.html#Filling-and-Replacing" rel="prev" title="Filling and Replacing">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Sorting-and-Filtering.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Sorting and Filtering (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Sorting-and-Filtering.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Sorting-and-Filtering.html" aria-current="page"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Sorting-and-Filtering.html#Sort-Rules"><span class="pr-num">12.1</span><span class="pr-title">Sort Rules</span></a></li>
+<li><a href="Sorting-and-Filtering.html#Default-Order"><span class="pr-num">12.2</span><span class="pr-title">Default Order</span></a></li>
+<li><a href="Sorting-and-Filtering.html#Hand-Order"><span class="pr-num">12.3</span><span class="pr-title">Hand Order</span></a></li>
+<li><a href="Sorting-and-Filtering.html#Filter-Rules"><span class="pr-num">12.4</span><span class="pr-title">Filter Rules</span></a></li>
+<li><a href="Sorting-and-Filtering.html#Row_002fColumn-Rule-Notation"><span class="pr-num">12.5</span><span class="pr-title">Row/Column Rule Notation</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Sorting-and-Filtering">
+<h2 class="chapter" id="Sorting-and-Filtering-1"><span><span class="pr-hnum">12</span> Sorting and Filtering<a class="copiable-link" href="#Sorting-and-Filtering-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-rules"></a>
+<a class="index-entry-id" id="index-sorting"></a>
+<a class="index-entry-id" id="index-filtering"></a>
+
+<p>Sorting and filtering determine which rows a view shows and in what order.  Both are expressed as <em class="emph">rules</em>, which accumulate in a stack.  Highlighting, described in the following chapter, uses the same notion.  The rules of all three kinds may be listed and edited in buffers of their own (<em class="emph">see</em> <a class="ref" href="Rule-Lists.html#Rule-Lists">14 Rule Lists</a>), and the sort and filter rules may be saved with the view (<em class="emph">see</em> <a class="ref" href="Saved-Views.html#Saved-Views">15 Saved Views</a>).
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Sort-Rules">Sort Rules</a></li>
+<li><a href="#Default-Order">Default Order</a></li>
+<li><a href="#Hand-Order">Hand Order</a></li>
+<li><a href="#Filter-Rules">Filter Rules</a></li>
+<li><a href="#Row_002fColumn-Rule-Notation">Row/Column Rule Notation</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Sort-Rules">
+<h3 class="section" id="Sort-Rules-1"><span><span class="pr-hnum">12.1</span> Sort Rules<a class="copiable-link" href="#Sort-Rules-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-sort-rules"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dsort_002dreverse"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dsort_002dadd"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dsort_002dbuffer"></a>
+
+<p>A sort rule names a column and a direction.  The rows are ordered by the first rule, ties are broken by the second, and so on; rows equal under every rule retain the order of their keys.
+</p>
+<div class="float" id="tab_003asort_002drules">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-sort-reverse</code></td><td><kbd class="kbd">s s</kbd></td><td>Add a rule for the column at point, descending first</td></tr>
+<tr><td><code class="code">tabularium-view-sort-index</code></td><td><kbd class="kbd">s `</kbd></td><td>Add a rule for the key, ascending first</td></tr>
+<tr><td><code class="code">tabularium-view-sort-add</code></td><td><kbd class="kbd">s a</kbd></td><td>Add a rule after the existing ones</td></tr>
+<tr><td><code class="code">tabularium-view-sort-cycle</code></td><td><kbd class="kbd">s y</kbd></td><td>Reverse the direction of one rule</td></tr>
+<tr><td><code class="code">tabularium-view-sort-remove</code></td><td><kbd class="kbd">s x</kbd></td><td>Remove one rule, or all of them with <samp class="samp">&lt;&lt;ALL&gt;&gt;</samp></td></tr>
+<tr><td><code class="code">tabularium-view-sort-remove-all</code></td><td><kbd class="kbd">s X</kbd></td><td>Remove every rule</td></tr>
+<tr><td><code class="code">tabularium-view-sort-buffer</code></td><td><kbd class="kbd">s l</kbd></td><td>Display the list of sort rules</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 12.1: </strong>Sort rules.  View buffer key bindings listed.</p></div></div>
+<p>The rule joins those in force rather than replacing them, so that a second column sorts the rows within the first; <code class="code">tabularium-view-sort-remove-all</code> discards every rule.  Repeating <code class="code">tabularium-view-sort-reverse</code> on a column already in the sort reverses its direction and leaves the other rules as they are.  A view without rules of its own is in the default order (<em class="emph">see</em> <a class="ref" href="#Default-Order">12.2 Default Order</a>), and the command on a column of that order reverses that column within it, as though the default order had been entered as rules.  When point is not on a sortable column, the command adds a rule for the key.  The ordinal, which numbers the rows as they are shown, is refused.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Default-Order">
+<h3 class="section" id="Default-Order-1"><span><span class="pr-hnum">12.2</span> Default Order<a class="copiable-link" href="#Default-Order-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-default-order"></a>
+<a class="index-entry-id" id="index-_003adefault_002dsort-property"></a>
+
+<p>Without sort rules, a view orders its rows as the schema declares with <code class="code">:default-sort</code>.  The property takes a list of pairs of a column and a direction:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(tabularium-define-schema <span class="pr-s">&quot;order_lines&quot;</span>
+  ...
+  <span class="pr-b">:default-sort</span> '((order_id . asc) (line_no . asc)))
+</pre></div>
+
+<p>The rows are ordered by the first pair, with ties broken by the second, and so on.  An order by one column may be written as its pair alone, as <code class="code">(order_id . desc)</code>, which is read as a list of that one pair.  A computed column may appear in the list; for instance, <code class="code">(order_date . desc)</code> in a table of order lines orders them by the date of their order, a column computed with <code class="code">parent</code>.  The symbols <code class="code">asc</code> and <code class="code">desc</code> remain as shorthand for ordering by the key alone, and a schema that states neither orders its rows by key in ascending order, or by its order column if it has one.
+</p>
+<p>In every order, the key is appended as the final tie-breaker when the order does not already name it, so that rows equal under every other column keep one order from one refresh to the next.  The headers of the columns of a default order carry their arrows, as those of sort rules do.  Sort rules replace the default order for the buffer in which they are made, and removing every rule restores it.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Hand-Order">
+<h3 class="section" id="Hand-Order-1"><span><span class="pr-hnum">12.3</span> Hand Order<a class="copiable-link" href="#Hand-Order-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-hand-order"></a>
+<a class="index-entry-id" id="index-order-column"></a>
+<a class="index-entry-id" id="index-_003aorder_002dcolumn-property"></a>
+
+<p>Some tables have no natural order in their data, as a ranked list has none.  The schema of such a table names an <em class="emph">order column</em>:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted"><span class="pr-b">:order-column</span> 'rank
+</pre></div>
+
+<p>The order column is an ordinary <code class="code">integer</code> column, by which the table is ordered unless <code class="code">:default-sort</code> states otherwise.  A new row is placed after the last, its order column receiving the largest value present plus ten; the form of a new row shows that value from the start.  A row without an order value (such as a row already present when the order column was declared) is given one when the table is first opened in a session, the rows without a value preceding the others as an ascending order shows them.  The commands that place rows write the order column alone and never a key.
+</p>
+<a class="index-entry-id" id="index-tabularium_002dview_002dinsert-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dmove"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dswap"></a>
+<div class="float" id="tab_003ahand_002dorder">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Open a form for a new row placed before the row at point</td></tr>
+<tr><td><code class="code">tabularium-form-insert</code></td><td><kbd class="kbd">I</kbd><sup class="sup">¶</sup></td><td>Open a form for a new row placed before the row of the form</td></tr>
+<tr><td><code class="code">tabularium-view-move</code></td><td><kbd class="kbd">M</kbd></td><td>Move the row at point, or the marked rows, to a position given by number</td></tr>
+<tr><td><code class="code">tabularium-view-swap</code></td><td><kbd class="kbd">W</kbd></td><td>Exchange the places of two rows</td></tr>
+<tr><td><code class="code">tabularium-view-paste</code></td><td><kbd class="kbd">V</kbd></td><td>Paste the rows of the latest batch of the kill ring before the row at point</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 12.2: </strong>Placement of rows in hand order.  View buffer key bindings listed, except those marked <sup class="sup">¶</sup> (the form buffer).</p></div></div>
+<p>With a prefix argument, <code class="code">tabularium-view-insert</code> places the new row at a position given by number.  The form is titled <samp class="samp">New Row before #N</samp>, and an order value given in it is kept.  The marked rows are moved in their present order, the positions counting the rows in hand order from 1; a position past the last places them at the end.
+</p>
+<p>A row placed between two neighbors receives a value between theirs, since values are assigned in steps of ten.  When no value remains between them, the order column of the table is renumbered in steps of ten, and nothing else is written.  The renumbering is safe because an order column cannot be referred to by a foreign key.  The schema enforces this restriction: a schema that refers to an order column, or whose order column is not a stored <code class="code">integer</code> column distinct from its key, is refused when it is loaded.  A move, an exchange, and an insertion are each undone as one change, renumbering included.
+</p>
+<a class="index-entry-id" id="index-_003aorder_002dwithin-property"></a>
+<p>The rows of a child table are often ordered within their parent rather than as a whole, as the tasks of a project are ordered within the project.  The property <code class="code">:order-within</code> names the columns whose values divide the rows into such groups:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted"><span class="pr-b">:order-column</span> 'rank
+<span class="pr-b">:order-within</span> '(project_id)
+</pre></div>
+
+<p>Each group is then ordered on its own: its order values are assigned, and renumbered, apart from those of every other group.  The columns named by <code class="code">:order-within</code> must be stored columns of the table other than its order column.  Without <code class="code">:default-sort</code>, such a table is ordered by the grouping columns, and then by its order column.
+</p>
+<p>The commands above work within the group of the row at point.  A position given by number counts the rows of that group, and rows of different groups are neither moved nor exchanged together.  A form opened with <code class="code">tabularium-view-insert</code> begins with the values of the grouping columns of the row before which the new row is placed.
+</p>
+<p>A row that arrives in a group without a place of its own is placed after the last row of that group.  This holds for a new row, whose form shows the order value it will receive once the grouping columns are entered, and again whenever they change, until an order value is entered by hand.  It holds for a pasted row of another group, which is placed after the last row of its own group.  It holds as well for a row whose grouping column is changed, in a form, at prompts, or by a fill or a replacement, unless its order value is changed with it.
+</p>
+<p>The order column is auxiliary unless it declares <code class="code">:aux nil</code>: it is hidden in the view until the command <code class="code">tabularium-view-toggle-auxiliary-columns</code> shows it, and in the form until the command <code class="code">tabularium-form-toggle-auxiliary-fields</code> shows it.  The other means of showing and hiding columns are described in <a class="ref" href="Columns.html#Column-Visibility">9.1 Column Visibility</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Filter-Rules">
+<h3 class="section" id="Filter-Rules-1"><span><span class="pr-hnum">12.4</span> Filter Rules<a class="copiable-link" href="#Filter-Rules-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-filter-rules"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dfilter_002dadd"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dfilter_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dfilter_002dremove"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dwiden"></a>
+
+<p>A filter rule is a test applied to the values of chosen columns.  The rules of a view form a stack.  The first rule is the base, and each later rule is joined to the expression before it by a <em class="emph">connective</em>: <samp class="samp">and</samp>, <samp class="samp">or</samp>, <samp class="samp">and not</samp>, or <samp class="samp">or not</samp>.  The connective is asked for when the rule is added.  The stack therefore reads as a Boolean expression evaluated from left to right.
+</p>
+<div class="float" id="tab_003afilter_002drules">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-filter-add</code></td><td><kbd class="kbd">f a</kbd></td><td>Add a rule of a chosen rule type and scope</td></tr>
+<tr><td><code class="code">tabularium-view-filter-at-point</code></td><td><kbd class="kbd">f f</kbd></td><td>Keep the rows whose value equals the value at point</td></tr>
+<tr><td><code class="code">tabularium-view-filter-substring</code></td><td><kbd class="kbd">f s</kbd></td><td>Keep the rows whose value contains a text</td></tr>
+<tr><td><code class="code">tabularium-view-filter-exact</code></td><td><kbd class="kbd">f e</kbd></td><td>Keep the rows whose value equals a value</td></tr>
+<tr><td><code class="code">tabularium-view-filter-numeric</code></td><td><kbd class="kbd">f n</kbd></td><td>Keep the rows whose value satisfies a comparison</td></tr>
+<tr><td><code class="code">tabularium-view-filter-datetime</code></td><td><kbd class="kbd">f t</kbd></td><td>Keep the rows whose date, time, or timestamp satisfies a comparison</td></tr>
+<tr><td><code class="code">tabularium-view-filter-regexp</code></td><td><kbd class="kbd">f r</kbd></td><td>Keep the rows whose value matches a regular expression</td></tr>
+<tr><td><code class="code">tabularium-view-filter-unique</code></td><td><kbd class="kbd">f u</kbd></td><td>Keep the rows whose value occurs exactly once</td></tr>
+<tr><td><code class="code">tabularium-view-filter-duplicates</code></td><td><kbd class="kbd">f d</kbd></td><td>Keep the rows whose value occurs more than once</td></tr>
+<tr><td><code class="code">tabularium-view-filter-column</code></td><td><kbd class="kbd">f c</kbd></td><td>Keep the columns in which some value satisfies a test</td></tr>
+<tr><td><code class="code">tabularium-view-filter-buffer</code></td><td><kbd class="kbd">f l</kbd></td><td>Display the list of filter rules</td></tr>
+<tr><td><code class="code">tabularium-view-filter-cycle-connective</code></td><td><kbd class="kbd">f y</kbd></td><td>Cycle the connective of a rule</td></tr>
+<tr><td><code class="code">tabularium-view-filter-remove</code></td><td><kbd class="kbd">f x</kbd></td><td>Remove one rule, or every rule with <samp class="samp">&lt;&lt;ALL&gt;&gt;</samp></td></tr>
+<tr><td><code class="code">tabularium-view-filter-remove-all</code></td><td><kbd class="kbd">f X</kbd></td><td>Remove every rule</td></tr>
+<tr><td><code class="code">tabularium-view-widen</code></td><td><kbd class="kbd">w</kbd></td><td>Remove the rule added last</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 12.3: </strong>Filter rules.  View buffer key bindings listed.</p></div></div>
+<p>The command <code class="code">tabularium-view-widen</code> <em class="emph">widens</em> the view: it removes the rule added last.  Repeated invocations therefore remove the rules one at a time (the most recent first) until the whole table is shown.
+</p>
+<p>Each rule asks first for its test (its comparison, where its rule type has one, and its operand).  It then asks for the columns in which the test is sought, with a selector that accepts one column, several separated by commas, or <samp class="samp">&lt;&lt;ALL&gt;&gt;</samp>.  A rule over several columns is satisfied when any of them satisfies it.  The numeric comparisons are <code class="code">&gt;</code>, <code class="code">&gt;=</code>, <code class="code">&lt;</code>, <code class="code">&lt;=</code>, <code class="code">=</code>, and <code class="code">!=</code>, and the datetime comparisons are <samp class="samp">before</samp>, <samp class="samp">after</samp>, and <samp class="samp">exact</samp>.  Both also offer intervals, written in the notation of mathematics, for which the two bounds are asked in turn: <samp class="samp">[RANGE]</samp> includes both bounds, <samp class="samp">(RANGE)</samp> excludes both, <samp class="samp">[RANGE)</samp> and <samp class="samp">(RANGE]</samp> include one, and the same four preceded by <samp class="samp">NOT</samp> keep the values outside the interval.  The datetime comparisons apply to date, time, and datetime columns alike, since their ISO forms order chronologically as text.  The operand of a datetime rule may be written in the format of any date, time, or datetime column of the table.  The columns then offered are those that its format suits: a date or a timestamp is compared with the date and datetime columns, and a time with the time columns.
+</p>
+<p><strong class="strong">Example 12.1.</strong>  The view of all expenses for food or transport above 20 is obtained by three rules: an exact rule <samp class="samp">category = Food</samp>; an exact rule <samp class="samp">category = Transport</samp> joined by <samp class="samp">or</samp>; and a numeric rule <samp class="samp">amount &gt; 20</samp> joined by <samp class="samp">and</samp>.  The mode line then reads <samp class="samp">(category = Food) ∨ (category = Transport) ∧ (amount &gt; 20)</samp>, which is evaluated from left to right.
+</p>
+<p><em class="emph">n.b.</em>: A regular-expression filter requires a backend with a regular-expression operator.  SQLite parses the operator but supplies no implementation, and Emacs cannot register one with it; the regular-expression highlight rule, which matches in Emacs, therefore serves in its place.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Row_002fColumn-Rule-Notation">
+<h3 class="section" id="Row_002fColumn-Rule-Notation-1"><span><span class="pr-hnum">12.5</span> Row/Column Rule Notation<a class="copiable-link" href="#Row_002fColumn-Rule-Notation-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-column-rules"></a>
+<a class="index-entry-id" id="index-row-rules"></a>
+
+<p>A filter rule has a <em class="emph">scope</em>.  A row rule, as described above, keeps the rows in which its test holds.  A column rule, added with <code class="code">tabularium-view-filter-column</code> (default key sequence <kbd class="kbd">f c</kbd>), keeps the columns in which its test holds for some cell, and it hides the others.  The test <samp class="samp">any value</samp>, for instance, hides every column that is empty throughout the current view.  Rules of both scopes reside in the same stack and combine under the same connectives.
+</p>
+<p>The listings of rules write columns in braces, by their labels, and rows in square brackets.  A row rule names the columns that it tests (<em class="emph">e.g.</em>, <samp class="samp">{Price} &gt; 20</samp>), and a column rule the columns that it acts upon, <samp class="samp">*</samp> standing for every column (<em class="emph">e.g.</em>, <samp class="samp">{*} &gt; 20</samp>).  When a rule is judged over a subset of rows, the rows precede it in square brackets (<em class="emph">e.g.</em>, <samp class="samp">[5-9]{Notes,Tags}</samp>).  A foreign key rule names its parent row by the parent&rsquo;s display column, and the parent table after an arrow (<em class="emph">e.g.</em>, <samp class="samp">{Case} = 62; ← Cases</samp>).  In a table with a display column the rows are written by their display values, and a row whose display value is blank by <samp class="samp">#</samp> and its key.  The command <code class="code">tabularium-view-filter-add</code> (default key sequence <kbd class="kbd">f a</kbd>) offers both restrictions; <code class="code">tabularium-view-filter-column</code> acts over every row and every column.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Filling-and-Replacing.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></span></a>
+<a class="pr-pager-next" href="Highlighting.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

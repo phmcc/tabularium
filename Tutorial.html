@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Tutorial (Tabularium User Manual)</title>
+
+<meta name="description" content="Tutorial (Tabularium User Manual)">
+<meta name="keywords" content="Tutorial (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Fundamental-Concepts.html#Fundamental-Concepts" rel="next" title="Fundamental Concepts">
+<link href="Installation.html#Installation" rel="prev" title="Installation">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Tutorial.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Tutorial (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Tutorial.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Tutorial.html" aria-current="page"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Tutorial.html#Following-the-Examples"><span class="pr-num">3.1</span><span class="pr-title">Following the Examples</span></a></li>
+<li><a href="Tutorial.html#Entering-Rows"><span class="pr-num">3.2</span><span class="pr-title">Entering Rows</span></a></li>
+<li><a href="Tutorial.html#Viewing-and-Sorting"><span class="pr-num">3.3</span><span class="pr-title">Viewing and Sorting</span></a></li>
+<li><a href="Tutorial.html#Narrowing-the-View"><span class="pr-num">3.4</span><span class="pr-title">Narrowing the View</span></a></li>
+<li><a href="Tutorial.html#Highlighting-and-Totals"><span class="pr-num">3.5</span><span class="pr-title">Highlighting and Totals</span></a></li>
+<li><a href="Tutorial.html#A-Computed-Column"><span class="pr-num">3.6</span><span class="pr-title">A Computed Column</span></a></li>
+<li><a href="Tutorial.html#Exporting-the-Results"><span class="pr-num">3.7</span><span class="pr-title">Exporting the Results</span></a></li>
+<li><a href="Tutorial.html#Creating-a-New-Database"><span class="pr-num">3.8</span><span class="pr-title">Creating a New Database</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Tutorial">
+<h2 class="chapter" id="Tutorial-1"><span><span class="pr-hnum">3</span> Tutorial<a class="copiable-link" href="#Tutorial-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-tutorial"></a>
+<a class="index-entry-id" id="index-first-session"></a>
+
+<p>This chapter conducts a single session.  It introduces the principal facilities informally; each is treated with precision in a later chapter, to which the text refers.  The session assumes that the package has been installed and loaded (<em class="emph">see</em> <a class="ref" href="Installation.html#Installation">2 Installation</a>).
+</p>
+<p>Each section first describes the keys that it introduces, and an example then lists the keys to press, in order, to reach the figure that follows it.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Following-the-Examples">Following the Examples</a></li>
+<li><a href="#Entering-Rows">Entering Rows</a></li>
+<li><a href="#Viewing-and-Sorting">Viewing and Sorting</a></li>
+<li><a href="#Narrowing-the-View">Narrowing the View</a></li>
+<li><a href="#Highlighting-and-Totals">Highlighting and Totals</a></li>
+<li><a href="#A-Computed-Column">A Computed Column</a></li>
+<li><a href="#Exporting-the-Results">Exporting the Results</a></li>
+<li><a href="#Creating-a-New-Database">Creating a New Database</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Following-the-Examples">
+<h3 class="section" id="Following-the-Examples-1"><span><span class="pr-hnum">3.1</span> Following the Examples<a class="copiable-link" href="#Following-the-Examples-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-example-databases_002c-exploring"></a>
+
+<p>The figures of this chapter show Household Expenses, one of two databases built in advance and distributed with the package.  It holds the expenses of some six months, and the session is followed in it, so that each step produces what its figure shows.  The last section closes the examples and creates a new database, in which the same steps serve once a few rows have been entered.
+</p>
+<p>The command <code class="code">tabularium-examples-open</code> closes every open database and sets the user&rsquo;s registry aside.  It then shows a registry of the two examples alone, building them on first use in a directory that it asks for (<samp class="samp">~/tabularium-examples/</samp> by default).
+</p>
+<dl class="table">
+<dt>Household Expenses</dt>
+<dd><p>The database of this chapter.  The computed column Month, the highlight of amounts above 100, and a saved view of the large expenses are already declared in it; the figures show each from the section that introduces it.
+</p></dd>
+<dt>Operations Log</dt>
+<dd><p>A fictitious surgical case log in six related tables, which exercises the facilities of the later chapters: foreign keys and the movement between parents and children (<em class="emph">see</em> <a class="ref" href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children">18.5 Navigating Between Parents and Children</a>), formulae across foreign keys (<em class="emph">see</em> <a class="ref" href="Computed-Columns.html#Formulae-Across-Foreign-Keys">17.6 Formulae Across Foreign Keys</a>), hand order (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a>), autofill (<em class="emph">see</em> <a class="ref" href="Schema-Files.html#Autofill">23.8 Autofill</a>), a join (<em class="emph">see</em> <a class="ref" href="Joins.html#Joins">19 Joins</a>), and a pivot (<em class="emph">see</em> <a class="ref" href="Pivots.html#Pivots">20 Pivots</a>).
+</p></dd>
+</dl>
+
+<p>Each opens from the registry as any database does.  The command <code class="code">tabularium-examples-close</code> closes the examples and restores the user&rsquo;s registry.  The examples remain in their directory as they were left, rows entered or deleted included, and are found so when opened again; a prefix argument to <code class="code">tabularium-examples-open</code> builds them anew.  Neither command alters the user&rsquo;s own databases.  The databases are described further in <a class="ref" href="Installation.html#Example-Databases">2.6 Example Databases</a>, together with the means of recording them in the user&rsquo;s own registry instead.
+</p>
+<p><strong class="strong">Example 3.1.</strong>  To open Household Expenses, type <kbd class="kbd">M-x</kbd> <code class="code">tabularium-examples-open</code> <kbd class="kbd">RET</kbd> and accept the directory offered with <kbd class="kbd">RET</kbd>.  In the registry that follows, place point on Household Expenses and press <kbd class="kbd">RET</kbd>.  The view of its expenses is displayed.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Entering-Rows">
+<h3 class="section" id="Entering-Rows-1"><span><span class="pr-hnum">3.2</span> Entering Rows<a class="copiable-link" href="#Entering-Rows-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-entering-rows"></a>
+<a class="index-entry-id" id="index-tabularium_002dentry_002dform"></a>
+<a class="index-entry-id" id="index-N"></a>
+
+<p>In the view buffer, the key <kbd class="kbd">N</kbd> opens a form for a new row.  Each column occupies one line of the form, and the current column is highlighted.  The key <kbd class="kbd">RET</kbd> edits the value of the current column in the minibuffer, with completion appropriate to its type: the choices of a <code class="code">choice</code> column, previous values of a column that completes historically, and a validated reading of dates.  A value accepted moves the form on to the next column, and the key <kbd class="kbd">TAB</kbd> moves there without editing.  The key <kbd class="kbd">.</kbd> or <kbd class="kbd">C-c C-c</kbd> stores the row.
+</p>
+<p><strong class="strong">Example 3.2.</strong>  To enter a purchase of groceries, press <kbd class="kbd">N</kbd> in the view.  On the Date line, press <kbd class="kbd">RET</kbd>, replace the date offered with <samp class="samp">2026-06-23</samp>, and press <kbd class="kbd">RET</kbd>; the form moves on to Category.  Press <kbd class="kbd">RET</kbd>, and then <kbd class="kbd">TAB</kbd> to list the four declared choices, as in the figure below.  Choose <samp class="samp">Food</samp> with <kbd class="kbd">RET</kbd>, give <samp class="samp">84.20</samp> for Amount in the same way, and press <kbd class="kbd">C-c C-c</kbd>.  The view then shows the new row.
+</p>
+<a class="anchor" id="fig_003aexpenses_002dform"></a><div class="float" id="figexpenses_002dform">
+<img class="image" src="img/screenshots/expenses-form.png" style="width: 98.4%" alt="The form of a new row of household expenses">
+<div class="caption"><p><strong class="strong">Figure 3.1: </strong>The form of a new expense, its category being chosen among the declared choices.</p></div></div>
+<p>A value that violates its column&rsquo;s type or constraints is refused at the prompt, with an explanation, and the prompt is offered again with the rejected value as its initial input.  The methods of entry (and the validation that accompanies them) are described in <a class="ref" href="Rows.html#Rows">8 Rows</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Viewing-and-Sorting">
+<h3 class="section" id="Viewing-and-Sorting-1"><span><span class="pr-hnum">3.3</span> Viewing and Sorting<a class="copiable-link" href="#Viewing-and-Sorting-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-sorting_002c-introduction"></a>
+<a class="index-entry-id" id="index-s-s"></a>
+
+<p>The view may be ordered by any column.  The key sequence <kbd class="kbd">s s</kbd> sorts the rows by the column at point, descending; repeating it reverses the direction.  The header of the sorted column carries an arrow that indicates the direction.  The key <kbd class="kbd">RET</kbd> on a row displays it in full, which is useful when a value is wider than its column, and the key <kbd class="kbd">/</kbd> finds a row by fuzzy matching against its contents.
+</p>
+<p><strong class="strong">Example 3.3.</strong>  To order the expenses by amount, move point to the Amount column, with <kbd class="kbd">TAB</kbd> or with <kbd class="kbd">' c</kbd> <samp class="samp">Amount</samp> <kbd class="kbd">RET</kbd>, and press <kbd class="kbd">s s</kbd>.  Press <kbd class="kbd">{</kbd> to return to the first row, which now holds the largest expense.
+</p>
+<a class="anchor" id="fig_003aexpenses_002dsorted"></a><div class="float" id="figexpenses_002dsorted">
+<img class="image" src="img/screenshots/expenses-sorted.png" style="width: 98.4%" alt="The view of household expenses sorted by amount">
+<div class="caption"><p><strong class="strong">Figure 3.2: </strong>The expenses, sorted by amount in descending order; the arrow in the header of the amount column shows the direction.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Narrowing-the-View">
+<h3 class="section" id="Narrowing-the-View-1"><span><span class="pr-hnum">3.4</span> Narrowing the View<a class="copiable-link" href="#Narrowing-the-View-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-filtering_002c-introduction"></a>
+<a class="index-entry-id" id="index-f-f"></a>
+
+<p>The key sequence <kbd class="kbd">f f</kbd> restricts the view to the rows whose value in the current column equals the value at point, and <kbd class="kbd">f n</kbd> to the rows whose value in a column satisfies a numeric comparison.  A second filter combines with the first under a connective chosen at the prompt, so that the view may be described as, for instance, the expenses for food whose amount exceeds 50.  The mode line summarizes the active filters, and the key sequence <kbd class="kbd">f X</kbd> removes them all.
+</p>
+<p><strong class="strong">Example 3.4.</strong>  To display the expenses for food that exceed 50, place point on a <samp class="samp">Food</samp> cell of the Category column and press <kbd class="kbd">f f</kbd>, accepting <samp class="samp">match</samp> at the prompt <samp class="samp">Match:</samp>.  Then press <kbd class="kbd">f n</kbd>; give the operator <code class="code">&gt;</code>, the value <samp class="samp">50</samp>, and the column <samp class="samp">Amount</samp> at its prompts; and choose <samp class="samp">and</samp> when a connective is asked for.
+</p>
+<a class="anchor" id="fig_003aexpenses_002dfiltered"></a><div class="float" id="figexpenses_002dfiltered">
+<img class="image" src="img/screenshots/expenses-filtered.png" style="width: 98.4%" alt="The view of household expenses filtered to food above 50">
+<div class="caption"><p><strong class="strong">Figure 3.3: </strong>The expenses for food above 50, as obtained in Example 3.4; the mode line summarizes the filter.</p></div></div>
+<p>Filters, sort orders, and the set of visible columns together constitute the state of a view, and that state may be saved under a name in the schema file with <kbd class="kbd">v .</kbd>.  The subject is treated in <a class="ref" href="Sorting-and-Filtering.html#Sorting-and-Filtering">12 Sorting and Filtering</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Highlighting-and-Totals">
+<h3 class="section" id="Highlighting-and-Totals-1"><span><span class="pr-hnum">3.5</span> Highlighting and Totals<a class="copiable-link" href="#Highlighting-and-Totals-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-highlighting_002c-introduction"></a>
+<a class="index-entry-id" id="index-aggregation_002c-introduction"></a>
+
+<p>The key sequence <kbd class="kbd">h n</kbd> highlights the cells that satisfy a numeric comparison, whether or not the view is filtered.  Highlights stack: a second rule may add a foreground color or a bold weight to the same cells.  The key sequence <kbd class="kbd">% s</kbd> reports the sum of a numeric column over the whole table, and <kbd class="kbd">% S</kbd> over the rows currently visible.
+</p>
+<p><strong class="strong">Example 3.5.</strong>  With the filter of Example 3.4 still in place, press <kbd class="kbd">h n</kbd>; give the operator <code class="code">&gt;</code>, the value <samp class="samp">100</samp>, and the column <samp class="samp">Amount</samp>; and choose the face <samp class="samp">bg: Red</samp>.  (Household Expenses declares this rule already, so the step may be skipped there; in a database of one&rsquo;s own, it creates the rule.)  Then, with point on the Amount column, press <kbd class="kbd">% S</kbd> and <kbd class="kbd">RET</kbd>.  The echo area reports the total of the larger food expenses.
+</p>
+<a class="anchor" id="fig_003aexpenses_002dhighlighted"></a><div class="float" id="figexpenses_002dhighlighted">
+<img class="image" src="img/screenshots/expenses-highlighted.png" style="width: 98.4%" alt="The view of household expenses with large amounts highlighted">
+<div class="caption"><p><strong class="strong">Figure 3.4: </strong>The amounts above 100 highlighted in red, and the sum of the amounts shown reported in the echo area.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="A-Computed-Column">
+<h3 class="section" id="A-Computed-Column-1"><span><span class="pr-hnum">3.6</span> A Computed Column<a class="copiable-link" href="#A-Computed-Column-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-computed-column_002c-introduction"></a>
+
+<p>A column may be computed from others rather than entered.  The key sequence <kbd class="kbd">. .</kbd> visits the schema file, in which a computed column is declared with its formula, and <kbd class="kbd">. =</kbd> loads the schema file again once it is saved.  The column may then be sorted, filtered, and highlighted like any other.  A formula that has an SQL form, as the one below does, is evaluated by the database.  The formula language is defined in <a class="ref" href="Computed-Columns.html#Computed-Columns">17 Computed Columns</a>.
+</p>
+<p><strong class="strong">Example 3.6.</strong>  To show the month of each expense, press <kbd class="kbd">. .</kbd>, add the following column to the list of columns of the table, and save the file with <kbd class="kbd">C-x C-s</kbd>.  Return to the view and press <kbd class="kbd">. =</kbd>.  The view shows for each row the year and month of its date (<em class="emph">e.g.</em>, <samp class="samp">2026-03</samp>).  Household Expenses declares the column already, so the example is only read there.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> month <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Month&quot;</span> <span class="pr-b">:width</span> 8
+ <span class="pr-b">:computed</span> (tabularium-compute (substr date 1 7)))
+</pre></div>
+
+<a class="anchor" id="fig_003aexpenses_002dmonth"></a><div class="float" id="figexpenses_002dmonth">
+<img class="image" src="img/screenshots/expenses-month.png" style="width: 98.4%" alt="The view of household expenses with a computed month column">
+<div class="caption"><p><strong class="strong">Figure 3.5: </strong>The computed column Month, beside the date from which it is computed.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Exporting-the-Results">
+<h3 class="section" id="Exporting-the-Results-1"><span><span class="pr-hnum">3.7</span> Exporting the Results<a class="copiable-link" href="#Exporting-the-Results-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-exporting_002c-introduction"></a>
+<a class="index-entry-id" id="index-e-e"></a>
+
+<p>The key sequence <kbd class="kbd">e e</kbd> exports the marked rows, or the whole table when no row is marked, to a tab-separated or comma-separated file.  The key sequence <kbd class="kbd">e v</kbd> exports exactly what the view shows: its visible columns, its filtered and sorted rows, and no more.  Tab-separated files are recommended for version control, since their lines differ only where the data differ.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Creating-a-New-Database">
+<h3 class="section" id="Creating-a-New-Database-1"><span><span class="pr-hnum">3.8</span> Creating a New Database<a class="copiable-link" href="#Creating-a-New-Database-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-database-creation"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dcreate"></a>
+
+<p>The examples are left with <code class="code">tabularium-examples-close</code>, which closes them and restores the user&rsquo;s own registry; the examples remain in their directory, to be opened again as they were left.  A new database is then created from the registry, which <code class="code">tabularium-registry</code> displays, with the key <kbd class="kbd">C</kbd>.  The command asks, in order, for a label, a file, and a method by which the columns are to be given.  Household Expenses itself was created in this manner.
+</p>
+<p><strong class="strong">Example 3.7.</strong>  The following exchange closes the examples and creates a log of runs, a subject that neither example covers.  The default offered at the label prompt is <samp class="samp">New Database</samp>; the default offered at the file prompt is a file name derived from the label.
+</p>
+<div class="example">
+<pre class="example-preformatted">M-x tabularium-examples-close RET
+M-x tabularium-registry RET
+C
+Database label [New Database]: Running Log RET
+Database file: ~/Documents/running_log.db RET
+Columns: Shorthand RET
+Columns [name:type:flags, comma-separated]:
+  date:date:req, route:text:hist, distance:number:req:dec=2,
+  minutes:integer, effort:choice:Easy|Steady|Hard RET
+</pre></div>
+
+<p>The shorthand line declares five columns.  The column <samp class="samp">date</samp> holds a date and must be filled; <samp class="samp">route</samp> holds free text, and its completion offers the routes entered previously, most frequent first; <samp class="samp">distance</samp> holds a number, is required, and is displayed with two decimal places; <samp class="samp">minutes</samp> holds a whole number; and <samp class="samp">effort</samp> accepts one of three values.  The shorthand language is defined in <a class="ref" href="Creating-Databases-and-Tables.html#Creation-from-a-Shorthand-Specification">6.2 Creation from a Shorthand Specification</a>.
+</p>
+<p>Because no column was declared as the key, the command adds one (<samp class="samp">row_id</samp>), which identifies the rows.  The view does not show it, and it numbers the rows in a column of its own, labeled <samp class="samp">#</samp>, instead.  The command then writes two files, <samp class="samp">running_log.db</samp> and <samp class="samp">running_log.schema.el</samp>, records the database in the registry, opens it, and offers to visit the schema file.  The view of the new table begins empty.  Rows are entered with <kbd class="kbd">N</kbd>, as in Example 3.2, and columns added with <kbd class="kbd">c N</kbd>; the steps of the earlier sections then apply to it unchanged.  For instance, a computed column of the pace in minutes per unit of distance follows the pattern of Example 3.6.
+</p>
+<p>The session is ended by closing the database, either with <code class="code">tabularium-database-close</code> or by quitting Emacs; every change has already been written to the database file as it was made.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Installation.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">2</span><span class="pr-title">Installation</span></span></a>
+<a class="pr-pager-next" href="Fundamental-Concepts.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

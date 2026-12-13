@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Extending Tabularium (Tabularium User Manual)</title>
+
+<meta name="description" content="Extending Tabularium (Tabularium User Manual)">
+<meta name="keywords" content="Extending Tabularium (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Key-Binding-Reference.html#Key-Binding-Reference" rel="next" title="Key Binding Reference">
+<link href="Troubleshooting.html#Troubleshooting" rel="prev" title="Troubleshooting">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Extending-Tabularium.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Extending Tabularium (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Extending-Tabularium.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Extending-Tabularium.html" aria-current="page"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Extending-Tabularium.html#Interface-Stability"><span class="pr-num">28.1</span><span class="pr-title">Interface Stability</span></a></li>
+<li><a href="Extending-Tabularium.html#Schemata"><span class="pr-num">28.2</span><span class="pr-title">Schemata</span></a></li>
+<li><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry"><span class="pr-num">28.3</span><span class="pr-title">Schema Files and the Registry</span></a></li>
+<li><a href="Extending-Tabularium.html#Tables-and-Rows"><span class="pr-num">28.4</span><span class="pr-title">Tables and Rows</span></a></li>
+<li><a href="Extending-Tabularium.html#Refusals"><span class="pr-num">28.5</span><span class="pr-title">Refusals</span></a></li>
+<li><a href="Extending-Tabularium.html#Foreign-Keys"><span class="pr-num">28.6</span><span class="pr-title">Foreign Keys</span></a></li>
+<li><a href="Extending-Tabularium.html#Hooks"><span class="pr-num">28.7</span><span class="pr-title">Hooks</span></a></li>
+<li><a href="Extending-Tabularium.html#Form-Values"><span class="pr-num">28.8</span><span class="pr-title">Form Values</span></a></li>
+<li><a href="Extending-Tabularium.html#Form-Context"><span class="pr-num">28.9</span><span class="pr-title">Form Context</span></a></li>
+<li><a href="Extending-Tabularium.html#Drawing-the-Form"><span class="pr-num">28.10</span><span class="pr-title">Drawing the Form</span></a></li>
+<li><a href="Extending-Tabularium.html#Header-Functions"><span class="pr-num">28.11</span><span class="pr-title">Header Functions</span></a></li>
+<li><a href="Extending-Tabularium.html#Navigable-Lines"><span class="pr-num">28.12</span><span class="pr-title">Navigable Lines</span></a></li>
+<li><a href="Extending-Tabularium.html#Key-Hints"><span class="pr-num">28.13</span><span class="pr-title">Key Hints</span></a></li>
+<li><a href="Extending-Tabularium.html#Details-Buffers"><span class="pr-num">28.14</span><span class="pr-title">Details Buffers</span></a></li>
+<li><a href="Extending-Tabularium.html#Views-and-Formulae"><span class="pr-num">28.15</span><span class="pr-title">Views and Formulae</span></a></li>
+</ul></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Extending-Tabularium">
+<h2 class="chapter" id="Extending-Tabularium-1"><span><span class="pr-hnum">28</span> Extending Tabularium<a class="copiable-link" href="#Extending-Tabularium-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-extending"></a>
+<a class="index-entry-id" id="index-interface-for-packages"></a>
+<a class="index-entry-id" id="index-hooks"></a>
+
+<p>Other packages, and the user&rsquo;s initialization file, may build on Tabularium.  They may declare databases of their own and open them, read and write rows, extend the form of a row, draw details buffers in the manner of the package, and name their keys in hint lines.  This chapter states the interface provided for the purpose.  The interface is defined chiefly in the module <code class="code">tabularium-api</code>, which <code class="code">(require 'tabularium)</code> loads with the other essential modules, and it first appears in version 0.8.0.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Interface-Stability">Interface Stability</a></li>
+<li><a href="#Schemata">Schemata</a></li>
+<li><a href="#Schema-Files-and-the-Registry">Schema Files and the Registry</a></li>
+<li><a href="#Tables-and-Rows">Tables and Rows</a></li>
+<li><a href="#Refusals">Refusals</a></li>
+<li><a href="#Foreign-Keys">Foreign Keys</a></li>
+<li><a href="#Hooks">Hooks</a></li>
+<li><a href="#Form-Values">Form Values</a></li>
+<li><a href="#Form-Context">Form Context</a></li>
+<li><a href="#Drawing-the-Form">Drawing the Form</a></li>
+<li><a href="#Header-Functions">Header Functions</a></li>
+<li><a href="#Navigable-Lines">Navigable Lines</a></li>
+<li><a href="#Key-Hints">Key Hints</a></li>
+<li><a href="#Details-Buffers">Details Buffers</a></li>
+<li><a href="#Views-and-Formulae">Views and Formulae</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Interface-Stability">
+<h3 class="section" id="Interface-Stability-1"><span><span class="pr-hnum">28.1</span> Interface Stability<a class="copiable-link" href="#Interface-Stability-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-public-interface"></a>
+<a class="index-entry-id" id="index-internal-names"></a>
+<a class="index-entry-id" id="index-obsolete-names"></a>
+<a class="index-entry-id" id="index-SCHEMA-argument"></a>
+
+<p>Every name that the package defines begins with <samp class="samp">tabularium-</samp>.  A name in which a second hyphen follows the prefix, as in <code class="code">tabularium--get-schema</code>, or follows the prefix and the topic of its module, as in <code class="code">tabularium-join--suggested-label</code>, is <em class="emph">internal</em>: it may change or disappear in any release.  The <em class="emph">public interface</em> consists of the commands, options, hooks, functions, macros, and variables that this manual documents.  A public name that is to be removed, or whose arguments or meaning are to change incompatibly, is first declared obsolete.  The byte compiler then reports each use of it while it continues to work, and it is removed or changed no earlier than the following release.  A name without the second hyphen that this manual does not document is neither internal nor public, and is not to be relied upon.
+</p>
+<p>The functions of this chapter are written over the internals rather than defined as aliases of them, so that a change to an internal is absorbed within the package and the functions keep their arguments and their meaning.  A need that the interface does not meet is better reported, so that a public function may be provided for it, than met with an internal name.
+</p>
+<p>Many functions of this chapter take an argument SCHEMA, which designates a table.  It is either the internal name of a table whose schema is loaded, as a string, or the property list of such a schema, as <code class="code">tabularium-get-schema</code> returns it.  Where SCHEMA is optional, <code class="code">nil</code> designates the table of the current buffer, which is the table of a view or of a form, and in any other buffer the open table.  A name that no loaded schema bears is refused with a <code class="code">user-error</code>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Schemata">
+<h3 class="section" id="Schemata-1"><span><span class="pr-hnum">28.2</span> Schemata<a class="copiable-link" href="#Schemata-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-schema_002c-reading"></a>
+<a class="index-entry-id" id="index-tabularium_002dget_002dschema"></a>
+<a class="index-entry-id" id="index-tabularium_002dcurrent_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dcolumns"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dcolumn"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dkey"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002ddatabase"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dtables"></a>
+<a class="index-entry-id" id="index-tabularium_002dcolumn_002dcomputed_002dp"></a>
+
+<p>A schema is declared with <code class="code">tabularium-define-schema</code> (<em class="emph">see</em> <a class="ref" href="Schema-Files.html#Schema-Files">23 Schema Files</a>), and it is read with the following functions.  The property lists that they return belong to the package: they are to be read and not altered, and a schema is changed by being declared again.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-get-schema NAME)</code></dt>
+<dd><p>The property list of the schema NAME, or <code class="code">nil</code> when no schema of that name is loaded.  It holds the properties with which the schema was declared, its columns under <code class="code">:columns</code>.
+</p></dd>
+<dt><code class="code">(tabularium-current-table)</code></dt>
+<dd><p>The internal name of the table of the current buffer, in the sense stated in the preceding section, or <code class="code">nil</code> when there is none.
+</p></dd>
+<dt><code class="code">(tabularium-schema-columns &amp;optional SCHEMA)</code></dt>
+<dd><p>The property lists of the columns of SCHEMA, in their declared order.
+</p></dd>
+<dt><code class="code">(tabularium-schema-column COLUMN &amp;optional SCHEMA)</code></dt>
+<dd><p>The property list of the column COLUMN, a symbol, or <code class="code">nil</code> when SCHEMA has no such column.
+</p></dd>
+<dt><code class="code">(tabularium-schema-key &amp;optional SCHEMA)</code></dt>
+<dd><p>The column that identifies a row of SCHEMA, as a symbol: its key column, or <code class="code">rowid</code> for a composite key (<em class="emph">see</em> <a class="ref" href="Fundamental-Concepts.html#Keys-and-Row-Identifiers">4.4 Keys and Row Identifiers</a>).  The value of this column in a row is the row identifier that the functions for tables and rows take (<em class="emph">see</em> <a class="ref" href="#Tables-and-Rows">28.4 Tables and Rows</a>).
+</p></dd>
+<dt><code class="code">(tabularium-schema-database &amp;optional SCHEMA)</code></dt>
+<dd><p>The database file of SCHEMA, expanded, or <code class="code">nil</code> when the schema names none.
+</p></dd>
+<dt><code class="code">(tabularium-schema-table &amp;optional SCHEMA)</code></dt>
+<dd><p>The name of the SQL table that holds the rows of SCHEMA, for queries written by hand.
+</p></dd>
+<dt><code class="code">(tabularium-database-tables DB-FILE)</code></dt>
+<dd><p>The internal names of the loaded schemata whose tables belong to the database DB-FILE.  Files are compared as files, so that an abbreviated name or a symbolic link designates the database as its full name does.
+</p></dd>
+<dt><code class="code">(tabularium-column-computed-p COLUMN)</code></dt>
+<dd><p>Non-<code class="code">nil</code> when the column plist COLUMN is computed rather than stored (<em class="emph">see</em> <a class="ref" href="Computed-Columns.html#Computed-Columns">17 Computed Columns</a>).
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Schema-Files-and-the-Registry">
+<h3 class="section" id="Schema-Files-and-the-Registry-1"><span><span class="pr-hnum">28.3</span> Schema Files and the Registry<a class="copiable-link" href="#Schema-Files-and-the-Registry-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-schema-file_002c-written-by-a-program"></a>
+<a class="index-entry-id" id="index-registry_002c-adding-to-from-a-program"></a>
+<a class="index-entry-id" id="index-schema-error"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dfile"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dfile_002dloaded_002dp"></a>
+<a class="index-entry-id" id="index-tabularium_002dload_002dschema_002dfile"></a>
+<a class="index-entry-id" id="index-tabularium_002densure_002dschema_002dloaded"></a>
+<a class="index-entry-id" id="index-tabularium_002dsave_002dschema_002dfile"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dorder_002dfor"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dadd_002ddatabase"></a>
+<a class="index-entry-id" id="index-tabularium_002dset_002ddatabase_002dlabel"></a>
+
+<p>A package that keeps its data in a database of its own declares the schemata of the database in Lisp, writes them to the schema file beside the database, and lists the database in the registry, so that the user may also open, view, and edit it as any other.  The following functions serve the purpose.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-schema-file DB-FILE)</code></dt>
+<dd><p>The schema file of the database DB-FILE: the file beside it whose name ends in <code class="code">tabularium-schema-file-suffix</code>, as <samp class="samp">mydata.schema.el</samp> is for <samp class="samp">mydata.db</samp>.
+</p></dd>
+<dt><code class="code">(tabularium-schema-file-loaded-p FILE)</code></dt>
+<dd><p>Non-<code class="code">nil</code> when the schema file FILE has been loaded in this session and its schemata have not since been forgotten, as closing their database forgets them.  A file written by <code class="code">tabularium-save-schema-file</code> counts as loaded.
+</p></dd>
+<dt><code class="code">(tabularium-load-schema-file FILE)</code></dt>
+<dd><p>Load the schema file FILE, whether or not it has been loaded before, and return the name of a table that it declares.  A file that does not exist, that fails to load, or that declares no table signals the error <code class="code">tabularium-schema-error</code>.  Its data are FILE and the reason, a string.
+</p></dd>
+<dt><code class="code">(tabularium-ensure-schema-loaded DB-FILE &amp;optional TABLE)</code></dt>
+<dd><p>Load the schema file of DB-FILE unless it is loaded.  The value is TABLE, the internal name of a table, when a loaded schema bears it, and otherwise the name of a table of DB-FILE, or <code class="code">nil</code> when none is known.  A schema file that fails to load signals <code class="code">tabularium-schema-error</code>.
+</p></dd>
+<dt><code class="code">(tabularium-save-schema-file SCHEMA)</code></dt>
+<dd><p>Write the schema file of the database to which the table SCHEMA belongs, with every table declared on that database and the order declared for them, and return the file.  Its directory is created when it does not exist.  The file thereafter counts as loaded, and as the file that declares those tables, so that <code class="code">tabularium-schema-edit</code> visits it.
+</p></dd>
+<dt><code class="code">(tabularium-table-order-for DB-FILE)</code></dt>
+<dd><p>The internal names of the tables of DB-FILE in the order declared by <code class="code">tabularium-define-table-order</code>, or <code class="code">nil</code> when none was declared.
+</p></dd>
+<dt><code class="code">(tabularium-registry-add-database DB-FILE &amp;optional TABLE)</code></dt>
+<dd><p>List the database DB-FILE in the registry, unless it is listed already, and return non-<code class="code">nil</code> when it was added.  The registry records the database with TABLE, the internal name of one of its tables.  Opening the database from the registry opens that table, unless a default table is configured for it, and the database is listed by that name until <code class="code">tabularium-set-database-label</code> gives it a label.  TABLE defaults to the first table of the declared order, or else to the first table declared on the database.
+</p></dd>
+<dt><code class="code">(tabularium-set-database-label DB-FILE LABEL)</code></dt>
+<dd><p>Give the database DB-FILE the label LABEL, by which the registry lists it, and return LABEL.  The label is recorded in <code class="code">tabularium-database-labels</code> for the session and, when the database is listed in the registry, in the registry, which keeps it across sessions; it is therefore given after <code class="code">tabularium-registry-add-database</code>.  A blank LABEL is refused with a <code class="code">user-error</code>.
+</p></dd>
+</dl>
+
+<p>A schema declared again replaces its earlier declaration entirely, together with the views, highlight rules, and column settings that the user may have saved in the schema file.  A package that declares the tables of a database that may already exist therefore loads its schema file first, with <code class="code">tabularium-ensure-schema-loaded</code>, and either declares only the tables that are missing or merges its declaration into the property list that <code class="code">tabularium-get-schema</code> returns.
+</p>
+<p><strong class="strong">Example 28.1.</strong>  The following function creates a database of readings for a package, with a table of instruments and a table of readings referring to it; it writes the schema file, lists the database in the registry under a label, and opens the database on its first table.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">defun</span> <span class="pr-f">my/readings-create</span> (file)
+  <span class="pr-s">&quot;Create the database of readings at FILE, and open it.&quot;</span>
+  (<span class="pr-k">let</span> ((file (abbreviate-file-name (expand-file-name file))))
+    (<span class="pr-k">when</span> (file-exists-p (tabularium-schema-file file))
+      (<span class="pr-w">user-error</span> <span class="pr-s">&quot;%s has a schema file already&quot;</span> file))
+    (tabularium-define-schema <span class="pr-s">&quot;instruments&quot;</span>
+      <span class="pr-b">:file</span> file
+      <span class="pr-b">:columns</span> '((<span class="pr-b">:name</span> id <span class="pr-b">:type</span> integer <span class="pr-b">:label</span> <span class="pr-s">&quot;#&quot;</span> <span class="pr-b">:pk</span> t)
+                 (<span class="pr-b">:name</span> name <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Instrument&quot;</span> <span class="pr-b">:required</span> t)))
+    (tabularium-define-schema <span class="pr-s">&quot;readings&quot;</span>
+      <span class="pr-b">:file</span> file
+      <span class="pr-b">:columns</span> '((<span class="pr-b">:name</span> id <span class="pr-b">:type</span> integer <span class="pr-b">:label</span> <span class="pr-s">&quot;#&quot;</span> <span class="pr-b">:pk</span> t)
+                 (<span class="pr-b">:name</span> instrument <span class="pr-b">:type</span> integer <span class="pr-b">:label</span> <span class="pr-s">&quot;Instrument&quot;</span>
+                  <span class="pr-b">:fk</span> (<span class="pr-b">:schema</span> <span class="pr-s">&quot;instruments&quot;</span> <span class="pr-b">:display</span> name))
+                 (<span class="pr-b">:name</span> date <span class="pr-b">:type</span> date <span class="pr-b">:label</span> <span class="pr-s">&quot;Date&quot;</span> <span class="pr-b">:default</span> today)
+                 (<span class="pr-b">:name</span> value <span class="pr-b">:type</span> number <span class="pr-b">:label</span> <span class="pr-s">&quot;Value&quot;</span> <span class="pr-b">:decimals</span> 2)))
+    (tabularium-define-table-order <span class="pr-s">&quot;readings&quot;</span> <span class="pr-s">&quot;instruments&quot;</span>)
+    (tabularium-save-schema-file <span class="pr-s">&quot;readings&quot;</span>)
+    (tabularium-registry-add-database file)
+    (tabularium-set-database-label file <span class="pr-s">&quot;Readings&quot;</span>)
+    (tabularium-open-table <span class="pr-s">&quot;readings&quot;</span> t)))
+</pre></div>
+
+<p>The file is abbreviated so that the schema file names the database relative to the home directory, which may lie elsewhere on another machine.  The order is declared after the schemata that it names and before the file is written, so that the file records it.  The second argument of <code class="code">tabularium-open-table</code> creates the database file, which does not yet exist, without a question.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Tables-and-Rows">
+<h3 class="section" id="Tables-and-Rows-1"><span><span class="pr-hnum">28.4</span> Tables and Rows<a class="copiable-link" href="#Tables-and-Rows-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-rows_002c-reading-and-writing"></a>
+<a class="index-entry-id" id="index-open-table"></a>
+<a class="index-entry-id" id="index-tabularium_002dopen_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dclose_002ddatabase"></a>
+<a class="index-entry-id" id="index-tabularium_002dwith_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dcall_002dwith_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dconnection"></a>
+<a class="index-entry-id" id="index-tabularium_002dselect_002drows"></a>
+<a class="index-entry-id" id="index-tabularium_002dget_002drow"></a>
+<a class="index-entry-id" id="index-tabularium_002densure_002dwritable"></a>
+<a class="index-entry-id" id="index-tabularium_002dinsert_002drow"></a>
+<a class="index-entry-id" id="index-tabularium_002dupdate_002drow"></a>
+<a class="index-entry-id" id="index-tabularium_002ddelete_002drows"></a>
+<a class="index-entry-id" id="index-tabularium_002dinvalidate_002dcaches"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dquery"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dquery_002dsingle"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dquery_002dscalar"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dexecute"></a>
+<a class="index-entry-id" id="index-tabularium_002ddb_002dwith_002dtransaction"></a>
+
+<p>One table at a time is <em class="emph">open</em>: the table on which the views, the form, and the command <code class="code">tabularium-database-open</code> work.  A program may open a table as the user does, or it may work on any table whose schema is loaded and leave the open table as it was.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-open-table NAME &amp;optional CREATE)</code></dt>
+<dd><p>Make the table NAME the open one, and return NAME.  A table of the database already open is reached without a question, as by <code class="code">tabularium-table-switch</code>; a table of another database is opened as <code class="code">tabularium-database-open</code> opens it, which first asks whether to close the open database.  With CREATE non-<code class="code">nil</code>, a database whose file does not yet exist is created without a question, as for schemata that a program has just declared and saved.
+</p></dd>
+<dt><code class="code">(tabularium-close-database DB-FILE)</code></dt>
+<dd><p>Close the database DB-FILE, whether or not it is the open one, and return the internal names of the tables whose schemata were forgotten.  Its connection is released, the views of its tables are discarded, and its schemata are forgotten with their histories of undo, as <code class="code">tabularium-database-close</code> does for the open database.  They are read again from its schema file when a table of it is next reached, and until then their names are free for another database.  The database file and its schema file are left as they are.
+</p></dd>
+<dt><code class="code">(tabularium-with-table SCHEMA BODY...)</code></dt>
+<dd><p>A macro that runs BODY with the table SCHEMA as the table worked on, and returns the value of its last form.  The connection to the database of SCHEMA is made ready as opening the table makes it ready, the table being created when the database lacks it, and the connection held before is restored afterward; the open table is left as it was.  BODY runs in the current buffer; in a buffer that BODY makes current (such as a view), the table of that buffer is the one worked on.
+</p></dd>
+<dt><code class="code">(tabularium-call-with-table SCHEMA FUNCTION)</code></dt>
+<dd><p>The function beneath <code class="code">tabularium-with-table</code>, which calls FUNCTION, of no arguments, in the same manner.
+</p></dd>
+<dt><code class="code">(tabularium-connection)</code></dt>
+<dd><p>The connection to the database of the table worked on: within <code class="code">tabularium-with-table</code> that of its table, and elsewhere that of the open table, or <code class="code">nil</code> when none is open.
+</p></dd>
+</dl>
+
+<p>The following functions work on a table whether or not it is open.  A row is designated by its row identifier, the value of the column that <code class="code">tabularium-schema-key</code> names, and a row is given and returned as an association list from column names to values.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-select-rows SCHEMA &amp;key COLUMNS WHERE PARAMS ORDER LIMIT)</code></dt>
+<dd><p>The rows of SCHEMA.  COLUMNS lists the columns to return, every column by default; a computed column is computed, whether its formula is evaluated in SQL or in Emacs Lisp.  WHERE is an SQL condition without the keyword <samp class="samp">WHERE</samp>, in which each <samp class="samp">?</samp> is filled from the list PARAMS.  ORDER is an SQL ordering without the keywords <samp class="samp">ORDER BY</samp>, the key of the table by default.  LIMIT is the greatest number of rows returned.  Only the columns returned are computed, unless one of them is computed in Emacs Lisp, whose formula may read the rest of its row; WHERE and ORDER may therefore name the stored columns, and the computed columns returned.  Both are SQL in the words of the caller, in which a name that is an SQL keyword is enclosed in double quotes.
+</p></dd>
+<dt><code class="code">(tabularium-get-row SCHEMA ID &amp;optional COMPUTED)</code></dt>
+<dd><p>The row of SCHEMA whose identifier is ID, with its stored columns, or with every column when COMPUTED is non-<code class="code">nil</code>; <code class="code">nil</code> when no row has ID.
+</p></dd>
+<dt><code class="code">(tabularium-ensure-writable &amp;optional SCHEMA OPERATION)</code></dt>
+<dd><p>Signal <code class="code">tabularium-read-only</code> unless rows may be written to SCHEMA.  A table that declares <code class="code">:read-only</code>, a join, and a pivot may not be written to (<em class="emph">see</em> <a class="ref" href="Fundamental-Concepts.html#Read_002dOnly-Tables">4.7 Read-Only Tables</a>).  OPERATION is the operation refused, a verb phrase that completes the message <samp class="samp">‘TABLE’ is read-only; cannot OPERATION</samp>, as <samp class="samp">&quot;add a row&quot;</samp>; it is <samp class="samp">&quot;modify it&quot;</samp> by default.
+</p></dd>
+<dt><code class="code">(tabularium-insert-row SCHEMA VALUES)</code></dt>
+<dd><p>Add a row to SCHEMA with VALUES, and return its identifier.  The values are written as the form writes them: an empty foreign key or unique column is written as <samp class="samp">NULL</samp>, an assigned key that VALUES omits is assigned, and a row of a table ordered by hand without an order value is placed after the last row of its group.  The defaults of the schema are proposed by the form, and are not applied here.  The values are held to the checks of their columns, and each required column to a value, as the form holds them; a value refused and a constraint violated are signaled (<em class="emph">see</em> <a class="ref" href="#Refusals">28.5 Refusals</a>).  The insertion is recorded for <code class="code">tabularium-table-undo</code>.
+</p></dd>
+<dt><code class="code">(tabularium-update-row SCHEMA ID VALUES)</code></dt>
+<dd><p>Set the columns that VALUES names in the row ID of SCHEMA, and return the number of columns changed.  A value that the row holds already is passed over, and the others are written as the form writes them.  A row moved to another group of a table ordered within groups is placed after the last row of that group.  A change that takes the row out of the scope of one of its foreign keys asks whether to clear the foreign key.  The values changed are held to the checks of their columns, as by <code class="code">tabularium-insert-row</code>.  The change is recorded for undo as one step.  An assigned key does not change, and a change to one is refused.
+</p></dd>
+<dt><code class="code">(tabularium-delete-rows SCHEMA IDS)</code></dt>
+<dd><p>Delete the rows of SCHEMA whose identifiers are in the list IDS, with the rows to which their foreign keys cascade, and return non-<code class="code">nil</code> when a row was deleted.  A deletion that a foreign key declaring <code class="code">restrict</code> forbids is refused before anything is deleted, with the condition <code class="code">tabularium-row-has-children</code> (<em class="emph">see</em> <a class="ref" href="Parent-and-Child-Tables.html#Referential-Actions">18.2 Referential Actions</a>), and the deletion is recorded for undo as one step in every table that it reached.
+</p></dd>
+<dt><code class="code">(tabularium-invalidate-caches)</code></dt>
+<dd><p>Discard what the package has cached of the values of its tables, so that completion reads the tables as they now are.  The functions <code class="code">tabularium-insert-row</code>, <code class="code">tabularium-update-row</code>, and <code class="code">tabularium-delete-rows</code> call it themselves.  The compiled formulae of computed columns are kept, since they are drawn from the schemata and not from the values; <code class="code">tabularium-define-schema</code> discards them when a schema is declared again.
+</p></dd>
+</dl>
+
+<p>A query that these functions do not express is made within <code class="code">tabularium-with-table</code> through the generic functions of the backend, whose first argument is the value of <code class="code">(tabularium-connection)</code>.  The function <code class="code">tabularium-db-query</code> returns the rows of a query, each as a list of values.  The functions <code class="code">tabularium-db-query-single</code> and <code class="code">tabularium-db-query-scalar</code> return its first row and its first value, and <code class="code">tabularium-db-execute</code> executes a statement.  Each takes the SQL, with <samp class="samp">?</samp> in the place of each parameter, and the list of the parameters.  The macro <code class="code">tabularium-db-with-transaction</code>, whose first argument is the connection, runs its body as one transaction, which is rolled back when the body signals an error.  A row written in this manner is not recorded for undo, and <code class="code">tabularium-invalidate-caches</code> is to be called once the writing is done.  A view that is displayed while its rows are written shows the change when it is next refreshed.
+</p>
+<p><strong class="strong">Example 28.2.</strong>  The following function records a reading of an instrument, adding the instrument when the table does not yet hold it, and returns the identifier of the reading.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">defun</span> <span class="pr-f">my/readings-record</span> (instrument value)
+  <span class="pr-s">&quot;Record VALUE as today's reading of INSTRUMENT, a name.&quot;</span>
+  (<span class="pr-k">let</span> ((id (<span class="pr-k">or</span> (alist-get 'id (car (tabularium-select-rows
+                                     <span class="pr-s">&quot;instruments&quot;</span>
+                                     <span class="pr-b">:columns</span> '(id)
+                                     <span class="pr-b">:where</span> <span class="pr-s">&quot;name = ?&quot;</span>
+                                     <span class="pr-b">:params</span> (list instrument)
+                                     <span class="pr-b">:limit</span> 1)))
+                (tabularium-insert-row <span class="pr-s">&quot;instruments&quot;</span>
+                                       `((name . ,instrument))))))
+    (tabularium-insert-row <span class="pr-s">&quot;readings&quot;</span>
+                           `((instrument . ,id)
+                             (date . ,(format-time-string <span class="pr-s">&quot;%Y-%m-%d&quot;</span>))
+                             (value . ,value)))))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Refusals">
+<h3 class="section" id="Refusals-1"><span><span class="pr-hnum">28.5</span> Refusals<a class="copiable-link" href="#Refusals-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-refusals"></a>
+<a class="index-entry-id" id="index-errors_002c-conditions-of"></a>
+<a class="index-entry-id" id="index-conditions-of-refusal"></a>
+<a class="index-entry-id" id="index-tabularium_002derror_002dget"></a>
+<a class="index-entry-id" id="index-tabularium_002derror_002dcondition"></a>
+
+<p>When the package refuses a value or a write, it signals one of the following conditions.  Each is a <code class="code">user-error</code>, so that a handler of <code class="code">user-error</code> catches it and the debugger passes it over, and its message is that which the user reads in the echo area.
+</p>
+<div class="float" id="tab_003aconditions">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Condition</th><th>Parent</th><th>Signaled when</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-error</code></td><td><code class="code">user-error</code></td><td>The package refuses something; the parent of the others</td></tr>
+<tr><td><code class="code">tabularium-invalid-value</code></td><td><code class="code">tabularium-error</code></td><td>A value fails a check of its column</td></tr>
+<tr><td><code class="code">tabularium-missing-value</code></td><td><code class="code">tabularium-invalid-value</code></td><td>A column that requires a value is left empty</td></tr>
+<tr><td><code class="code">tabularium-duplicate-value</code></td><td><code class="code">tabularium-invalid-value</code></td><td>A value of a unique column or of the key is held by another row</td></tr>
+<tr><td><code class="code">tabularium-missing-parent</code></td><td><code class="code">tabularium-invalid-value</code></td><td>A foreign key names no row of its parent</td></tr>
+<tr><td><code class="code">tabularium-row-has-children</code></td><td><code class="code">tabularium-error</code></td><td>A row to be deleted has children that <code class="code">restrict</code> keeps</td></tr>
+<tr><td><code class="code">tabularium-read-only</code></td><td><code class="code">tabularium-error</code></td><td>A table that may not be written to is written to</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 28.1: </strong>Conditions of refusal.</p></div></div>
+<p>They are signaled by <code class="code">tabularium-insert-row</code>, <code class="code">tabularium-update-row</code>, <code class="code">tabularium-delete-rows</code>, <code class="code">tabularium-ensure-writable</code>, and <code class="code">tabularium-form-submit</code>, and by the commands of the view buffer and the form buffer that write.  A constraint that the database enforces is signaled as the check of the package would signal it, so that a duplicate refused by SQLite is a <code class="code">tabularium-duplicate-value</code> as one refused by the package is.  The condition <code class="code">tabularium-error</code> itself is signaled for a refusal that concerns no value, as of a change to a row that does not exist.  What was refused is read from the error with the following functions.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-error-get ERR KEY)</code></dt>
+<dd><p>The property KEY of ERR, the error that a handler of <code class="code">condition-case</code> receives, or <code class="code">nil</code> when ERR does not carry it or was not signaled by the package.  KEY is one of the following.
+</p><dl class="table">
+<dt><code class="code">:message</code></dt>
+<dd><p>The message, as the user reads it.
+</p></dd>
+<dt><code class="code">:table</code></dt>
+<dd><p>The internal name of the table.
+</p></dd>
+<dt><code class="code">:column</code></dt>
+<dd><p>The column, a symbol, or a list of symbols for a constraint on several columns.
+</p></dd>
+<dt><code class="code">:value</code></dt>
+<dd><p>The value refused.
+</p></dd>
+<dt><code class="code">:reason</code></dt>
+<dd><p>A symbol naming the check that failed, as given below.
+</p></dd>
+<dt><code class="code">:row</code></dt>
+<dd><p>The identifier of the row changed, or the list of the identifiers of the rows to be deleted.
+</p></dd>
+<dt><code class="code">:children</code></dt>
+<dd><p>For <code class="code">tabularium-row-has-children</code>, the child tables that refuse the deletion, each paired with the number of its rows that refer to the rows to be deleted, as <samp class="samp">(TABLE . COUNT)</samp>.
+</p></dd>
+</dl>
+</dd>
+<dt><code class="code">(tabularium-error-condition ERR)</code></dt>
+<dd><p>The condition as which ERR was signaled, the most specific of the table above, or <code class="code">nil</code> when ERR was not signaled by the package.
+</p></dd>
+</dl>
+
+<p>The reasons of a refused value are the following.
+</p>
+<div class="float" id="tab_003areasons">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Reason</th><th>Condition</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">type</code></td><td><code class="code">tabularium-invalid-value</code></td><td>The value is not of the type of its column, as a date that does not exist</td></tr>
+<tr><td><code class="code">choice</code></td><td><code class="code">tabularium-invalid-value</code></td><td>The value is not among the choices of its column, or the pair of a <code class="code">boolean</code> column</td></tr>
+<tr><td><code class="code">pattern</code></td><td><code class="code">tabularium-invalid-value</code></td><td>The value does not match the <code class="code">:pattern</code> of its column</td></tr>
+<tr><td><code class="code">validate</code></td><td><code class="code">tabularium-invalid-value</code></td><td>The value is refused by the <code class="code">:validate</code> function of its column</td></tr>
+<tr><td><code class="code">unique</code></td><td><code class="code">tabularium-duplicate-value</code></td><td>Another row holds the value in a <code class="code">:unique</code> column</td></tr>
+<tr><td><code class="code">foreign-key</code></td><td><code class="code">tabularium-missing-parent</code></td><td>No row of the parent holds the value</td></tr>
+<tr><td><code class="code">scope</code></td><td><code class="code">tabularium-invalid-value</code></td><td>The parent row lies outside the scope of the foreign key, or a column of the scope is empty</td></tr>
+<tr><td><code class="code">required</code></td><td><code class="code">tabularium-missing-value</code></td><td>A column that requires a value is empty</td></tr>
+<tr><td><code class="code">key</code></td><td>any of the three</td><td>A key is empty, is held by another row, or is assigned and changed</td></tr>
+<tr><td><code class="code">computed</code></td><td><code class="code">tabularium-invalid-value</code></td><td>A value is given to a computed column</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 28.2: </strong>Reasons for a refused value.</p></div></div>
+<p>The <code class="code">car</code> of the error that a handler receives is not the condition itself, but a symbol made for the one signal, whose parent is the condition and which carries no data.  Emacs prints the data of every condition other than <code class="code">user-error</code> after its message, quoted, and the message is printed as it is written only when the error carries none.  A handler is therefore written for the condition, as <code class="code">condition-case</code> and the <code class="code">:type</code> of <code class="code">should-error</code> match it.  The condition is compared through <code class="code">tabularium-error-condition</code> rather than with the <code class="code">car</code> of the error, and the message is read with <code class="code">error-message-string</code> (or as the property <code class="code">:message</code>) rather than as the second element of the error.
+</p>
+<p><strong class="strong">Example 28.3.</strong>  The following function records a reading typed by the user, through the function of Example 28.2, and says in a few words why a reading is refused.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">defun</span> <span class="pr-f">my/readings-record-checked</span> (instrument text)
+  <span class="pr-s">&quot;Record the reading TEXT of INSTRUMENT, or say briefly why not.&quot;</span>
+  (<span class="pr-k">condition-case</span> err
+      (my/readings-record instrument text)
+    (tabularium-invalid-value
+     (message <span class="pr-s">&quot;Reading not recorded: %s&quot;</span>
+              (<span class="pr-k">pcase</span> (tabularium-error-get err <span class="pr-b">:reason</span>)
+                ('type <span class="pr-s">&quot;not a number&quot;</span>)
+                ('required <span class="pr-s">&quot;no instrument named&quot;</span>)
+                (_ (error-message-string err)))))))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Foreign-Keys">
+<h3 class="section" id="Foreign-Keys-1"><span><span class="pr-hnum">28.6</span> Foreign Keys<a class="copiable-link" href="#Foreign-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-foreign-keys_002c-reading"></a>
+<a class="index-entry-id" id="index-tabularium_002dcolumn_002dfk"></a>
+<a class="index-entry-id" id="index-tabularium_002dfk_002dparent"></a>
+<a class="index-entry-id" id="index-tabularium_002dfk_002dtarget"></a>
+<a class="index-entry-id" id="index-tabularium_002dfk_002ddisplay_002dtext"></a>
+
+<p>The foreign key of a column, declared (<em class="emph">see</em> <a class="ref" href="Parent-and-Child-Tables.html#Declaring-a-Foreign-Key">18.1 Declaring a Foreign Key</a>), is read with the following functions.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-column-fk COLUMN)</code></dt>
+<dd><p>The foreign key of the column plist COLUMN, which is the property list of its <code class="code">:fk</code>, or <code class="code">nil</code> when the column holds no foreign key.
+</p></dd>
+<dt><code class="code">(tabularium-fk-parent FK)</code></dt>
+<dd><p>The schema plist of the parent table of the foreign key FK, or <code class="code">nil</code> while the schema of the parent is not loaded.
+</p></dd>
+<dt><code class="code">(tabularium-fk-target FK)</code></dt>
+<dd><p>The column of the parent to which FK refers, as a symbol: the <code class="code">:column</code> of the foreign key, or else the key of the parent; <code class="code">nil</code> while the schema of the parent is not loaded.
+</p></dd>
+<dt><code class="code">(tabularium-fk-display-text FK VALUE)</code></dt>
+<dd><p>The text by which FK, holding VALUE, presents its parent row: the values of the columns that its <code class="code">:display</code> names, computed ones included, in the row of the parent to which VALUE refers, joined by <code class="code">tabularium-fk-display-separator</code> with the empty values left out.  The value is <code class="code">nil</code> when VALUE is empty, when the foreign key names no <code class="code">:display</code>, when the schema of the parent is not loaded, or when no row of the parent has VALUE.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Hooks">
+<h3 class="section" id="Hooks-1"><span><span class="pr-hnum">28.7</span> Hooks<a class="copiable-link" href="#Hooks-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dform_002dpre_002drender_002dhook"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002drender_002dhook"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dnew_002dhook"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dpre_002dsubmit_002dhook"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dpost_002dsubmit_002dfunctions"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002drequired_002dfield_002dfunctions"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dfield_002dchanged_002dfunctions"></a>
+
+<p>The form runs the following hooks.  Every hook of the package, those of its modes included, is listed in an appendix (<em class="emph">see</em> <a class="ref" href="Hook-Reference.html">C Hook Reference</a>).
+</p>
+<div class="float" id="tab_003ahooks">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Hook</th><th>Run</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-form-pre-render-hook</code></td><td>Before the form is laid out, to set variables the layout consults</td></tr>
+<tr><td><code class="code">tabularium-form-render-hook</code></td><td>After the form and its hint lines are drawn, before point is placed</td></tr>
+<tr><td><code class="code">tabularium-form-new-hook</code></td><td>When the form of a new row is initialized, before it is first drawn</td></tr>
+<tr><td><code class="code">tabularium-form-pre-submit-hook</code></td><td>Immediately before a row is stored, whether new or edited</td></tr>
+<tr><td><code class="code">tabularium-form-post-submit-functions</code></td><td>With the identifier of the row and whether it was added, once it is stored</td></tr>
+<tr><td><code class="code">tabularium-form-required-field-functions</code></td><td>With a column and the values of the form, at drawing and at storing</td></tr>
+<tr><td><code class="code">tabularium-form-field-changed-functions</code></td><td>With a column, its old value, and its new value, after each change</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 28.3: </strong>Hooks of the form.</p></div></div>
+<p>A function of <code class="code">tabularium-form-required-field-functions</code> that returns non-<code class="code">nil</code> makes its column required for the current row: the column is marked <samp class="samp">+</samp> rather than <samp class="samp">*</samp>, and the row cannot be stored while it is empty.  A function of <code class="code">tabularium-form-field-changed-functions</code> may alter other values of the form, for instance to empty a dependent column or to compute a derived one.  An alteration made with <code class="code">tabularium-form-change-value</code> runs the hook again, so that such a function must guard against unbounded recursion; one made with <code class="code">tabularium-form-set-value</code> does not.  The functions of <code class="code">tabularium-form-new-hook</code> and <code class="code">tabularium-form-pre-submit-hook</code> set values with <code class="code">tabularium-form-set-value</code> (<em class="emph">see</em> <a class="ref" href="#Form-Values">28.8 Form Values</a>).
+</p>
+<p>The functions of <code class="code">tabularium-form-post-submit-functions</code> run in the buffer of the form once its row has been written and recorded for undo, and before the form closes and the view, or the buffer named by <code class="code">tabularium-form-set-return-buffer</code>, is displayed again.  Each receives two arguments: the identifier of the row as saved, which is its new key when a key of text was changed in the form, and a flag that is non-<code class="code">nil</code> when the row was added rather than changed.  A function that signals an error is reported, and the other functions still run.  Since the form closes after them, a function that opens another form or displays another buffer does so once the command has finished (<em class="emph">e.g.</em>, with <code class="code">run-at-time</code> and a delay of 0).  A package that acts on the row of one particular form adds its function to the hook locally, in the buffer of that form.
+</p>
+<p><strong class="strong">Example 28.4.</strong>  The following function records the date of the last modification of every row before it is stored, provided the table has a column <samp class="samp">modified</samp>.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">defun</span> <span class="pr-f">my/tabularium-stamp-modified</span> ()
+  <span class="pr-s">&quot;Set the column `</span><span class="pr-n">modified</span><span class="pr-s">' of the current form to today.&quot;</span>
+  (<span class="pr-k">when</span> (tabularium-schema-column 'modified)
+    (<span class="pr-k">setf</span> (tabularium-form-value 'modified)
+          (format-time-string <span class="pr-s">&quot;%Y-%m-%d&quot;</span>))))
+
+(add-hook 'tabularium-form-pre-submit-hook
+          #'my/tabularium-stamp-modified)
+</pre></div>
+
+<p><strong class="strong">Example 28.5.</strong>  The following command opens the form of a new reading and, once the reading is saved, reports the number of readings recorded for its instrument.  The function is added to the hook only in the buffer of this form, so that other forms are unaffected.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">defun</span> <span class="pr-f">my/readings-enter</span> ()
+  <span class="pr-s">&quot;Enter a reading in a form, and count the readings of its instrument.&quot;</span>
+  (<span class="pr-k">interactive</span>)
+  (<span class="pr-k">with-current-buffer</span> (tabularium-form-open <span class="pr-s">&quot;readings&quot;</span>)
+    (add-hook 'tabularium-form-post-submit-functions
+              (<span class="pr-k">lambda</span> (id added)
+                (<span class="pr-k">when</span> added
+                  (<span class="pr-k">let</span> ((instrument (alist-get 'instrument
+                                               (tabularium-get-row <span class="pr-s">&quot;readings&quot;</span> id))))
+                    (message <span class="pr-s">&quot;%d readings of this instrument&quot;</span>
+                             (length (tabularium-select-rows
+                                      <span class="pr-s">&quot;readings&quot;</span>
+                                      <span class="pr-b">:columns</span> '(id)
+                                      <span class="pr-b">:where</span> <span class="pr-s">&quot;instrument = ?&quot;</span>
+                                      <span class="pr-b">:params</span> (list instrument)))))))
+              nil t)))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Form-Values">
+<h3 class="section" id="Form-Values-1"><span><span class="pr-hnum">28.8</span> Form Values<a class="copiable-link" href="#Form-Values-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-form_002c-values-of"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dopen"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dbuffer"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dvalue"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dset_002dvalue"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dchange_002dvalue"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dvalues"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002doriginal_002dvalue"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dset_002dinitial_002dvalue"></a>
+
+<p>A program opens a form, and finds the form that the user has opened, with the following functions.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-form-open SCHEMA &amp;optional ID)</code></dt>
+<dd><p>Open the form of the row ID of SCHEMA, or of a new row when ID is <code class="code">nil</code>, and return the buffer of the form.  SCHEMA is first made the open table, as by <code class="code">tabularium-open-table</code>, and the form is opened as <code class="code">tabularium-entry-form</code> opens it, whichever buffer is current.  Once saved, the form returns to the view from which it was opened when that is a view of SCHEMA, and otherwise to the view of SCHEMA.  For a new row, the functions of <code class="code">tabularium-form-new-hook</code> have run by the time the buffer is returned.
+</p></dd>
+<dt><code class="code">(tabularium-form-buffer)</code></dt>
+<dd><p>The buffer of the form, or <code class="code">nil</code> when no form is open.
+</p></dd>
+</dl>
+
+<p>The following functions work on the form of the current buffer, and signal an error in any other buffer.  A column is designated by a symbol.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-form-value COLUMN)</code></dt>
+<dd><p>The value of COLUMN.  It is a generalized variable: <code class="code">(setf (tabularium-form-value COLUMN) VALUE)</code> sets the value as <code class="code">tabularium-form-set-value</code> does.
+</p></dd>
+<dt><code class="code">(tabularium-form-set-value COLUMN VALUE)</code></dt>
+<dd><p>Set COLUMN to VALUE, and return VALUE, doing nothing else: the functions of <code class="code">tabularium-form-field-changed-functions</code> are not run, the columns filled from COLUMN are not filled, and the form is not drawn again.
+</p></dd>
+<dt><code class="code">(tabularium-form-change-value COLUMN VALUE)</code></dt>
+<dd><p>Set COLUMN to VALUE as an edit of it does, and return VALUE: the functions of <code class="code">tabularium-form-field-changed-functions</code> are run, and the empty columns whose <code class="code">:autofill</code> names COLUMN are filled (<em class="emph">see</em> <a class="ref" href="Schema-Files.html#Autofill">23.8 Autofill</a>).  The form is drawn again only by <code class="code">tabularium-form-render</code>.
+</p></dd>
+<dt><code class="code">(tabularium-form-values)</code></dt>
+<dd><p>The values of the form, as a fresh association list from column names to values, which may be altered without effect on the form.
+</p></dd>
+<dt><code class="code">(tabularium-form-original-value COLUMN)</code></dt>
+<dd><p>The value of COLUMN when the form was opened or last saved.  A form whose values all equal their original values has no unsaved change.
+</p></dd>
+<dt><code class="code">(tabularium-form-set-initial-value COLUMN VALUE)</code></dt>
+<dd><p>Set COLUMN to VALUE as a value with which the form begins, and return VALUE.  Such a value is no unsaved change, so that a form holding nothing else is closed without a question.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Form-Context">
+<h3 class="section" id="Form-Context-1"><span><span class="pr-hnum">28.9</span> Form Context<a class="copiable-link" href="#Form-Context-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-form_002c-context-of"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dtable"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dediting_002did"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dfirst_002dfield_002dline"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dfooter_002dstart"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dset_002dreturn_002dbuffer"></a>
+
+<p>During and after the drawing of a form, the following buffer-local variables describe it.  They are to be read, not set.
+</p>
+<dl class="table">
+<dt><code class="code">tabularium-form-table</code></dt>
+<dd><p>The internal name of the table.
+</p></dd>
+<dt><code class="code">tabularium-form-editing-id</code></dt>
+<dd><p>The row identifier of the row being edited, or <code class="code">nil</code> for a new row.
+</p></dd>
+<dt><code class="code">tabularium-form-first-field-line</code></dt>
+<dd><p>The line of the first column of the form.
+</p></dd>
+<dt><code class="code">tabularium-form-footer-start</code></dt>
+<dd><p>The position at which the hint lines begin.
+</p></dd>
+</dl>
+
+<p>The function <code class="code">(tabularium-form-set-return-buffer BUFFER)</code> makes BUFFER the buffer to which the form returns once its row is saved: BUFFER is displayed and reverted in place of the view of the table of the form, and its <code class="code">revert-buffer-function</code> is therefore to draw it anew.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Drawing-the-Form">
+<h3 class="section" id="Drawing-the-Form-1"><span><span class="pr-hnum">28.10</span> Drawing the Form<a class="copiable-link" href="#Drawing-the-Form-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-form_002c-drawing"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002drender"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dedited_002dp"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dall_002dnav_002dpositions"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dfields"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dset_002dfields"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dfield_002doverlay"></a>
+
+<dl class="table">
+<dt><code class="code">(tabularium-form-render)</code></dt>
+<dd><p>Draw the form again.  It is called after an extension alters what it has inserted, and after values set by a program are to be shown.
+</p></dd>
+<dt><code class="code">(tabularium-form-edited-p)</code></dt>
+<dd><p>Non-<code class="code">nil</code> when the form has unsaved changes.
+</p></dd>
+<dt><code class="code">(tabularium-form-all-nav-positions)</code></dt>
+<dd><p>The positions visited by the commands that move between columns, in order, navigable lines included.
+</p></dd>
+<dt><code class="code">(tabularium-form-fields)</code></dt>
+<dd><p>The column plists of the form, in the order in which it shows them.  Within <code class="code">tabularium-form-pre-render-hook</code>, <code class="code">(setf (tabularium-form-fields) FIELDS)</code> replaces them, as <code class="code">tabularium-form-set-fields</code> does.
+</p></dd>
+<dt><code class="code">(tabularium-form-set-fields FIELDS)</code></dt>
+<dd><p>Make the column plists FIELDS the columns that the form shows, in their order, and return FIELDS.  FIELDS holds plists that <code class="code">tabularium-form-fields</code> returned, in another order or with other labels, and it is set within <code class="code">tabularium-form-pre-render-hook</code>, before the form is laid out.  A column left out is not shown, and its value is still saved.
+</p></dd>
+<dt><code class="code">(tabularium-form-field-overlay COLUMN)</code></dt>
+<dd><p>The overlay over the value of COLUMN, or <code class="code">nil</code>.  It exists once the form is drawn, as within <code class="code">tabularium-form-render-hook</code>, where text may be placed after it.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Header-Functions">
+<h3 class="section" id="Header-Functions-1"><span><span class="pr-hnum">28.11</span> Header Functions<a class="copiable-link" href="#Header-Functions-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-header-function"></a>
+<a class="index-entry-id" id="index-tabularium_002dform_002dheader_002dfunction"></a>
+
+<p>A <em class="emph">header function</em> returns a string inserted between the title of the form and its columns (such as a citation, a summary, or an instruction); it takes no arguments and returns a string or <code class="code">nil</code>.  It is installed for every row of a table with the schema property <code class="code">:header-function</code>, or for one buffer with the buffer-local variable <code class="code">tabularium-form-header-function</code>, which takes precedence.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Navigable-Lines">
+<h3 class="section" id="Navigable-Lines-1"><span><span class="pr-hnum">28.12</span> Navigable Lines<a class="copiable-link" href="#Navigable-Lines-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-navigable-lines"></a>
+
+<p>The text property <code class="code">tabularium-navigable</code> marks lines inserted by an extension that are to be visited by the commands that move between columns of the form.  A line so marked is reached by <code class="code">tabularium-form-next-field</code> as a column is.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Key-Hints">
+<h3 class="section" id="Key-Hints-1"><span><span class="pr-hnum">28.13</span> Key Hints<a class="copiable-link" href="#Key-Hints-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-hint-lines_002c-of-a-package"></a>
+<a class="index-entry-id" id="index-tabularium_002dhint_002dline"></a>
+<a class="index-entry-id" id="index-tabularium_002drecord_002dhint_002dkeymap"></a>
+
+<p>The hint lines of the package read their keys from the keymaps whenever they are drawn (<em class="emph">see</em> <a class="ref" href="Menus-and-Key-Bindings.html#Hint-Lines">24.4 Hint Lines</a>).  A package names the keys of its own buffers in the same manner.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-hint-line MAP &amp;rest ITEMS)</code></dt>
+<dd><p>A line naming the keys that the keymap MAP binds to the commands of ITEMS.  Each item is a list <samp class="samp">(LABEL SLOT...)</samp>, and each slot a list <samp class="samp">(COMMAND KEY [SHOWN])</samp>.  KEY, in the syntax of <code class="code">kbd</code>, is named while MAP still binds it to COMMAND, written as SHOWN when SHOWN is given; otherwise the keys to which COMMAND has been moved are named.  The keys that the user has bound to COMMAND besides follow.  An item none of whose commands is bound is left out.  The line is indented two columns and ends with a newline, and it is empty when every item is left out.
+</p></dd>
+<dt><code class="code">(tabularium-record-hint-keymap MAP)</code></dt>
+<dd><p>Record the keymap MAP as its package defines it, and return MAP.  A key that MAP binds later, and that the record lacks, is named in a hint as a key that the user added.  A package records each keymap that its hints read once, when the package is loaded, before the user can have changed it.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Details-Buffers">
+<h3 class="section" id="Details-Buffers-1"><span><span class="pr-hnum">28.14</span> Details Buffers<a class="copiable-link" href="#Details-Buffers-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-details-buffer_002c-of-a-package"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dmode"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002drefresh"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dset_002drenderer"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002ddisplay"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dbegin"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dsection"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dfield"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dend"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dfooter"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dfit"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dwrap"></a>
+<a class="index-entry-id" id="index-tabularium_002ddetails_002dwidth"></a>
+
+<p>The buffers that describe a database, a table, or a column are <em class="emph">details buffers</em>.  Each is drawn as a <em class="emph">box</em>: a title set in a double rule, sections under headings, and lines of labels and values, closed by a second double rule and followed by hint lines.  A package may draw buffers of its own in the same manner, in a major mode derived from <code class="code">tabularium-details-mode</code>, in which <code class="code">tabularium-details-refresh</code> (default key sequences <kbd class="kbd">g</kbd> and <kbd class="kbd">=</kbd>) draws the buffer again.  The constant <code class="code">tabularium-details-width</code> is the width of the box in columns.
+</p>
+<dl class="table">
+<dt><code class="code">(tabularium-details-set-renderer FUNCTION)</code></dt>
+<dd><p>Make FUNCTION, of no arguments, the function that draws the current details buffer, and return FUNCTION.  It is called once the mode is turned on and before the buffer is first drawn; <code class="code">tabularium-details-refresh</code> calls FUNCTION again with <code class="code">inhibit-read-only</code> bound to <code class="code">t</code>.
+</p></dd>
+<dt><code class="code">(tabularium-details-display BUFFER)</code></dt>
+<dd><p>Display BUFFER as the package displays its details buffers, giving its window the width that <code class="code">tabularium-popup-width</code> requests; select the window and return it, or return <code class="code">nil</code> when BUFFER could not be displayed.
+</p></dd>
+<dt><code class="code">(tabularium-details-begin TITLE)</code></dt>
+<dd><p>Erase the current buffer and begin a box titled TITLE.
+</p></dd>
+<dt><code class="code">(tabularium-details-section NAME)</code></dt>
+<dd><p>Insert the heading of the section NAME.
+</p></dd>
+<dt><code class="code">(tabularium-details-field LABEL VALUE)</code></dt>
+<dd><p>Insert LABEL and VALUE as a line.  A list is shown one item to a line, and a long value wraps beneath itself.  A colon is added to LABEL when it lacks one.
+</p></dd>
+<dt><code class="code">(tabularium-details-end &amp;optional MAP &amp;rest ITEMS)</code></dt>
+<dd><p>Close the box, and name beneath it in one hint line the keys that quit and refresh the buffer, followed by those of ITEMS (read as by <code class="code">tabularium-hint-line</code>).  MAP holds the keys; it is the local map of the buffer by default.
+</p></dd>
+<dt><code class="code">(tabularium-details-footer)</code></dt>
+<dd><p>The line that closes the box, without a final newline, for a buffer that writes its hint lines itself.
+</p></dd>
+<dt><code class="code">(tabularium-details-fit TEXT &amp;optional WIDTH)</code></dt>
+<dd><p>TEXT shortened to WIDTH columns with an ellipsis, or TEXT whole when it fits; WIDTH defaults to the width of the box less its margin.
+</p></dd>
+<dt><code class="code">(tabularium-details-wrap TEXT INDENT &amp;optional HANG)</code></dt>
+<dd><p>The list of lines into which TEXT is broken at spaces to fit the box, the first indented INDENT columns and the others INDENT and HANG more, 4 by default.
+</p></dd>
+</dl>
+
+<p><strong class="strong">Example 28.6.</strong>  The following code describes the readings of one instrument in a details buffer, which <code class="code">tabularium-details-refresh</code> draws again and the key <kbd class="kbd">a</kbd> adds to.  The keymap is recorded as it is defined, so that its hints distinguish the keys the package binds from those the user adds.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">defvar</span> <span class="pr-v">my/readings-mode-map</span>
+  (<span class="pr-k">let</span> ((map (make-sparse-keymap)))
+    (set-keymap-parent map tabularium-details-mode-map)
+    (define-key map (kbd <span class="pr-s">&quot;a&quot;</span>) #'my/readings-enter)
+    map)
+  <span class="pr-s">&quot;Keymap for `</span><span class="pr-n">my/readings-mode</span><span class="pr-s">'.&quot;</span>)
+
+(tabularium-record-hint-keymap my/readings-mode-map)
+
+(<span class="pr-k">define-derived-mode</span> <span class="pr-f">my/readings-mode</span> tabularium-details-mode <span class="pr-s">&quot;Readings&quot;</span>
+  <span class="pr-s">&quot;Mode for the readings of one instrument.&quot;</span>)
+
+(<span class="pr-k">defvar-local</span> <span class="pr-v">my/readings-instrument</span> nil
+  <span class="pr-s">&quot;The identifier of the instrument the buffer describes.&quot;</span>)
+
+(<span class="pr-k">defun</span> <span class="pr-f">my/readings--render</span> ()
+  <span class="pr-s">&quot;Draw the readings of `</span><span class="pr-n">my/readings-instrument</span><span class="pr-s">'.&quot;</span>
+  (<span class="pr-k">let</span> ((rows (tabularium-select-rows
+               <span class="pr-s">&quot;readings&quot;</span>
+               <span class="pr-b">:columns</span> '(date value)
+               <span class="pr-b">:where</span> <span class="pr-s">&quot;instrument = ?&quot;</span>
+               <span class="pr-b">:params</span> (list my/readings-instrument)
+               <span class="pr-b">:order</span> <span class="pr-s">&quot;date DESC&quot;</span>)))
+    (tabularium-details-begin
+     (format <span class="pr-s">&quot;Readings: %s&quot;</span>
+             (tabularium-fk-display-text
+              (tabularium-column-fk
+               (tabularium-schema-column 'instrument <span class="pr-s">&quot;readings&quot;</span>))
+              my/readings-instrument)))
+    (tabularium-details-section <span class="pr-s">&quot;Summary&quot;</span>)
+    (tabularium-details-field <span class="pr-s">&quot;Readings&quot;</span> (length rows))
+    (tabularium-details-field <span class="pr-s">&quot;Latest&quot;</span> (alist-get 'date (car rows)))
+    (tabularium-details-end nil '(<span class="pr-s">&quot;Add&quot;</span> (my/readings-enter <span class="pr-s">&quot;a&quot;</span>)))))
+
+(<span class="pr-k">defun</span> <span class="pr-f">my/readings-describe</span> (instrument)
+  <span class="pr-s">&quot;Describe the readings of INSTRUMENT, an identifier.&quot;</span>
+  (<span class="pr-k">let</span> ((buffer (get-buffer-create <span class="pr-s">&quot;*Readings*&quot;</span>)))
+    (<span class="pr-k">with-current-buffer</span> buffer
+      (my/readings-mode)
+      (<span class="pr-k">setq</span> my/readings-instrument instrument)
+      (tabularium-details-set-renderer #'my/readings--render)
+      (<span class="pr-k">let</span> ((inhibit-read-only t))
+        (my/readings--render))
+      (goto-char (point-min)))
+    (tabularium-details-display buffer)))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Views-and-Formulae">
+<h3 class="section" id="Views-and-Formulae-1"><span><span class="pr-hnum">28.15</span> Views and Formulae<a class="copiable-link" href="#Views-and-Formulae-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002drow_002did_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dcompute_002doperator_002dp"></a>
+
+<dl class="table">
+<dt><code class="code">(tabularium-row-id-at-point)</code></dt>
+<dd><p>The identifier of the row at point in a view, or <code class="code">nil</code> when point is on no row.
+</p></dd>
+<dt><code class="code">(tabularium-compute-operator-p NAME)</code></dt>
+<dd><p>Non-<code class="code">nil</code> when the formulae of <code class="code">tabularium-compute</code> have the operator NAME, a symbol (<em class="emph">see</em> <a class="ref" href="Computed-Columns.html#Operators">17.4 Operators</a>).  An operator that a formula does not name (such as <code class="code">sum-expr</code>), into which <code class="code">children</code> is translated over a column that the child table computes, may also be asked about.  A package whose formulae need an operator that earlier versions lack asks before it declares them, and refuses with a message naming the version required.
+</p></dd>
+</dl>
+
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Troubleshooting.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></span></a>
+<a class="pr-pager-next" href="Key-Binding-Reference.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

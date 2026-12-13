@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Schema Files (Tabularium User Manual)</title>
+
+<meta name="description" content="Schema Files (Tabularium User Manual)">
+<meta name="keywords" content="Schema Files (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Menus-and-Key-Bindings.html#Menus-and-Key-Bindings" rel="next" title="Menus and Key Bindings">
+<link href="Duplicating-Data.html#Duplicating-Data" rel="prev" title="Duplicating Data">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+ul.mark-bullet {list-style-type: disc}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Schema-Files.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Schema Files (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Schema-Files.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Schema-Files.html" aria-current="page"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Schema-Files.html#Schema-File-Anatomy"><span class="pr-num">23.1</span><span class="pr-title">Schema File Anatomy</span></a></li>
+<li><a href="Schema-Files.html#Schema-Properties"><span class="pr-num">23.2</span><span class="pr-title">Schema Properties</span></a></li>
+<li><a href="Schema-Files.html#Column-Types"><span class="pr-num">23.3</span><span class="pr-title">Column Types</span></a></li>
+<li><a href="Schema-Files.html#Column-Properties"><span class="pr-num">23.4</span><span class="pr-title">Column Properties</span></a></li>
+<li><a href="Schema-Files.html#Default-Values"><span class="pr-num">23.5</span><span class="pr-title">Default Values</span></a></li>
+<li><a href="Schema-Files.html#Validation"><span class="pr-num">23.6</span><span class="pr-title">Validation</span></a></li>
+<li><a href="Schema-Files.html#Completion-Sources"><span class="pr-num">23.7</span><span class="pr-title">Completion Sources</span></a></li>
+<li><a href="Schema-Files.html#Autofill"><span class="pr-num">23.8</span><span class="pr-title">Autofill</span></a></li>
+<li><a href="Schema-Files.html#Several-Tables-in-One-Database"><span class="pr-num">23.9</span><span class="pr-title">Several Tables in One Database</span></a></li>
+<li><a href="Schema-Files.html#Indices"><span class="pr-num">23.10</span><span class="pr-title">Indices</span></a></li>
+<li><a href="Schema-Files.html#Editing-and-Reloading-a-Schema"><span class="pr-num">23.11</span><span class="pr-title">Editing and Reloading a Schema</span></a></li>
+<li><a href="Schema-Files.html#Rebuilding-Tables"><span class="pr-num">23.12</span><span class="pr-title">Rebuilding Tables</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Schema-Files">
+<h2 class="chapter" id="Schema-Files-1"><span><span class="pr-hnum">23</span> Schema Files<a class="copiable-link" href="#Schema-Files-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-schema-files"></a>
+
+<p>A schema file states the structure of every table of one database.  This chapter defines its contents: the properties of a schema, the types and properties of columns, the rules of validation, completion, and autofill, the arrangement of several tables in one file, and indices.  It then describes the editing and reloading of a schema and the rebuilding of tables.  The saved views and highlight rules that a schema declares are described in <a class="ref" href="Saved-Views.html#Declared-Views">15.2 Declared Views</a> and <a class="ref" href="Highlighting.html#Declared-Highlighting">13.5 Declared Highlighting</a>.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Schema-File-Anatomy">Schema File Anatomy</a></li>
+<li><a href="#Schema-Properties">Schema Properties</a></li>
+<li><a href="#Column-Types">Column Types</a></li>
+<li><a href="#Column-Properties">Column Properties</a></li>
+<li><a href="#Default-Values">Default Values</a></li>
+<li><a href="#Validation">Validation</a></li>
+<li><a href="#Completion-Sources">Completion Sources</a></li>
+<li><a href="#Autofill">Autofill</a></li>
+<li><a href="#Several-Tables-in-One-Database">Several Tables in One Database</a></li>
+<li><a href="#Indices">Indices</a></li>
+<li><a href="#Editing-and-Reloading-a-Schema">Editing and Reloading a Schema</a></li>
+<li><a href="#Rebuilding-Tables">Rebuilding Tables</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Schema-File-Anatomy">
+<h3 class="section" id="Schema-File-Anatomy-1"><span><span class="pr-hnum">23.1</span> Schema File Anatomy<a class="copiable-link" href="#Schema-File-Anatomy-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-schema-file_002c-anatomy"></a>
+<a class="index-entry-id" id="index-tabularium_002ddefine_002dschema"></a>
+
+<p><strong class="strong">Example 23.1.</strong>  The following schema file declares the table of household expenses from the tutorial (<em class="emph">see</em> <a class="ref" href="Tutorial.html#Tutorial">3 Tutorial</a>), extended with a default date, historical completion, a saved view, and a highlight rule.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(tabularium-define-schema <span class="pr-s">&quot;expenses&quot;</span>
+  <span class="pr-b">:file</span> <span class="pr-s">&quot;~/Documents/household_expenses.db&quot;</span>
+  <span class="pr-b">:label</span> <span class="pr-s">&quot;Expenses&quot;</span>
+  <span class="pr-b">:columns</span>
+  '((<span class="pr-b">:name</span> row_id <span class="pr-b">:type</span> integer <span class="pr-b">:label</span> <span class="pr-s">&quot;&lt;id&gt;&quot;</span> <span class="pr-b">:pk</span> t <span class="pr-b">:auto-primary</span> t
+     <span class="pr-b">:width</span> 5)
+    (<span class="pr-b">:name</span> date <span class="pr-b">:type</span> date <span class="pr-b">:label</span> <span class="pr-s">&quot;Date&quot;</span> <span class="pr-b">:required</span> t <span class="pr-b">:default</span> today
+     <span class="pr-b">:width</span> 12)
+    (<span class="pr-b">:name</span> category <span class="pr-b">:type</span> choice <span class="pr-b">:label</span> <span class="pr-s">&quot;Category&quot;</span> <span class="pr-b">:width</span> 12
+     <span class="pr-b">:choice</span> (<span class="pr-s">&quot;Food&quot;</span> <span class="pr-s">&quot;Transport&quot;</span> <span class="pr-s">&quot;Utilities&quot;</span> <span class="pr-s">&quot;Other&quot;</span>))
+    (<span class="pr-b">:name</span> amount <span class="pr-b">:type</span> number <span class="pr-b">:label</span> <span class="pr-s">&quot;Amount&quot;</span> <span class="pr-b">:required</span> t
+     <span class="pr-b">:decimals</span> 2 <span class="pr-b">:width</span> 10)
+    (<span class="pr-b">:name</span> note <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Note&quot;</span> <span class="pr-b">:width</span> 30
+     <span class="pr-b">:complete</span> historical))
+  <span class="pr-b">:quick-entry-columns</span> '(date category amount)
+  <span class="pr-b">:default-sort</span> 'desc
+  <span class="pr-b">:views</span>
+  '((<span class="pr-b">:label</span> <span class="pr-s">&quot;Large&quot;</span>
+     <span class="pr-b">:filter</span> <span class="pr-s">&quot;amount &gt; 100&quot;</span>
+     <span class="pr-b">:sort</span> ((amount . desc))))
+  <span class="pr-b">:highlight</span>
+  '((<span class="pr-b">:scope</span> cell <span class="pr-b">:column</span> amount <span class="pr-b">:built-in</span> compare
+     <span class="pr-b">:op</span> <span class="pr-s">&quot;&gt;&quot;</span> <span class="pr-b">:operand</span> <span class="pr-s">&quot;100&quot;</span> <span class="pr-b">:face</span> tabularium-highlight-bg-red)))
+</pre></div>
+
+<p>The first argument of <code class="code">tabularium-define-schema</code> is the internal name of the table.  The remaining arguments form a property list, of which only <code class="code">:file</code> and <code class="code">:columns</code> are required.  The value of <code class="code">:columns</code> is quoted, since it is data rather than code; the same holds for every list-valued property.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Schema-Properties">
+<h3 class="section" id="Schema-Properties-1"><span><span class="pr-hnum">23.2</span> Schema Properties<a class="copiable-link" href="#Schema-Properties-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-schema-properties"></a>
+
+<p>The properties of a schema are the following.
+</p>
+<div class="float" id="tab_003aschema_002dproperties">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Property</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">:file</code></td><td>string</td><td>The database file, abbreviated with <samp class="samp">~</samp> where possible</td></tr>
+<tr><td><code class="code">:columns</code></td><td>list of property lists</td><td>The columns of the table, in their default order</td></tr>
+<tr><td><code class="code">:table</code></td><td>string</td><td>The SQL name of the table, when it differs from the schema name</td></tr>
+<tr><td><code class="code">:label</code></td><td>string</td><td>The label under which the table is displayed</td></tr>
+<tr><td><code class="code">:quick-entry-columns</code></td><td>list of symbols</td><td>The columns prompted for by quick entry</td></tr>
+<tr><td><code class="code">:default-sort</code></td><td>symbol, pair, or list</td><td>The default order of the rows</td></tr>
+<tr><td><code class="code">:order-column</code></td><td>symbol</td><td>The integer column by which the rows are ordered by hand</td></tr>
+<tr><td><code class="code">:order-within</code></td><td>list of symbols</td><td>The columns within whose values the rows are ordered by hand</td></tr>
+<tr><td><code class="code">:ordinal</code></td><td>string</td><td>The label of a column numbering the rows as shown</td></tr>
+<tr><td><code class="code">:display-column</code></td><td>symbol</td><td>The column by whose value a row is named in place of its key</td></tr>
+<tr><td><code class="code">:indices</code></td><td>list of lists</td><td>Indices of several columns, each the list of its columns</td></tr>
+<tr><td><code class="code">:views</code></td><td>list of property lists</td><td>Saved views</td></tr>
+<tr><td><code class="code">:highlight</code></td><td>list of property lists</td><td>Highlight rules applied to every view of the table</td></tr>
+<tr><td><code class="code">:read-only</code></td><td>boolean</td><td>Whether the table refuses modification</td></tr>
+<tr><td><code class="code">:export-file</code></td><td>string</td><td>The default destination of an export</td></tr>
+<tr><td><code class="code">:header-function</code></td><td>function</td><td>A function whose string result heads the form of a row</td></tr>
+<tr><td><code class="code">:join</code></td><td>list</td><td>The specification of a join, in place of stored rows</td></tr>
+<tr><td><code class="code">:pivot</code></td><td>property list</td><td>The specification of a pivot, in place of stored rows</td></tr>
+<tr><td><code class="code">:backend</code></td><td>symbol</td><td>The database backend, <code class="code">sqlite</code> by default</td></tr>
+<tr><td><code class="code">:connection</code></td><td>property list</td><td>Connection parameters for a server backend</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.1: </strong>Properties of a schema.</p></div></div>
+<p>A schema with <code class="code">:join</code> or <code class="code">:pivot</code> derives its columns from its specification and is always read-only; such schemata are described in <a class="ref" href="Joins.html#Joins">19 Joins</a> and <a class="ref" href="Pivots.html#Pivots">20 Pivots</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Column-Types">
+<h3 class="section" id="Column-Types-1"><span><span class="pr-hnum">23.3</span> Column Types<a class="copiable-link" href="#Column-Types-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-column-types"></a>
+<a class="index-entry-id" id="index-types"></a>
+
+<p>Every column has one of eight types.  The type governs entry, validation, storage, ordering, and the operations offered for the column.
+</p>
+<div class="float" id="tab_003acolumn_002dtypes">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Type</th><th>Values</th><th>Storage (SQLite)</th></tr></thead>
+<tbody><tr><td><code class="code">text</code></td><td>Free text</td><td><code class="code">TEXT</code></td></tr>
+<tr><td><code class="code">integer</code></td><td>Whole numbers</td><td><code class="code">INTEGER</code></td></tr>
+<tr><td><code class="code">number</code></td><td>Decimal numbers</td><td><code class="code">REAL</code></td></tr>
+<tr><td><code class="code">date</code></td><td>Calendar dates, <samp class="samp">YYYY-MM-DD</samp></td><td><code class="code">TEXT</code>, in ISO 8601 form</td></tr>
+<tr><td><code class="code">time</code></td><td>Times of day, <samp class="samp">HH:MM</samp> or <samp class="samp">HH:MM:SS</samp></td><td><code class="code">TEXT</code>, in ISO 8601 form</td></tr>
+<tr><td><code class="code">datetime</code></td><td>Timestamps, <samp class="samp">YYYY-MM-DD HH:MM[:SS]</samp></td><td><code class="code">TEXT</code>, in ISO 8601 form</td></tr>
+<tr><td><code class="code">choice</code></td><td>One value of a declared list</td><td><code class="code">TEXT</code>, with a <code class="code">CHECK</code> clause</td></tr>
+<tr><td><code class="code">boolean</code></td><td>One value of a true and false pair</td><td><code class="code">TEXT</code></td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.2: </strong>Column types.</p></div></div>
+<p>Dates, times, and timestamps are stored as ISO 8601 text, whose lexical order coincides with chronological order; consequently every comparison of such values may be performed as a comparison of strings.  A timestamp may be entered with either a space or the letter <samp class="samp">T</samp> between its date and its time, and it is always written with a space.
+</p>
+<p>A <code class="code">boolean</code> column holds one of a pair of values, such as <samp class="samp">yes</samp> / <samp class="samp">no</samp> or <samp class="samp">TRUE</samp> / <samp class="samp">FALSE</samp>.  The pair is either declared with <code class="code">:boolean-pair</code> or inferred from the first value entered; thereafter only the two values of the pair are accepted.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Column-Properties">
+<h3 class="section" id="Column-Properties-1"><span><span class="pr-hnum">23.4</span> Column Properties<a class="copiable-link" href="#Column-Properties-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-column-properties"></a>
+
+<p>The properties of a column are the following.  Only <code class="code">:name</code> is required; <code class="code">:type</code> defaults to <code class="code">text</code>.
+</p>
+<div class="float" id="tab_003acolumn_002dproperties">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Property</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody><tr><td><code class="code">:name</code></td><td>symbol</td><td>The internal name of the column</td></tr>
+<tr><td><code class="code">:type</code></td><td>symbol</td><td>One of the eight column types</td></tr>
+<tr><td><code class="code">:label</code></td><td>string</td><td>The label of the column</td></tr>
+<tr><td><code class="code">:pk</code></td><td>boolean</td><td>Primary key; membership in the key</td></tr>
+<tr><td><code class="code">:aux</code></td><td>boolean</td><td>Auxiliary (hidden) status</td></tr>
+<tr><td><code class="code">:default</code></td><td>value, symbol, or function</td><td>The default value with which a new row begins</td></tr>
+<tr><td><code class="code">:width</code></td><td>integer</td><td>The width of the column in the view</td></tr>
+<tr><td><code class="code">:required</code></td><td>boolean</td><td>Whether an empty value is refused</td></tr>
+<tr><td><code class="code">:choice</code></td><td>list of strings</td><td>The values offered, the only ones a <code class="code">choice</code> column accepts</td></tr>
+<tr><td><code class="code">:validate</code></td><td>function</td><td>A function of the value returning an error string, or <code class="code">nil</code> if valid</td></tr>
+<tr><td><code class="code">:complete</code></td><td>symbol or property list</td><td>The source of completion candidates</td></tr>
+<tr><td><code class="code">:autofill</code></td><td>symbol or list</td><td>The column from whose entry the column is filled in the form</td></tr>
+<tr><td><code class="code">:long</code></td><td>boolean</td><td>Long-form text entry</td></tr>
+<tr><td><code class="code">:long-mode</code></td><td>symbol</td><td>The major mode of the long-form text entry buffer</td></tr>
+<tr><td><code class="code">:boolean-pair</code></td><td>list of two strings</td><td>The true/false values of a <code class="code">boolean</code> column</td></tr>
+<tr><td><code class="code">:computed</code></td><td>formula, function, or string</td><td>The definition of a computed column</td></tr>
+<tr><td><code class="code">:unique</code></td><td>boolean</td><td>Whether two rows may share a value</td></tr>
+<tr><td><code class="code">:auto-primary</code></td><td>boolean</td><td>Whether the key was added by the package</td></tr>
+<tr><td><code class="code">:index</code></td><td>boolean</td><td>Whether the column is indexed, as a foreign key is by default</td></tr>
+<tr><td><code class="code">:decimals</code></td><td>integer</td><td>The decimal places with which a number is displayed</td></tr>
+<tr><td><code class="code">:pattern</code></td><td>string</td><td>A regular expression that every value must match</td></tr>
+<tr><td><code class="code">:pattern-help</code></td><td>string</td><td>The message shown when a value fails <code class="code">:pattern</code></td></tr>
+<tr><td><code class="code">:fk</code></td><td>property list</td><td>A foreign key to another table</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.3: </strong>Properties of a column.</p></div></div>
+<p>A property not given in this table is named in a warning when the schema is loaded, and is otherwise ignored, since it is most often a property written in the wrong place.  The property <code class="code">:decimals</code> affects display only; the stored value retains its full precision.  An empty value of a <code class="code">:unique</code> column is stored as <code class="code">NULL</code>, so that any number of rows may leave the column empty.  The property <code class="code">:width</code> is a preference, which the view respects when the window permits.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Default-Values">
+<h3 class="section" id="Default-Values-1"><span><span class="pr-hnum">23.5</span> Default Values<a class="copiable-link" href="#Default-Values-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-default-values"></a>
+
+<p>The property <code class="code">:default</code> supplies the value with which the form of a new row begins.  It may be a literal value, a function of no arguments, or one of two symbols interpreted according to the type of the column.
+</p>
+<dl class="table">
+<dt><code class="code">today</code></dt>
+<dd><p>The current date, formatted by <code class="code">tabularium-date-format</code>.
+</p></dd>
+<dt><code class="code">now</code></dt>
+<dd><p>For a <code class="code">time</code> column, the current time, formatted by <code class="code">tabularium-time-format</code>; for a <code class="code">date</code> column, the current date; for any other column, the current timestamp, formatted by <code class="code">tabularium-datetime-format</code>.
+</p></dd>
+</dl>
+
+<p>In the form buffer, <code class="code">tabularium-form-set-default</code> (default key sequences <kbd class="kbd">=</kbd> and <kbd class="kbd">C-c C-d</kbd>) restores the default of the current column.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Validation">
+<h3 class="section" id="Validation-1"><span><span class="pr-hnum">23.6</span> Validation<a class="copiable-link" href="#Validation-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-validation"></a>
+<a class="index-entry-id" id="index-pattern"></a>
+
+<p>Every value entered at a prompt is validated before it is accepted.  Validation proceeds in three stages, and the first failure ends it.
+</p>
+<ol class="enumerate">
+<li> The value is checked against the type of the column: an integer column accepts only integers, a date column only dates, and so forth.
+</li><li> When the column has <code class="code">:pattern</code>, the value must match that regular expression in its entirety.  The match is case-sensitive, so that a pattern meant to admit both cases must say so, as <code class="code">[A-Za-z]+</code> rather than <code class="code">[A-Z]+</code>.
+</li><li> When the column has <code class="code">:validate</code>, the function is called with the value and must return <code class="code">nil</code>.  Any string it returns is shown as the reason for refusal.
+</li></ol>
+
+<p>An empty value passes every stage, so that any column that is not required may be cleared.  When a value is refused, the prompt is offered again with the refused value as its initial contents.
+</p>
+<p><strong class="strong">Example 23.2.</strong>  The following column accepts a postal code of exactly five digits, explains its pattern when the pattern fails, and refuses the code 00000 by a separate test.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> zip <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;ZIP Code&quot;</span>
+ <span class="pr-b">:pattern</span> <span class="pr-s">&quot;[0-9]\\{5\\}&quot;</span>
+ <span class="pr-b">:pattern-help</span> <span class="pr-s">&quot;A ZIP code has five digits&quot;</span>
+ <span class="pr-b">:validate</span> (<span class="pr-k">lambda</span> (value)
+             (<span class="pr-k">and</span> (equal value <span class="pr-s">&quot;00000&quot;</span>)
+                  <span class="pr-s">&quot;The code 00000 is not assigned&quot;</span>)))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Completion-Sources">
+<h3 class="section" id="Completion-Sources-1"><span><span class="pr-hnum">23.7</span> Completion Sources<a class="copiable-link" href="#Completion-Sources-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-completion-sources"></a>
+<a class="index-entry-id" id="index-completion"></a>
+
+<p>The property <code class="code">:complete</code> determines the candidates offered when a value of the column is entered.  The choices of a column, declared with <code class="code">:choice</code>, are offered without further declaration.  When a column has both, the candidates of its source come first (in the order of the source), and the remaining choices follow; a <code class="code">choice</code> column offers only those candidates that are among its choices.
+</p>
+<div class="float" id="tab_003acompletion_002dsources">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Source</th><th>Declaration</th><th>Candidates</th></tr></thead>
+<tbody><tr><td>historical</td><td><code class="code">historical</code></td><td>Previous values, most frequent first</td></tr>
+<tr><td>recent</td><td><code class="code">recent</code></td><td>Previous values, most recent first</td></tr>
+<tr><td>vocabulary</td><td><code class="code">(:type vocabulary :source &quot;codes.txt&quot;)</code></td><td>The lines of a file, or a list given as <code class="code">:values</code></td></tr>
+<tr><td>related</td><td><code class="code">(:type related :column vendor)</code></td><td>Values occurring with the current value of a column</td></tr>
+<tr><td>filtered</td><td><code class="code">(:type filtered :where &quot;active = 1&quot;)</code></td><td>Previous values of rows satisfying an SQL condition</td></tr>
+<tr><td>function</td><td><code class="code">(:type function :fn my/candidates)</code></td><td>The result of a function</td></tr>
+<tr><td>union</td><td><code class="code">(:type union :sources (historical (vocabulary ...)))</code></td><td>The candidates of several sources, without repetition</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.4: </strong>Completion sources.</p></div></div>
+<p>Every source accepts <code class="code">:limit</code>, an upper bound on the number of candidates.  A function source receives the name of the column and an association list of the values already entered in the form.
+</p>
+<p>A shorter notation is accepted for every source but the first two: <code class="code">(vocabulary &quot;codes.txt&quot;)</code>, <code class="code">(vocabulary &quot;a&quot; &quot;b&quot; &quot;c&quot;)</code>, <code class="code">(related vendor)</code>, <code class="code">(filtered &quot;active = 1&quot;)</code>, <code class="code">(function my-candidates)</code>, and <code class="code">(union historical recent)</code>.
+</p>
+<p>The candidates of the historical, recent, and filtered sources are cached for the number of seconds given by <code class="code">tabularium-cache-ttl</code>.  The command <code class="code">tabularium-completion-clear-cache</code> discards the cache, and <code class="code">tabularium-completion-debug</code> displays the configuration and current candidates of any column.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Autofill">
+<h3 class="section" id="Autofill-1"><span><span class="pr-hnum">23.8</span> Autofill<a class="copiable-link" href="#Autofill-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-autofill"></a>
+<a class="index-entry-id" id="index-_003aautofill-property"></a>
+
+<a class="index-entry-id" id="index-tabularium_002dautofill_002dmethod"></a>
+
+<p>The property <code class="code">:autofill</code> fills an empty column of the form when another column is entered.  It takes one of four forms.
+</p>
+<dl class="table">
+<dt><code class="code">(recent COLUMN)</code></dt>
+<dd><p>The value stored beside the value just entered in the column COLUMN, in the row of the table added most recently.  A value entered anew is thus taken up as soon as it has been entered once.
+</p></dd>
+<dt><code class="code">(frequent COLUMN)</code></dt>
+<dd><p>The value stored most often beside the value just entered in the column COLUMN, and of values stored equally often, the most recent.  A value entered once among others thus does not displace the usual one.
+</p></dd>
+<dt><code class="code">COLUMN</code></dt>
+<dd><p>One of the two values above, as the option <code class="code">tabularium-autofill-method</code> chooses: <code class="code">recent</code>, by default, or <code class="code">frequent</code>.
+</p></dd>
+<dt><code class="code">(parent FK COLUMN)</code></dt>
+<dd><p>The value of COLUMN, a stored column, in the row named by the foreign key FK.
+</p></dd>
+</dl>
+
+<p>A column that already holds a value is not changed, and a value that a <code class="code">choice</code> column does not accept is not entered.  A column filled in this way fills, in turn, the columns whose <code class="code">:autofill</code> names it.  The form of a new row begins as though its initial values had been entered (its defaults and the foreign key of a detail view among them).  When the form moves on after a value is entered, it passes over the columns just filled.  A schema whose <code class="code">:autofill</code> takes none of these forms, names no column of its table, names the column itself, or reads a parent row through a column that is not a foreign key is refused when it is loaded.
+</p>
+<p><strong class="strong">Example 23.3.</strong>  In a log of purchases, the category under which a vendor is most often entered fills itself in when the vendor is entered, and it is offered first among the others; the unit and the price last recorded for an item are entered with the item; and a line of an order begins with the currency of its order.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> category <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Category&quot;</span>
+ <span class="pr-b">:complete</span> (<span class="pr-b">:type</span> related <span class="pr-b">:column</span> vendor <span class="pr-b">:limit</span> 20)
+ <span class="pr-b">:autofill</span> (frequent vendor))
+(<span class="pr-b">:name</span> unit <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Unit&quot;</span> <span class="pr-b">:complete</span> historical
+ <span class="pr-b">:autofill</span> item)
+(<span class="pr-b">:name</span> price <span class="pr-b">:type</span> number <span class="pr-b">:label</span> <span class="pr-s">&quot;Price&quot;</span> <span class="pr-b">:decimals</span> 2
+ <span class="pr-b">:autofill</span> item)
+
+<span class="pr-c">;; </span><span class="pr-c">In the table of order lines, beside the foreign key order_id:
+</span>(<span class="pr-b">:name</span> currency <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Currency&quot;</span> <span class="pr-b">:complete</span> historical
+ <span class="pr-b">:autofill</span> (parent order_id currency))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Several-Tables-in-One-Database">
+<h3 class="section" id="Several-Tables-in-One-Database-1"><span><span class="pr-hnum">23.9</span> Several Tables in One Database<a class="copiable-link" href="#Several-Tables-in-One-Database-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-several-tables"></a>
+<a class="index-entry-id" id="index-table-order"></a>
+<a class="index-entry-id" id="index-tabularium_002ddefine_002dtable_002dorder"></a>
+
+<p>A schema file may declare any number of tables, each with its own call to <code class="code">tabularium-define-schema</code> and all with the same <code class="code">:file</code>.  The order in which the tables are offered may be stated with <code class="code">tabularium-define-table-order</code>, placed after the schemata it names:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(tabularium-define-table-order <span class="pr-s">&quot;orders&quot;</span> <span class="pr-s">&quot;order_lines&quot;</span> <span class="pr-s">&quot;products&quot;</span>)
+</pre></div>
+
+<p>The first table named is the one on which the database opens.  The order governs the choices of <code class="code">tabularium-table-switch</code>, the succession of <code class="code">tabularium-table-previous</code> and <code class="code">tabularium-table-next</code>, and the tables to which <code class="code">tabularium-table-first</code> and <code class="code">tabularium-table-last</code> go (<em class="emph">see</em> <a class="ref" href="The-Table-View.html#Switching-Between-Tables">7.8 Switching Between Tables</a>).  A table not named retains its place of declaration, after those that are named.
+</p>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dreorder"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dreorder_002dapply"></a>
+<p>The order may also be edited interactively with <code class="code">tabularium-table-reorder</code> (default key sequence <kbd class="kbd">t `</kbd>), which opens the table order buffer, listing the tables one to a line, in which lines may be moved with the ordinary commands of Emacs.  The buffer has the following commands.
+</p>
+<div class="float" id="tab_003atable_002dreorder">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-table-reorder-apply</code></td><td><kbd class="kbd">C-c C-c</kbd></td><td>Apply the order of the lines and record it</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">C-c C-k</kbd></td><td>Abandon the buffer</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.5: </strong>The table order buffer.  Table order buffer key bindings listed.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Indices">
+<h3 class="section" id="Indices-1"><span><span class="pr-hnum">23.10</span> Indices<a class="copiable-link" href="#Indices-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-indices"></a>
+<a class="index-entry-id" id="index-_003aindex-property"></a>
+<a class="index-entry-id" id="index-_003aindices-property"></a>
+
+<p>An index lets the database find the rows that hold a value without reading the whole table.  It changes how fast a table is read, never what is read from it.  SQLite indexes the key of a table and each <code class="code">:unique</code> column, and Tabularium indexes each foreign key column (<em class="emph">see</em> <a class="ref" href="Parent-and-Child-Tables.html#Declaring-a-Foreign-Key">18.1 Declaring a Foreign Key</a>).  Any other column by which rows are looked up (such as the date by which the entries of a diary are gathered) is indexed when it declares the property <code class="code">:index</code>:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> purchased_on <span class="pr-b">:type</span> date <span class="pr-b">:label</span> <span class="pr-s">&quot;Date&quot;</span> <span class="pr-b">:index</span> t)
+</pre></div>
+
+<p>An index of several columns serves a lookup by all of them, or by its first columns.  Such indices are declared with the schema property <code class="code">:indices</code>, a list whose elements are lists of columns:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted"><span class="pr-b">:indices</span> '((customer_id order_date) (region order_date))
+</pre></div>
+
+<p>A foreign key column that is seldom looked up may decline its index with <code class="code">:index nil</code>.  A computed column cannot be indexed, since its values are not stored, and the schema is refused when <code class="code">:index</code> or <code class="code">:indices</code> names one.
+</p>
+<p>Each index is named for its table and its columns, joined by underscores: <samp class="samp">tabularium_fk_TABLE_COLUMN</samp> for a foreign key, and <samp class="samp">tabularium_ix_TABLE_COLUMN</samp> or <samp class="samp">tabularium_ix_TABLE_COLUMN1_COLUMN2</samp> for a declared index.  The indices are made when a table is created, when its database is opened, so that a database made before the declaration gains them, and when the table is rebuilt.  An index whose name begins with one of these prefixes and that the schema no longer declares is dropped.  An index of any other name (such as one made by hand or by another package) is never dropped, and a rebuild keeps it.  A table declared read-only is left as it is, and a database that refuses the change opens as usual, with a single message that names the tables left unchanged.
+</p>
+<p>Renaming a column renames it in <code class="code">:indices</code>, and deleting a column removes each index of several columns that names it.  The wizard asks whether a column is indexed, except for a computed column.  When an existing column is edited, it does not ask for a key or a unique column, since the database indexes these already.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Editing-and-Reloading-a-Schema">
+<h3 class="section" id="Editing-and-Reloading-a-Schema-1"><span><span class="pr-hnum">23.11</span> Editing and Reloading a Schema<a class="copiable-link" href="#Editing-and-Reloading-a-Schema-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-editing-a-schema"></a>
+<a class="index-entry-id" id="index-reloading-a-schema"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dedit"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dreload"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dview"></a>
+
+<p>The commands that bear on the schema file are gathered under the prefix <kbd class="kbd">.</kbd> of the view buffer and of the command map.
+</p>
+<div class="float" id="tab_003aschema_002dcommands">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-schema-edit</code></td><td><kbd class="kbd">. .</kbd></td><td>Visit the schema file</td></tr>
+<tr><td><code class="code">tabularium-schema-view</code></td><td><kbd class="kbd">. v</kbd></td><td>Display the schema of the table, read-only</td></tr>
+<tr><td><code class="code">tabularium-schema-reload</code></td><td><kbd class="kbd">. =</kbd>, <kbd class="kbd">=</kbd><sup class="sup">†</sup></td><td>Load the schema file again and refresh the view</td></tr>
+<tr><td><code class="code">tabularium-database-switch</code></td><td><kbd class="kbd">. w</kbd></td><td>Open another database, chosen among those of the registry</td></tr>
+<tr><td><code class="code">tabularium-database-relabel</code></td><td><kbd class="kbd">. $</kbd></td><td>Set the label of the open database</td></tr>
+<tr><td><code class="code">tabularium-view-column-add</code></td><td><kbd class="kbd">. +</kbd></td><td>Add a column (<em class="emph">see</em> <a class="ref" href="Columns.html#Adding-and-Inserting-Columns">9.3 Adding and Inserting Columns</a>)</td></tr>
+<tr><td><code class="code">tabularium-view-column-relabel-at-point</code></td><td><kbd class="kbd">. l</kbd></td><td>Change the label of the column at point</td></tr>
+<tr><td><code class="code">tabularium-view-column-relabel</code></td><td><kbd class="kbd">. L</kbd></td><td>Change the label of a chosen column</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.6: </strong>Commands that bear on the schema file.  View buffer key bindings listed, except those marked <sup class="sup">†</sup> (the command map).</p></div></div>
+<p>A schema file edited by hand takes effect when it is reloaded.  The database is then brought into agreement with the file as far as altering its tables in place allows, and the same is done when a database is opened after its schema file has been edited outside the session.
+</p>
+<ul class="itemize mark-bullet">
+<li>A column declared in the file and absent from its table is added, with its type, the choices of a <code class="code">choice</code> column, and the foreign key of a <code class="code">:fk</code>; its literal default, if it has one, is written into the rows already present.
+</li><li>A table declared under a name that the database lacks is compared with the tables that the file no longer declares.  One that shares its key and at least half of its columns is offered as a rename, so that a table renamed in the file keeps its rows.
+</li><li>A column renamed in the file is offered as a rename in the same manner, when its table lacks as many declared columns as it holds undeclared ones.
+</li><li>A column that the file no longer declares is retained with its values, and a table that it no longer declares, and that has not been taken as a rename, is offered for deletion with its number of rows.
+</li></ul>
+
+<p>Changes that the database cannot absorb in place (such as a change of type, a new key, or a new constraint on an existing column) take effect when the table is rebuilt (<em class="emph">see</em> <a class="ref" href="#Rebuilding-Tables">23.12 Rebuilding Tables</a>).
+</p>
+<p>If the file fails to load, for instance because of an unbalanced parenthesis, the database cannot be opened, and the error is reported with the name of the file.  After the file has been corrected, <code class="code">tabularium-schema-reload</code> with a prefix argument (or with no database open) asks for the database, loads its schema file again, and opens it.  It is the route back into a database whose schema has failed, since no table of that database is then available from which to reload.
+</p>
+<a class="index-entry-id" id="index-schema-draft"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dcapture_002dfinish"></a>
+<a class="index-entry-id" id="index-tabularium_002dschema_002dcapture_002dabort"></a>
+<p>Commands that write a definition for review (such as the creation of a table by hand) present it in a <em class="emph">schema draft</em>: a buffer in Emacs Lisp mode in which the definition may be edited, with the following commands.  A confirmed draft is checked, added to the schema file or written over it, and then loaded.
+</p>
+<div class="float" id="tab_003aschema_002ddraft">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-schema-capture-finish</code></td><td><kbd class="kbd">C-c C-c</kbd></td><td>Check the definition, then write and load it</td></tr>
+<tr><td><code class="code">tabularium-schema-capture-abort</code></td><td><kbd class="kbd">C-c C-k</kbd></td><td>Abandon the draft, writing nothing</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.7: </strong>The schema draft buffer.  Schema draft buffer key bindings listed.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Rebuilding-Tables">
+<h3 class="section" id="Rebuilding-Tables-1"><span><span class="pr-hnum">23.12</span> Rebuilding Tables<a class="copiable-link" href="#Rebuilding-Tables-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-rebuild"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002drebuild"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dcheck"></a>
+
+<p>The SQL definition of a table is created from its corresponding schema.  When the schema has been changed by hand in a way that the database cannot absorb by altering the table in place (such as a change of type or the addition of a constraint), the table is rebuilt from its schema.  The following commands rebuild a table and check the agreement of the database with its schemata.
+</p>
+<div class="float" id="tab_003arebuild">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-table-rebuild</code></td><td><kbd class="kbd">t B</kbd></td><td>Rebuild the current table from its schema</td></tr>
+<tr><td><code class="code">tabularium-table-check</code></td><td><kbd class="kbd">t =</kbd></td><td>Report the tables that no schema declares, and the schemata whose tables are missing</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 23.8: </strong>Rebuilding and checking tables.  View buffer key bindings listed.</p></div></div>
+<p>In a rebuild, a new table is created, the rows are copied into it with their keys, and it replaces the old one.  The keys that the table has given out remain spent, and its indices and triggers are restored, except those on a column that the rebuild removes, which are named.
+</p>
+<p>A change to the choices of a <code class="code">choice</code> column requires no such command, although SQLite keeps the <code class="code">CHECK</code> clause with which a table was created.  When a schema declares a choice that the clause does not admit, or a <code class="code">choice</code> column has become a column of another type, the table is rebuilt as soon as the schema is loaded or the column is edited, provided that the rebuild removes no column.  Otherwise the table is left as it is, and a message names <code class="code">tabularium-table-rebuild</code>.  A rebuilt table continues to admit the values that its rows hold, even those that its choices no longer include.  A renamed choice may therefore be changed in the rows afterward.  A later rebuild that finds no row holding such a value no longer admits it.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Duplicating-Data.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></span></a>
+<a class="pr-pager-next" href="Menus-and-Key-Bindings.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

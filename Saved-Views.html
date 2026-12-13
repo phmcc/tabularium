@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Saved Views (Tabularium User Manual)</title>
+
+<meta name="description" content="Saved Views (Tabularium User Manual)">
+<meta name="keywords" content="Saved Views (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Counting-and-Aggregation.html#Counting-and-Aggregation" rel="next" title="Counting and Aggregation">
+<link href="Rule-Lists.html#Rule-Lists" rel="prev" title="Rule Lists">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Saved-Views.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Saved Views (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Saved-Views.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Saved-Views.html" aria-current="page"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Saved-Views.html#Saved-Views-in-Use"><span class="pr-num">15.1</span><span class="pr-title">Saved Views in Use</span></a></li>
+<li><a href="Saved-Views.html#Declared-Views"><span class="pr-num">15.2</span><span class="pr-title">Declared Views</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Saved-Views">
+<h2 class="chapter" id="Saved-Views-1"><span><span class="pr-hnum">15</span> Saved Views<a class="copiable-link" href="#Saved-Views-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-saved-views"></a>
+
+<p>The filters, sort rules, and visible columns of a view constitute its state.  That state may be saved under a label in the <code class="code">:views</code> property of the schema, and applied again later by its label or by its number.  A saved view may also be declared the one in which the table opens.  This chapter describes the commands that save and apply views, and the declaration of views in the schema file.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Saved-Views-in-Use">Saved Views in Use</a></li>
+<li><a href="#Declared-Views">Declared Views</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Saved-Views-in-Use">
+<h3 class="section" id="Saved-Views-in-Use-1"><span><span class="pr-hnum">15.1</span> Saved Views in Use<a class="copiable-link" href="#Saved-Views-in-Use-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dview_002dload"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dsave"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dclear"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002ddefault"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dexpunge"></a>
+
+<p>Views are saved and applied with the following commands.
+</p>
+<div class="float" id="tab_003asaved_002dviews">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-load</code></td><td><kbd class="kbd">v v</kbd></td><td>Apply a saved view chosen by name, or the default view or every column</td></tr>
+<tr><td><code class="code">tabularium-view-save</code></td><td><kbd class="kbd">v .</kbd></td><td>Save the current state as a view</td></tr>
+<tr><td><code class="code">tabularium-view-1</code> to <code class="code">tabularium-view-9</code></td><td><kbd class="kbd">v 1</kbd> to <kbd class="kbd">v 9</kbd></td><td>Apply the saved view of that number</td></tr>
+<tr><td><code class="code">tabularium-view-clear</code></td><td><kbd class="kbd">v x</kbd></td><td>Remove every filter, sort, and hidden column</td></tr>
+<tr><td><code class="code">tabularium-view-default</code></td><td><kbd class="kbd">v 0</kbd></td><td>Return to the view in which the table opens</td></tr>
+<tr><td><code class="code">tabularium-view-expunge</code></td><td><kbd class="kbd">v X</kbd></td><td>Delete saved views from the schema file</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 15.1: </strong>Saved views.  View buffer key bindings listed.</p></div></div>
+<a class="anchor" id="fig_003amenu_002dviews"></a><div class="float" id="figmenu_002dviews">
+<img class="image" src="img/screenshots/menu-views.png" style="width: 98.4%" alt="The transient menu Views">
+<div class="caption"><p><strong class="strong">Figure 15.1: </strong>The Views menu of <code class="code">transient</code>, opened by <kbd class="kbd">SPC v</kbd> in the view buffer.</p></div></div>
+<p>Clearing a view leaves the saved views untouched.  A view marked <code class="code">:default t</code> is applied whenever the table is opened.  The command <code class="code">tabularium-view-default</code> returns the view to that state.  The auxiliary columns are hidden, and the default sort and the default view (if any) are applied.  Every other filter, sort, arrangement of columns, frozen row, and restriction of the rows shown is removed.  The command <code class="code">tabularium-view-clear</code> shows every column instead, with no filter.  Neither removes marks or highlight rules.  Among the views offered by <code class="code">tabularium-view-load</code>, the sentinel <samp class="samp">&lt;&lt;DEFAULT&gt;&gt;</samp> applies the default view and <samp class="samp">&lt;&lt;ALL&gt;&gt;</samp> clears the view; both are offered even when the schema saves no view.  The saved views are numbered in the order of the <code class="code">:views</code> property (<em class="emph">see</em> <a class="ref" href="#Declared-Views">15.2 Declared Views</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Declared-Views">
+<h3 class="section" id="Declared-Views-1"><span><span class="pr-hnum">15.2</span> Declared Views<a class="copiable-link" href="#Declared-Views-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-saved-views_002c-declaration"></a>
+
+<p>The property <code class="code">:views</code> holds the saved views of a table.  Each view is a property list with the following properties, of which only <code class="code">:label</code> is required.
+</p>
+<dl class="table">
+<dt><code class="code">:label</code></dt>
+<dd><p>The label by which the view is chosen.
+</p></dd>
+<dt><code class="code">:filter</code></dt>
+<dd><p>An SQL condition restricting the rows, or <code class="code">nil</code>.
+</p></dd>
+<dt><code class="code">:sort</code></dt>
+<dd><p>A pair <code class="code">(COLUMN . DIRECTION)</code>, or a list of such pairs for a sort on several columns, where the direction is <code class="code">asc</code> or <code class="code">desc</code>.
+</p></dd>
+<dt><code class="code">:columns</code></dt>
+<dd><p>The columns shown; all others are hidden.
+</p></dd>
+<dt><code class="code">:rows</code></dt>
+<dd><p>A restriction to row identifiers, either a pair <code class="code">(MIN . MAX)</code> or a list of identifiers.
+</p></dd>
+<dt><code class="code">:default</code></dt>
+<dd><p>When non-<code class="code">nil</code>, the view is applied whenever the table is opened.
+</p></dd>
+</dl>
+
+<p>Views are ordinarily created from the view itself with <code class="code">tabularium-view-save</code> (default key sequence <kbd class="kbd">v .</kbd>), which writes the current state into this property (<em class="emph">see</em> <a class="ref" href="#Saved-Views-in-Use">15.1 Saved Views in Use</a>).
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Rule-Lists.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></span></a>
+<a class="pr-pager-next" href="Counting-and-Aggregation.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

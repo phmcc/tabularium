@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Installation (Tabularium User Manual)</title>
+
+<meta name="description" content="Installation (Tabularium User Manual)">
+<meta name="keywords" content="Installation (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Tutorial.html#Tutorial" rel="next" title="Tutorial">
+<link href="Introduction.html#Introduction" rel="prev" title="Introduction">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Installation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Installation (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Installation.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Installation.html" aria-current="page"><span class="pr-num">2</span><span class="pr-title">Installation</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Installation.html#Prerequisites"><span class="pr-num">2.1</span><span class="pr-title">Prerequisites</span></a></li>
+<li><a href="Installation.html#Installation-with-package_002dvc"><span class="pr-num">2.2</span><span class="pr-title">Installation with <code class="code">package-vc</code></span></a></li>
+<li><a href="Installation.html#Installation-with-a-Package-Manager"><span class="pr-num">2.3</span><span class="pr-title">Installation with a Package Manager</span></a></li>
+<li><a href="Installation.html#Installation-from-a-Source-Checkout"><span class="pr-num">2.4</span><span class="pr-title">Installation from a Source Checkout</span></a></li>
+<li><a href="Installation.html#Modules-and-Optional-Modules"><span class="pr-num">2.5</span><span class="pr-title">Modules and Optional Modules</span></a></li>
+<li><a href="Installation.html#Example-Databases"><span class="pr-num">2.6</span><span class="pr-title">Example Databases</span></a></li>
+<li><a href="Installation.html#Reading-This-Manual-in-Emacs"><span class="pr-num">2.7</span><span class="pr-title">Reading This Manual in Emacs</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Installation">
+<h2 class="chapter" id="Installation-1"><span><span class="pr-hnum">2</span> Installation<a class="copiable-link" href="#Installation-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-installation"></a>
+
+<p>This chapter states the requirements of the package and the methods by which it may be installed and loaded.
+</p>
+<a class="index-entry-id" id="index-repository"></a>
+<a class="index-entry-id" id="index-CodeFloe"></a>
+<p>The package is developed in its repository at CodeFloe, <a class="uref" href="https://codefloe.com/phmcc/tabularium">codefloe.com/phmcc/tabularium</a>, which is its primary home and the place to which reports and contributions are preferentially addressed.  The repository is mirrored at GitHub, <a class="uref" href="https://github.com/phmcc/tabularium">github.com/phmcc/tabularium</a>.  This manual is published online at <a class="uref" href="https://phmcc.codefloe.page/tabularium/">phmcc.codefloe.page/tabularium</a> and is mirrored at <a class="uref" href="https://phmcc.github.io/tabularium/">phmcc.github.io/tabularium</a>.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Prerequisites">Prerequisites</a></li>
+<li><a href="#Installation-with-package_002dvc">Installation with <code class="code">package-vc</code></a></li>
+<li><a href="#Installation-with-a-Package-Manager">Installation with a Package Manager</a></li>
+<li><a href="#Installation-from-a-Source-Checkout">Installation from a Source Checkout</a></li>
+<li><a href="#Modules-and-Optional-Modules">Modules and Optional Modules</a></li>
+<li><a href="#Example-Databases">Example Databases</a></li>
+<li><a href="#Reading-This-Manual-in-Emacs">Reading This Manual in Emacs</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Prerequisites">
+<h3 class="section" id="Prerequisites-1"><span><span class="pr-hnum">2.1</span> Prerequisites<a class="copiable-link" href="#Prerequisites-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-requirements"></a>
+
+<p>Tabularium requires GNU Emacs 29.1 or later, built with SQLite support.  Whether a given Emacs installation has this support may be determined by evaluating <code class="code">(sqlite-available-p)</code>, which returns non-<code class="code">nil</code> when it does.  The SQLite library itself must be of version 3.31 or later.
+</p>
+<p>Two optional packages provide menus: <code class="code">transient</code>, which is part of Emacs, and <code class="code">hydra</code>, which is available from the usual package archives.  The incomplete PostgreSQL backend requires the packages <code class="code">emacsql</code> and <code class="code">emacsql-pg</code>.  Neither the menus nor that backend are needed for any other part of the package.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Installation-with-package_002dvc">
+<h3 class="section" id="Installation-with-package_002dvc-1"><span><span class="pr-hnum">2.2</span> Installation with <code class="code">package-vc</code><a class="copiable-link" href="#Installation-with-package_002dvc-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-installation_002c-package_002dvc"></a>
+
+<p>Tabularium is not yet available from MELPA or NonGNU ELPA.  It may nevertheless be installed with Emacs alone, since Emacs 29.1 installs a package directly from its repository with the command <code class="code">package-vc-install</code>.  The following form, evaluated once, clones the repository, compiles the package, and builds its Info manual:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(package-vc-install
+ '(tabularium <span class="pr-b">:url</span> <span class="pr-s">&quot;https://codefloe.com/phmcc/tabularium&quot;</span>
+              <span class="pr-b">:lisp-dir</span> <span class="pr-s">&quot;lisp&quot;</span>
+              <span class="pr-b">:doc</span> <span class="pr-s">&quot;doc/tabularium.texi&quot;</span>))
+</pre></div>
+
+<p>The property <code class="code">:lisp-dir</code> names the directory of the repository that holds the Emacs Lisp files, and <code class="code">:doc</code> names the Texinfo source of this manual, from which the Info manual is built when the program <samp class="samp">makeinfo</samp> is installed.  Thereafter the package is loaded as any installed package is, together with the optional menus:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">require</span> '<span class="pr-n">tabularium</span>)
+(<span class="pr-k">require</span> '<span class="pr-n">tabularium-menu</span>)
+</pre></div>
+
+<p>The command <code class="code">package-vc-upgrade</code> brings the clone up to date with its repository, and <code class="code">package-delete</code> removes it.  In Emacs 30 and later, the keyword <code class="code">:vc</code> of <code class="code">use-package</code> accepts the same properties, so that the installation and the configuration may be stated together:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">use-package</span> tabularium
+  <span class="pr-b">:vc</span> (<span class="pr-b">:url</span> <span class="pr-s">&quot;https://codefloe.com/phmcc/tabularium&quot;</span>
+       <span class="pr-b">:lisp-dir</span> <span class="pr-s">&quot;lisp&quot;</span>
+       <span class="pr-b">:doc</span> <span class="pr-s">&quot;doc/tabularium.texi&quot;</span>)
+  <span class="pr-b">:config</span>
+  (<span class="pr-k">require</span> '<span class="pr-n">tabularium-menu</span>))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Installation-with-a-Package-Manager">
+<h3 class="section" id="Installation-with-a-Package-Manager-1"><span><span class="pr-hnum">2.3</span> Installation with a Package Manager<a class="copiable-link" href="#Installation-with-a-Package-Manager-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-installation_002c-package-manager"></a>
+<a class="index-entry-id" id="index-use_002dpackage"></a>
+
+<p>The repository may also be installed with <code class="code">elpaca</code> or <code class="code">straight</code>, given its address.  The following declaration installs the package with <code class="code">elpaca</code> and loads the optional menus once it has loaded:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">use-package</span> tabularium
+  <span class="pr-b">:ensure</span> (<span class="pr-b">:repo</span> <span class="pr-s">&quot;https://codefloe.com/phmcc/tabularium.git&quot;</span>
+           <span class="pr-b">:files</span> (<span class="pr-b">:defaults</span> <span class="pr-s">&quot;examples&quot;</span>))
+  <span class="pr-b">:config</span>
+  (<span class="pr-k">require</span> '<span class="pr-n">tabularium-menu</span>))
+</pre></div>
+
+<a class="index-entry-id" id="index-straight"></a>
+<p>The package manager <code class="code">straight</code> takes the same properties:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">use-package</span> tabularium
+  <span class="pr-b">:straight</span> (<span class="pr-b">:host</span> nil <span class="pr-b">:repo</span> <span class="pr-s">&quot;https://codefloe.com/phmcc/tabularium.git&quot;</span>
+             <span class="pr-b">:files</span> (<span class="pr-b">:defaults</span> <span class="pr-s">&quot;examples&quot;</span>))
+  <span class="pr-b">:config</span>
+  (<span class="pr-k">require</span> '<span class="pr-n">tabularium-menu</span>))
+</pre></div>
+
+<p>The Emacs Lisp files of the package reside in the <samp class="samp">lisp/</samp> directory of the repository, which both package managers include by default, and the Texinfo source of this manual resides in <samp class="samp">doc/</samp>, from which a package manager that builds documentation produces the Info manual.  The directory <samp class="samp">examples/</samp> holds the example databases (<em class="emph">see</em> <a class="ref" href="#Example-Databases">2.6 Example Databases</a>).  The property <code class="code">:files</code> adds it to the files taken by default.
+</p>
+<p>Keys may be bound within the same declaration.  The following example, which assumes an alternative keyboard layout, rebinds row and field motion in the view buffer and in the form buffer:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-k">use-package</span> tabularium
+  <span class="pr-b">:ensure</span> (<span class="pr-b">:repo</span> <span class="pr-s">&quot;https://codefloe.com/phmcc/tabularium.git&quot;</span>
+           <span class="pr-b">:files</span> (<span class="pr-b">:defaults</span> <span class="pr-s">&quot;examples&quot;</span>))
+  <span class="pr-b">:config</span>
+  (<span class="pr-k">require</span> '<span class="pr-n">tabularium-menu</span>)
+  (<span class="pr-k">setq</span> tabularium-popup-width 80)
+  <span class="pr-b">:bind</span>
+  (<span class="pr-b">:map</span> tabularium-view-mode-map
+        (<span class="pr-s">&quot;j&quot;</span> . next-line)
+        (<span class="pr-s">&quot;k&quot;</span> . previous-line)
+   <span class="pr-b">:map</span> tabularium-form-mode-map
+        (<span class="pr-s">&quot;j&quot;</span> . tabularium-form-next-field)
+        (<span class="pr-s">&quot;k&quot;</span> . tabularium-form-previous-field)))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Installation-from-a-Source-Checkout">
+<h3 class="section" id="Installation-from-a-Source-Checkout-1"><span><span class="pr-hnum">2.4</span> Installation from a Source Checkout<a class="copiable-link" href="#Installation-from-a-Source-Checkout-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-installation_002c-manual"></a>
+
+<p>A clone of the repository may be used directly by placing its <samp class="samp">lisp/</samp> directory on <code class="code">load-path</code>:
+</p>
+<div class="example">
+<pre class="example-preformatted">git clone https://codefloe.com/phmcc/tabularium.git ~/src/tabularium
+</pre></div>
+
+<div class="example lisp">
+<pre class="lisp-preformatted">(add-to-list 'load-path <span class="pr-s">&quot;~/src/tabularium/lisp&quot;</span>)
+(<span class="pr-k">require</span> '<span class="pr-n">tabularium</span>)
+(<span class="pr-k">require</span> '<span class="pr-n">tabularium-menu</span>)
+</pre></div>
+
+<p>The Info manual is built from the clone with <samp class="samp">make info</samp>, after which the directory <samp class="samp">doc/</samp> may be added to <code class="code">Info-directory-list</code> so that the manual appears in the Info directory.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Modules-and-Optional-Modules">
+<h3 class="section" id="Modules-and-Optional-Modules-1"><span><span class="pr-hnum">2.5</span> Modules and Optional Modules<a class="copiable-link" href="#Modules-and-Optional-Modules-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-modules"></a>
+<a class="index-entry-id" id="index-optional-modules"></a>
+
+<p>The package consists of a main file, <samp class="samp">tabularium.el</samp>, and a number of modules, each responsible for one part of the system.  Requiring <code class="code">tabularium</code> loads all essential modules.  Each command that may be invoked before the package loads is autoloaded from <samp class="samp">tabularium.el</samp>, so that the first such command loads the whole package rather than a single module.
+</p>
+<p>Four modules are loaded only on request:
+</p>
+<dl class="table">
+<dt><code class="code">tabularium-menu</code></dt>
+<dd><p>Transient and hydra menus.  It is loaded only by <code class="code">(require 'tabularium-menu)</code>, which puts the transient menus (part of Emacs) in use.  Setting <code class="code">tabularium-menu-system</code> to <code class="code">hydra</code> uses the hydra menus instead, which require <code class="code">hydra</code>.
+</p></dd>
+<dt><code class="code">tabularium-modeline</code></dt>
+<dd><p>A mode-line indicator naming the open database and table.  It is loaded by the commands <code class="code">tabularium-modeline-mode</code> and <code class="code">tabularium-modeline-setup</code>, the second of which loads the mode-line package named to it.
+</p></dd>
+<dt><code class="code">tabularium-db-postgresql</code></dt>
+<dd><p>A PostgreSQL backend, incomplete in the current release (<em class="emph">see</em> <a class="ref" href="Backends-and-Synchronization.html#PostgreSQL">26.2 PostgreSQL</a>).  It requires <code class="code">emacsql</code> and <code class="code">emacsql-pg</code>; without them it loads, but it defines no backend.
+</p></dd>
+<dt><code class="code">tabularium-examples</code></dt>
+<dd><p>The example databases of this manual (<em class="emph">see</em> <a class="ref" href="#Example-Databases">2.6 Example Databases</a>).  It is loaded by the commands <code class="code">tabularium-examples-open</code>, <code class="code">tabularium-examples-close</code>, and <code class="code">tabularium-examples-build</code>.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Example-Databases">
+<h3 class="section" id="Example-Databases-1"><span><span class="pr-hnum">2.6</span> Example Databases<a class="copiable-link" href="#Example-Databases-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-example-databases"></a>
+<a class="index-entry-id" id="index-tabularium_002dexamples_002dbuild"></a>
+<a class="index-entry-id" id="index-tabularium_002dexamples_002dopen"></a>
+<a class="index-entry-id" id="index-tabularium_002dexamples_002dclose"></a>
+
+<p>The examples and figures of this manual are drawn from two databases, which are distributed with the package in the directory <samp class="samp">examples/</samp> of its repository.  The &quot;Household Expenses&quot; database holds a single table of expenses over the first half of a year (<em class="emph">see</em> <a class="ref" href="Tutorial.html#Tutorial">3 Tutorial</a>).  The &quot;Operations Log&quot; database records surgical operations in six tables (<samp class="samp">cases</samp>, <samp class="samp">procedures</samp>, <samp class="samp">specimens</samp>, <samp class="samp">complications</samp>, <samp class="samp">patients</samp>, and <samp class="samp">surgeons</samp>), together with a join and a pivot.  It demonstrates foreign keys, computed columns, hand order, autofill, joins, and pivots.  Every patient, surgeon, and record in it is fictitious.
+</p>
+<p>The module <code class="code">tabularium-examples</code> builds both databases from their schema files and from their rows, which are kept as tab-separated files in <samp class="samp">examples/</samp>; the package must therefore be installed with that directory.  The command <code class="code">tabularium-examples-open</code>, described with <code class="code">tabularium-examples-close</code> below, is the means of examining the databases without disturbing one&rsquo;s own.
+</p>
+<p>Alternatively, the command <code class="code">tabularium-examples-build</code> adds the example databases to the user&rsquo;s own registry.  It asks for a directory (<samp class="samp">~/tabularium-examples/</samp> by default), writes the two databases and their schema files there, and records them in the registry under their labels, leaving them closed.  Databases already present in the directory are replaced after confirmation.  Since a table is known by its name across every database, the command refuses to build while another loaded database declares a table under a name that the examples use, such as <samp class="samp">cases</samp>.  The module builds the databases with the public interface of the package (<em class="emph">see</em> <a class="ref" href="Extending-Tabularium.html#Extending-Tabularium">28 Extending Tabularium</a>), and it may serve as an example of its use.
+</p>
+<p>Last, the databases may also be built from a shell in the directory of the source, without recording them in the registry:
+</p>
+<div class="example">
+<pre class="example-preformatted">make examples
+</pre></div>
+
+<p>The command builds the databases in <samp class="samp">~/tabularium-examples/</samp>, or in the directory named by the variable <samp class="samp">EXAMPLES</samp> (<em class="emph">e.g.</em>, <code class="code">make examples EXAMPLES=/tmp/examples</code>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Reading-This-Manual-in-Emacs">
+<h3 class="section" id="Reading-This-Manual-in-Emacs-1"><span><span class="pr-hnum">2.7</span> Reading This Manual in Emacs<a class="copiable-link" href="#Reading-This-Manual-in-Emacs-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-Info-manual"></a>
+<a class="index-entry-id" id="index-tabularium_002dmanual"></a>
+
+<p>When the package has been installed with its documentation, the manual is available in Info under the entry <samp class="samp">Tabularium</samp>.  The command <code class="code">tabularium-manual</code> opens it directly (default key sequence <kbd class="kbd">m</kbd> in the command map; <em class="emph">see</em> <a class="ref" href="Menus-and-Key-Bindings.html#Command-Map">24.2 Command Map</a>).  Within Info, <code class="code">Info-index</code> (default key sequence <kbd class="kbd">i</kbd>) searches the indices, which list every command, variable, key, and concept that the manual treats.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Introduction.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">1</span><span class="pr-title">Introduction</span></span></a>
+<a class="pr-pager-next" href="Tutorial.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

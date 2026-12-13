@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>The Table View (Tabularium User Manual)</title>
+
+<meta name="description" content="The Table View (Tabularium User Manual)">
+<meta name="keywords" content="The Table View (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Rows.html#Rows" rel="next" title="Rows">
+<link href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables" rel="prev" title="Creating Databases and Tables">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/The-Table-View.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="The Table View (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/The-Table-View.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="The-Table-View.html" aria-current="page"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a>
+<ul class="pr-toc-sections">
+<li><a href="The-Table-View.html#View-Layout"><span class="pr-num">7.1</span><span class="pr-title">View Layout</span></a></li>
+<li><a href="The-Table-View.html#Navigation"><span class="pr-num">7.2</span><span class="pr-title">Navigation</span></a></li>
+<li><a href="The-Table-View.html#Paging-Through-Rows"><span class="pr-num">7.3</span><span class="pr-title">Paging Through Rows</span></a></li>
+<li><a href="The-Table-View.html#Rows-in-Detail"><span class="pr-num">7.4</span><span class="pr-title">Rows in Detail</span></a></li>
+<li><a href="The-Table-View.html#Marking-Rows"><span class="pr-num">7.5</span><span class="pr-title">Marking Rows</span></a></li>
+<li><a href="The-Table-View.html#Frozen-Rows"><span class="pr-num">7.6</span><span class="pr-title">Frozen Rows</span></a></li>
+<li><a href="The-Table-View.html#Display-Settings"><span class="pr-num">7.7</span><span class="pr-title">Display Settings</span></a></li>
+<li><a href="The-Table-View.html#Switching-Between-Tables"><span class="pr-num">7.8</span><span class="pr-title">Switching Between Tables</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="The-Table-View">
+<h2 class="chapter" id="The-Table-View-1"><span><span class="pr-hnum">7</span> The Table View<a class="copiable-link" href="#The-Table-View-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-view"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dmode"></a>
+<a class="index-entry-id" id="index-tabularium_002dview-1"></a>
+
+<p>The view buffer displays the rows of one table in columns, one row to a line.  It is the principal interface of the package: rows are entered, edited, sorted, filtered, highlighted, counted, and exported from it.  The view buffer is in <code class="code">tabularium-view-mode</code>, which is derived from <code class="code">tabulated-list-mode</code>.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#View-Layout">View Layout</a></li>
+<li><a href="#Navigation">Navigation</a></li>
+<li><a href="#Paging-Through-Rows">Paging Through Rows</a></li>
+<li><a href="#Rows-in-Detail">Rows in Detail</a></li>
+<li><a href="#Marking-Rows">Marking Rows</a></li>
+<li><a href="#Frozen-Rows">Frozen Rows</a></li>
+<li><a href="#Display-Settings">Display Settings</a></li>
+<li><a href="#Switching-Between-Tables">Switching Between Tables</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="View-Layout">
+<h3 class="section" id="View-Layout-1"><span><span class="pr-hnum">7.1</span> View Layout<a class="copiable-link" href="#View-Layout-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-header-line"></a>
+<a class="index-entry-id" id="index-view-layout"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002drefresh"></a>
+
+<p>The header line names the visible columns by their labels.  The header of a column by which the rows are sorted carries an arrow, <samp class="samp">↑</samp> for ascending and <samp class="samp">↓</samp> for descending order.  The header line of a join is drawn in amber and that of a pivot in blue, so that a derived table is never mistaken for a stored one.
+</p>
+<p>The leftmost column of each line is an indicator: it shows a mark on a marked row and a dot (<samp class="samp">∙</samp>) on a frozen row.  The mode line shows the buffer, named by the label of its table, and summarizes the active filters, eliding the middle of the summary when more than three filters are active.  The database is named there as well once <code class="code">tabularium-modeline-mode</code> is enabled (<em class="emph">see</em> <a class="ref" href="Customization.html#Mode-Line">25.13 Mode Line</a>).
+</p>
+<a class="anchor" id="fig_003acases_002dview"></a><div class="float" id="figcases_002dview">
+<img class="image" src="img/screenshots/cases-view.png" style="width: 98.4%" alt="The view of the cases of the operations log">
+<div class="caption"><p><strong class="strong">Figure 7.1: </strong>The view of the cases of the operations log: the header line with the sorted column, computed columns, highlighted cells, and the mode line.</p></div></div>
+<a class="index-entry-id" id="index-ordinal"></a>
+<a class="index-entry-id" id="index-_003aordinal-property"></a>
+<p>A schema may ask for an <em class="emph">ordinal</em>, a column that numbers the rows from 1 in the order in which the view shows them.  The value of <code class="code">:ordinal</code> is the label of that column, or <code class="code">t</code> for the label <samp class="samp">#</samp>:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted"><span class="pr-b">:ordinal</span> <span class="pr-s">&quot;#&quot;</span>
+</pre></div>
+
+<p>The ordinal stands before the columns of the table, after the indicator of frozen rows, and it changes whenever the sort or the filter changes.  It is not stored, and it can be neither sorted, filtered on, nor referred to by a foreign key.  Since nothing refers to it, it has a label and no internal name.  A frozen row, which stands outside the sort and the filter, has none.  A table whose key is automatic has the ordinal <samp class="samp">#</samp> unless its schema declares <code class="code">:ordinal</code>, and <code class="code">:ordinal nil</code> declines it.
+</p>
+<p>A view displays at most <code class="code">tabularium-view-page-size</code> rows at a time, 500 by default; further rows are brought into view by the paging commands (<em class="emph">see</em> <a class="ref" href="#Paging-Through-Rows">7.3 Paging Through Rows</a>).  The rows are ordered (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Default-Order">12.2 Default Order</a>).
+</p>
+<p>The view of the open table is displayed by <code class="code">tabularium-view</code> (default key sequence <kbd class="kbd">v</kbd> in the command map).  The command <code class="code">tabularium-view-refresh</code> (default key sequences <kbd class="kbd">g</kbd> and <kbd class="kbd">=</kbd>) draws the view again from the database and loads its schema file again, and <code class="code">quit-window</code> (default key sequence <kbd class="kbd">q</kbd>) quits its window.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Navigation">
+<h3 class="section" id="Navigation-1"><span><span class="pr-hnum">7.2</span> Navigation<a class="copiable-link" href="#Navigation-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-navigation"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dforward_002dcell"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcell_002djump_002ddown"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dgoto_002dcolumn"></a>
+<a class="index-entry-id" id="index-tabularium_002drow_002dfind"></a>
+<a class="index-entry-id" id="index-tabularium_002drow_002dfind_002dlatest"></a>
+
+<div class="float" id="tab_003aview_002dnavigation">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">next-line</code></td><td><kbd class="kbd">n</kbd></td><td>Move to the next row</td></tr>
+<tr><td><code class="code">previous-line</code></td><td><kbd class="kbd">p</kbd></td><td>Move to the previous row</td></tr>
+<tr><td><code class="code">tabularium-view-forward-cell</code></td><td><kbd class="kbd">TAB</kbd>, <kbd class="kbd">M-f</kbd></td><td>Move to the next cell of the row</td></tr>
+<tr><td><code class="code">tabularium-view-backward-cell</code></td><td><kbd class="kbd">S-TAB</kbd>, <kbd class="kbd">M-b</kbd></td><td>Move to the previous cell of the row</td></tr>
+<tr><td><code class="code">tabularium-view-beginning-of-line</code></td><td><kbd class="kbd">[</kbd></td><td>Move to the first column of the row</td></tr>
+<tr><td><code class="code">tabularium-view-end-of-line</code></td><td><kbd class="kbd">]</kbd></td><td>Move to the last column of the row</td></tr>
+<tr><td><code class="code">tabularium-view-first-row</code></td><td><kbd class="kbd">{</kbd>, <kbd class="kbd">M-&lt;</kbd></td><td>Move to the first row, in the same column</td></tr>
+<tr><td><code class="code">tabularium-view-last-row</code></td><td><kbd class="kbd">}</kbd>, <kbd class="kbd">M-&gt;</kbd></td><td>Move to the last row, in the same column</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-down</code></td><td><kbd class="kbd">M-n</kbd>, <kbd class="kbd">M-}</kbd>, <kbd class="kbd">M-&lt;down&gt;</kbd></td><td>Move down to the next row whose value in the column differs</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-up</code></td><td><kbd class="kbd">M-p</kbd>, <kbd class="kbd">M-{</kbd>, <kbd class="kbd">M-&lt;up&gt;</kbd></td><td>Move up to the next row whose value in the column differs</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-forward</code></td><td><kbd class="kbd">M-]</kbd>, <kbd class="kbd">M-&lt;right&gt;</kbd></td><td>Move right to the next column whose value in the row differs</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-backward</code></td><td><kbd class="kbd">M-[</kbd>, <kbd class="kbd">M-&lt;left&gt;</kbd></td><td>Move left to the next column whose value in the row differs</td></tr>
+<tr><td><code class="code">tabularium-view-goto-column</code></td><td><kbd class="kbd">' c</kbd></td><td>Move to a named column of the row</td></tr>
+<tr><td><code class="code">tabularium-view-goto-row</code></td><td><kbd class="kbd">' r</kbd></td><td>Move to the row displayed in a given position</td></tr>
+<tr><td><code class="code">tabularium-view-goto-id</code></td><td><kbd class="kbd">' '</kbd></td><td>Move to the row with a given identifier</td></tr>
+<tr><td><code class="code">tabularium-row-find</code></td><td><kbd class="kbd">/</kbd></td><td>Move to a row found by fuzzy completion over its values</td></tr>
+<tr><td><code class="code">tabularium-row-find-latest</code></td><td><kbd class="kbd">l</kbd><sup class="sup">†</sup></td><td>Move to the most recent row whose column matches a pattern</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.1: </strong>Navigation in the view buffer.  View buffer key bindings listed, except those marked <sup class="sup">†</sup> (the command map).</p></div></div>
+<p>With a numeric prefix argument, the commands that move between cells move by that many cells.  The cell-jump commands are useful in sorted or grouped data, where they pass over a run of equal values in one step; with a numeric prefix argument, they pass over that many changes of value.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Paging-Through-Rows">
+<h3 class="section" id="Paging-Through-Rows-1"><span><span class="pr-hnum">7.3</span> Paging Through Rows<a class="copiable-link" href="#Paging-Through-Rows-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-paging"></a>
+<a class="index-entry-id" id="index-scrolling"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dshow_002dmore"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dshow_002drange"></a>
+
+<p>Two distinct notions of extent apply to a view.  The <em class="emph">page</em> is the set of rows fetched from the database, bounded by <code class="code">tabularium-view-page-size</code>; the <em class="emph">screen</em> is the part of the page visible in the window.  The screen is moved over the page with the following commands, which scroll without moving point within the table; scrolling by columns is useful when the columns are wider than the window.
+</p>
+<div class="float" id="tab_003aview_002dscrolling">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-scroll-row-down</code></td><td><kbd class="kbd">C-&lt;down&gt;</kbd></td><td>Scroll the window down by one row</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-row-up</code></td><td><kbd class="kbd">C-&lt;up&gt;</kbd></td><td>Scroll the window up by one row</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-column-right</code></td><td><kbd class="kbd">C-&lt;right&gt;</kbd></td><td>Scroll the window right by one column</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-column-left</code></td><td><kbd class="kbd">C-&lt;left&gt;</kbd></td><td>Scroll the window left by one column</td></tr>
+<tr><td><code class="code">tabularium-view-page-down</code></td><td><kbd class="kbd">C-S-&lt;down&gt;</kbd></td><td>Scroll the window down by a screen of rows</td></tr>
+<tr><td><code class="code">tabularium-view-page-up</code></td><td><kbd class="kbd">C-S-&lt;up&gt;</kbd></td><td>Scroll the window up by a screen of rows</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-page-right</code></td><td><kbd class="kbd">C-S-&lt;right&gt;</kbd></td><td>Scroll the window right by a screen of columns</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-page-left</code></td><td><kbd class="kbd">C-S-&lt;left&gt;</kbd></td><td>Scroll the window left by a screen of columns</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.2: </strong>Scrolling the screen over the page.  View buffer key bindings listed.</p></div></div>
+<p>The page is governed by the following commands.
+</p>
+<div class="float" id="tab_003aview_002dpaging">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-show-more</code></td><td><kbd class="kbd">v &gt;</kbd></td><td>Fetch one further page of rows</td></tr>
+<tr><td><code class="code">tabularium-view-show-all</code></td><td><kbd class="kbd">v a</kbd></td><td>Show every row, removing every restriction</td></tr>
+<tr><td><code class="code">tabularium-view-show-all-in-view</code></td><td><kbd class="kbd">v +</kbd></td><td>Show every row that passes the filters, keeping them</td></tr>
+<tr><td><code class="code">tabularium-view-show-range</code></td><td><kbd class="kbd">v r</kbd></td><td>Restrict the view to a range of row identifiers</td></tr>
+<tr><td><code class="code">tabularium-view-reset-limit</code></td><td><kbd class="kbd">v =</kbd></td><td>Restore the default page size</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.3: </strong>Paging through rows.  View buffer key bindings listed.</p></div></div>
+<p>A range of identifiers is written as a list of identifiers and intervals (<em class="emph">e.g.</em>, <samp class="samp">2,3,5-9</samp>).  In a table whose display column holds integers (<em class="emph">see</em> <a class="ref" href="Rows.html#The-Form-Buffer">8.2 The Form Buffer</a>), the numbers are values of that column.  The rows are shown by those values, and the prompt names the column.  A number after <samp class="samp">#</samp> is a key (<em class="emph">e.g.</em>, <samp class="samp">#73</samp>) and names a row whose display value is blank.  A number that no row holds names nothing.  The same reading serves the rows that limit a rule, the rows shown by <code class="code">tabularium-view-show-range</code>, and the rows exported by <code class="code">tabularium-export-range</code> (default key sequence <kbd class="kbd">e r</kbd>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Rows-in-Detail">
+<h3 class="section" id="Rows-in-Detail-1"><span><span class="pr-hnum">7.4</span> Rows in Detail<a class="copiable-link" href="#Rows-in-Detail-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-row-detail"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dopen_002dform"></a>
+
+<p>The command <code class="code">tabularium-view-open-form</code> (default key sequence <kbd class="kbd">RET</kbd>) opens the row at point in its form, one column to a line, with every value shown in full and open to editing.  It is the means of reading a value that is wider than its column.  The command <code class="code">tabularium-view-edit</code> (default key sequence <kbd class="kbd">E</kbd>) edits the same row by the method of <code class="code">tabularium-data-entry-method</code>, in the form or by prompts (<em class="emph">see</em> <a class="ref" href="Rows.html#Rows">8 Rows</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Marking-Rows">
+<h3 class="section" id="Marking-Rows-1"><span><span class="pr-hnum">7.5</span> Marking Rows<a class="copiable-link" href="#Marking-Rows-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-marking-rows"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dmark"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002daction"></a>
+
+<p>Many commands act on the marked rows when any are marked, and on the row at point otherwise.  Rows are marked as follows.
+</p>
+<div class="float" id="tab_003arow_002dmarks">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark the row at point, or the rows of the active region</td></tr>
+<tr><td><code class="code">tabularium-view-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark the row at point, or the rows of the active region</td></tr>
+<tr><td><code class="code">tabularium-view-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Remove every mark</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-marks</code></td><td><kbd class="kbd">* *</kbd></td><td>Exchange marked and unmarked visible rows</td></tr>
+<tr><td><code class="code">tabularium-view-mark-matching</code></td><td><kbd class="kbd">* s</kbd></td><td>Mark the rows containing a text in chosen columns</td></tr>
+<tr><td><code class="code">tabularium-view-mark-exact</code></td><td><kbd class="kbd">* e</kbd></td><td>Mark the rows equal to a value in chosen columns</td></tr>
+<tr><td><code class="code">tabularium-view-mark-pattern</code></td><td><kbd class="kbd">* p</kbd></td><td>Mark the rows matching an SQL pattern</td></tr>
+<tr><td><code class="code">tabularium-view-mark-regexp</code></td><td><kbd class="kbd">* r</kbd></td><td>Mark the rows matching a regular expression</td></tr>
+<tr><td><code class="code">tabularium-view-mark-range</code></td><td><kbd class="kbd">* n</kbd></td><td>Mark the rows with given identifiers, as <samp class="samp">2,3,5-9</samp></td></tr>
+<tr><td><code class="code">tabularium-view-count-marked</code></td><td><kbd class="kbd">* #</kbd>, <kbd class="kbd"># *</kbd></td><td>Report the number of marked rows</td></tr>
+<tr><td><code class="code">tabularium-view-action</code></td><td><kbd class="kbd">a</kbd>, <kbd class="kbd">* a</kbd></td><td>Offer the actions that apply to the marked rows</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.4: </strong>Marking rows.  View buffer key bindings listed.</p></div></div>
+<p>After marking the row at point, <code class="code">tabularium-view-mark</code> moves to the next row, so that a run of rows may be marked by repetition.  The commands that mark by a test add to the existing marks, so that several rule types may be combined.  The actions offered by <code class="code">tabularium-view-action</code> apply to the marked rows, or to the row at point when none is marked.  The texts, patterns, and regular expressions of these commands are read as those of the replace commands are (<em class="emph">see</em> <a class="ref" href="Filling-and-Replacing.html#Replacing-Values">11.2 Replacing Values</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Frozen-Rows">
+<h3 class="section" id="Frozen-Rows-1"><span><span class="pr-hnum">7.6</span> Frozen Rows<a class="copiable-link" href="#Frozen-Rows-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-frozen-rows"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dfreeze"></a>
+
+<p>A frozen row is displayed at the top of the view regardless of the filters and the sort order, and it is distinguished by a dot in the indicator column.  Freezing is useful for keeping a reference row in sight while the rest of the table is examined.
+</p>
+<div class="float" id="tab_003afrozen_002drows">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-freeze</code></td><td><kbd class="kbd">z z</kbd></td><td>Freeze the marked rows, or the row at point</td></tr>
+<tr><td><code class="code">tabularium-view-unfreeze</code></td><td><kbd class="kbd">z u</kbd>, <kbd class="kbd">z x</kbd></td><td>Unfreeze the marked rows, or the row at point</td></tr>
+<tr><td><code class="code">tabularium-view-unfreeze-all</code></td><td><kbd class="kbd">z U</kbd>, <kbd class="kbd">z X</kbd></td><td>Unfreeze every row</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.5: </strong>Freezing rows.  View buffer key bindings listed.</p></div></div>
+<p>Freezing and unfreezing may be undone.
+</p>
+<a class="anchor" id="fig_003afrozen_002dmarked"></a><div class="float" id="figfrozen_002dmarked">
+<img class="image" src="img/screenshots/frozen-marked.png" style="width: 98.4%" alt="A view with a frozen row and marked rows">
+<div class="caption"><p><strong class="strong">Figure 7.2: </strong>A frozen row at the top of the view, distinguished by its dot, above two marked rows.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Display-Settings">
+<h3 class="section" id="Display-Settings-1"><span><span class="pr-hnum">7.7</span> Display Settings<a class="copiable-link" href="#Display-Settings-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-zebra-stripes"></a>
+<a class="index-entry-id" id="index-display-settings"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dtoggle_002dstripes"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dtoggle_002dkey_002dhighlight"></a>
+
+<p>Several properties of the display may be changed during a session.
+</p>
+<div class="float" id="tab_003adisplay_002dsettings">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-toggle-stripes</code></td><td><kbd class="kbd">v z</kbd></td><td>Shade alternate rows, or cease to</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-key-highlight</code></td><td><kbd class="kbd">v k</kbd></td><td>Draw the key column in a face of its own, or cease to</td></tr>
+<tr><td><code class="code">tabularium-view-column-decimals</code></td><td><kbd class="kbd">c .</kbd></td><td>Set the decimal places with which a number column is displayed</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.6: </strong>Display settings.  View buffer key bindings listed.</p></div></div>
+<p>The shading of alternate rows (&quot;zebra stripes&quot;) assists in following a row across a wide table.  The shade is computed from the background of the frame or taken from <code class="code">tabularium-zebra-stripes-color</code>, and its strength is given by <code class="code">tabularium-zebra-stripes-strength</code>.  The initial state of the two toggles is given by <code class="code">tabularium-zebra-stripes</code> and <code class="code">tabularium-highlight-primary-key</code>.  The decimal places of a number column are its <code class="code">:decimals</code> property, which affects the display alone.
+</p>
+<p>The option <code class="code">tabularium-column-gap</code> sets the number of spaces between columns, two by default.  The option <code class="code">tabularium-header-persists</code> keeps the colors of the header line when the window of the view is not selected.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Switching-Between-Tables">
+<h3 class="section" id="Switching-Between-Tables-1"><span><span class="pr-hnum">7.8</span> Switching Between Tables<a class="copiable-link" href="#Switching-Between-Tables-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-switching-tables"></a>
+<a class="index-entry-id" id="index-follow-key"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dswitch"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dnext"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dprevious"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dfirst"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dlast"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dlist"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002ddescribe"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dset_002dfollow_002dkey"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dfollow_002dkey_002dnext"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dfollow_002dkey_002dprevious"></a>
+
+<p>A database of several tables presents one table at a time in a view.
+</p>
+<div class="float" id="tab_003atable_002dswitching">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-table-switch</code></td><td><kbd class="kbd">t t</kbd></td><td>Switch to a table chosen by name</td></tr>
+<tr><td><code class="code">tabularium-table-next</code></td><td><kbd class="kbd">t ]</kbd>, <kbd class="kbd">t n</kbd>, <kbd class="kbd">t TAB</kbd></td><td>Switch to the next table, wrapping at the end</td></tr>
+<tr><td><code class="code">tabularium-table-previous</code></td><td><kbd class="kbd">t [</kbd>, <kbd class="kbd">t p</kbd>, <kbd class="kbd">t S-TAB</kbd></td><td>Switch to the previous table, wrapping at the start</td></tr>
+<tr><td><code class="code">tabularium-table-first</code></td><td><kbd class="kbd">t {</kbd></td><td>Switch to the first table</td></tr>
+<tr><td><code class="code">tabularium-table-last</code></td><td><kbd class="kbd">t }</kbd></td><td>Switch to the last table</td></tr>
+<tr><td><code class="code">tabularium-table-list</code></td><td><kbd class="kbd">t l</kbd></td><td>List the tables of the database and the foreign keys among them</td></tr>
+<tr><td><code class="code">tabularium-table-describe</code></td><td><kbd class="kbd">t ?</kbd></td><td>Describe the current table</td></tr>
+<tr><td><code class="code">tabularium-table-set-follow-key</code></td><td><kbd class="kbd">t k</kbd></td><td>Declare the follow key of the database</td></tr>
+<tr><td><code class="code">tabularium-table-follow-key-next</code></td><td><kbd class="kbd">t '</kbd></td><td>Switch to the next table, at the row with the same follow key</td></tr>
+<tr><td><code class="code">tabularium-table-follow-key-previous</code></td><td><kbd class="kbd">t &quot;</kbd></td><td>Switch to the previous table, at the row with the same follow key</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 7.7: </strong>Switching between tables.  View buffer key bindings listed.</p></div></div>
+<a class="anchor" id="fig_003amenu_002dtables"></a><div class="float" id="figmenu_002dtables">
+<img class="image" src="img/screenshots/menu-tables.png" style="width: 98.4%" alt="The transient menu Tables">
+<div class="caption"><p><strong class="strong">Figure 7.3: </strong>The Tables menu of <code class="code">transient</code>, opened by <kbd class="kbd">SPC t</kbd> in the view buffer.</p></div></div>
+<p>The tables follow one another in the order of the database (<em class="emph">see</em> <a class="ref" href="Schema-Files.html#Several-Tables-in-One-Database">23.9 Several Tables in One Database</a>).  While the database remains open, each table keeps its view.  A table that is left (by any of these commands, or by following a foreign key) is shown again with the filter, sort, highlights, hidden columns, frozen rows, marks, and position that it had.  Closing the database discards these views, so that it opens again on the default views of its schema.  The description given by <code class="code">tabularium-table-describe</code> names the columns of the table, its key, and its foreign keys.  For a join or a pivot, it names the specification as well.
+</p>
+<p>When the tables of a database share a column that identifies a subject across them (such as an order number), that column may be declared the <em class="emph">follow key</em> of the database.  Thereafter <code class="code">tabularium-table-follow-key-next</code> moves to the next table and places point on the first row with the same value of the follow key, and <code class="code">tabularium-table-follow-key-previous</code> does the same for the previous table.  The follow key of each database is recorded in <code class="code">tabularium-follow-key</code>.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Creating-Databases-and-Tables.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></span></a>
+<a class="pr-pager-next" href="Rows.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">8</span><span class="pr-title">Rows</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

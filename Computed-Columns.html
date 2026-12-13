@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Computed Columns (Tabularium User Manual)</title>
+
+<meta name="description" content="Computed Columns (Tabularium User Manual)">
+<meta name="keywords" content="Computed Columns (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Parent-and-Child-Tables.html#Parent-and-Child-Tables" rel="next" title="Parent and Child Tables">
+<link href="Counting-and-Aggregation.html#Counting-and-Aggregation" rel="prev" title="Counting and Aggregation">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Computed-Columns.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Computed Columns (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Computed-Columns.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Computed-Columns.html" aria-current="page"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Computed-Columns.html#Formulae"><span class="pr-num">17.1</span><span class="pr-title">Formulae</span></a></li>
+<li><a href="Computed-Columns.html#Evaluation-in-SQL-and-in-Emacs-Lisp"><span class="pr-num">17.2</span><span class="pr-title">Evaluation in SQL and in Emacs Lisp</span></a></li>
+<li><a href="Computed-Columns.html#Filters-on-Computed-Columns"><span class="pr-num">17.3</span><span class="pr-title">Filters on Computed Columns</span></a></li>
+<li><a href="Computed-Columns.html#Operators"><span class="pr-num">17.4</span><span class="pr-title">Operators</span></a></li>
+<li><a href="Computed-Columns.html#Durations-and-Date-Arithmetic"><span class="pr-num">17.5</span><span class="pr-title">Durations and Date Arithmetic</span></a></li>
+<li><a href="Computed-Columns.html#Formulae-Across-Foreign-Keys"><span class="pr-num">17.6</span><span class="pr-title">Formulae Across Foreign Keys</span></a></li>
+<li><a href="Computed-Columns.html#Group-Numbering"><span class="pr-num">17.7</span><span class="pr-title">Group Numbering</span></a></li>
+<li><a href="Computed-Columns.html#Helper-Functions"><span class="pr-num">17.8</span><span class="pr-title">Helper Functions</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Computed-Columns">
+<h2 class="chapter" id="Computed-Columns-1"><span><span class="pr-hnum">17</span> Computed Columns<a class="copiable-link" href="#Computed-Columns-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-computed-columns"></a>
+<a class="index-entry-id" id="index-formulae"></a>
+<a class="index-entry-id" id="index-tabularium_002dcompute"></a>
+
+<p>A computed column derives its value in each row from other values, in the manner of a formula in a spreadsheet.  It is never stored: its values are computed whenever the table is read, and so they always agree with the columns on which they depend.  Computed columns may be displayed, sorted, filtered, highlighted, counted, and exported like stored ones.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Formulae">Formulae</a></li>
+<li><a href="#Evaluation-in-SQL-and-in-Emacs-Lisp">Evaluation in SQL and in Emacs Lisp</a></li>
+<li><a href="#Filters-on-Computed-Columns">Filters on Computed Columns</a></li>
+<li><a href="#Operators">Operators</a></li>
+<li><a href="#Durations-and-Date-Arithmetic">Durations and Date Arithmetic</a></li>
+<li><a href="#Formulae-Across-Foreign-Keys">Formulae Across Foreign Keys</a></li>
+<li><a href="#Group-Numbering">Group Numbering</a></li>
+<li><a href="#Helper-Functions">Helper Functions</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Formulae">
+<h3 class="section" id="Formulae-1"><span><span class="pr-hnum">17.1</span> Formulae<a class="copiable-link" href="#Formulae-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-formula-language"></a>
+
+<p>A computed column is declared with the property <code class="code">:computed</code>, whose preferred value is a formula written with <code class="code">tabularium-compute</code>:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> total <span class="pr-b">:type</span> number <span class="pr-b">:label</span> <span class="pr-s">&quot;Total&quot;</span>
+ <span class="pr-b">:computed</span> (tabularium-compute (* qty price)))
+</pre></div>
+
+<p><strong class="strong">Definition 17.1.</strong>  A <em class="emph">formula</em> is a Lisp form in which a symbol in the position of a function names an operator (<em class="emph">see</em> <a class="ref" href="#Operators">17.4 Operators</a>), and every other symbol names a column of the same row.  Strings and numbers denote themselves.
+</p>
+<p>A formula may name another computed column of its table.  A column computed by a formula is read as that formula.  One computed column may therefore be built on another, and both are still evaluated in SQL.  A column computed by a function, or by a literal SQL expression, has its value only after the rows are fetched, and a formula that names it is computed in Emacs.  A column computed from itself, directly or through others, is refused, and its cells report the error.
+</p>
+<p>The command <code class="code">tabularium-view-column-formula</code> (default key sequence <kbd class="kbd">c F</kbd>) sets or changes the formula of a computed column, and the column wizard, on the answer <samp class="samp">y</samp> to its question <samp class="samp">Computed?</samp>, reads a formula and supplies the wrapper <code class="code">tabularium-compute</code>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Evaluation-in-SQL-and-in-Emacs-Lisp">
+<h3 class="section" id="Evaluation-in-SQL-and-in-Emacs-Lisp-1"><span><span class="pr-hnum">17.2</span> Evaluation in SQL and in Emacs Lisp<a class="copiable-link" href="#Evaluation-in-SQL-and-in-Emacs-Lisp-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-SQL-evaluation"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002ddescribe_002dsql"></a>
+
+<p>A formula is evaluated in one of two ways, chosen automatically.
+</p>
+<ol class="enumerate">
+<li> When every operator of the formula has an SQL form, the formula is compiled to an SQL expression and placed in the <code class="code">SELECT</code> clause.  The column is then filtered and sorted by the database exactly as a stored column.
+</li><li> When some operator lacks an SQL form, the column is computed in Emacs after the rows are fetched.  It may still be filtered and sorted, under certain conditions (<em class="emph">see</em> <a class="ref" href="#Filters-on-Computed-Columns">17.3 Filters on Computed Columns</a>).
+</li></ol>
+
+<p>The command <code class="code">tabularium-table-describe-sql</code> (default key sequence <kbd class="kbd">t S</kbd>) displays the SQL to which a formula compiles or, when it has none, names the operator responsible.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Filters-on-Computed-Columns">
+<h3 class="section" id="Filters-on-Computed-Columns-1"><span><span class="pr-hnum">17.3</span> Filters on Computed Columns<a class="copiable-link" href="#Filters-on-Computed-Columns-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-computed-columns_002c-filtering"></a>
+<a class="index-entry-id" id="index-tabularium_002dpost_002dfetch_002drow_002dcap"></a>
+
+<p>A computed column whose formula has an SQL form is filtered and sorted by the database, exactly as a stored column.  A column computed in Emacs Lisp has no SQL form: its rows are fetched first, and the filter or sort is applied in Emacs.  Two consequences follow.  The column must be visible, since its values exist only once computed for display; and the number of rows fetched for the purpose is bounded by <code class="code">tabularium-post-fetch-row-cap</code>, 20,000 by default.  A filter that would exceed the bound reports an error rather than display a truncated, and therefore incorrect, result.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Operators">
+<h3 class="section" id="Operators-1"><span><span class="pr-hnum">17.4</span> Operators<a class="copiable-link" href="#Operators-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-operators"></a>
+
+<div class="float" id="tab_003aoperators">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Group</th><th>Operators</th></tr></thead>
+<tbody><tr><td>Arithmetic</td><td><code class="code">+</code> <code class="code">-</code> <code class="code">*</code> <code class="code">/</code> <code class="code">mod</code> <code class="code">abs</code> <code class="code">round</code> <code class="code">max</code> <code class="code">min</code></td></tr>
+<tr><td>Comparison</td><td><code class="code">=</code> <code class="code">/=</code> <code class="code">&lt;</code> <code class="code">&gt;</code> <code class="code">&lt;=</code> <code class="code">&gt;=</code></td></tr>
+<tr><td>Logic</td><td><code class="code">and</code> <code class="code">or</code> <code class="code">not</code> <code class="code">if</code> <code class="code">case</code> <code class="code">coalesce</code> <code class="code">empty-p</code></td></tr>
+<tr><td>Text</td><td><code class="code">concat</code> <code class="code">length</code> <code class="code">upper</code> <code class="code">lower</code> <code class="code">trim</code> <code class="code">substr</code> <code class="code">letter</code></td></tr>
+<tr><td>Dates</td><td><code class="code">today</code> <code class="code">now</code> <code class="code">age</code> <code class="code">days-between</code> <code class="code">days-add</code></td></tr>
+<tr><td>Datetime Differences</td><td><code class="code">datetime-diff</code> <code class="code">datetime-add</code> <code class="code">datetime-subtract</code></td></tr>
+<tr><td>Datetime Parts</td><td><code class="code">datetime-combine</code> <code class="code">datetime-date</code> <code class="code">datetime-time</code></td></tr>
+<tr><td>Aggregates</td><td><code class="code">sum-where</code> <code class="code">count-where</code> <code class="code">lookup</code></td></tr>
+<tr><td>Foreign keys</td><td><code class="code">parent</code> <code class="code">children</code></td></tr>
+<tr><td>Numbering</td><td><code class="code">sequence</code></td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 17.1: </strong>Operators of the formula language.</p></div></div>
+<p><em class="emph">n.b.</em>: Three operators depart deliberately from Emacs Lisp, so that the two methods of evaluation agree in every case.  The operator <code class="code">=</code> is polymorphic and compares text as well as numbers, so that <code class="code">(= status &quot;open&quot;)</code> is valid.  The operator <code class="code">round</code> rounds halves away from zero, and <code class="code">substr</code> counts characters from 1, as SQLite does.  Arithmetic on an empty value yields an empty value.
+</p>
+<p>The aggregates <code class="code">sum-where</code> and <code class="code">count-where</code> accept an equality test only, and they consider the whole table rather than the rows of the view, since a total that changed with the filters of a view would not be a total.  An aggregate more elaborate than these is better expressed as a join or a pivot table.
+</p>
+<p><strong class="strong">Example 17.2.</strong>  The following columns compute the age of a member on the day of joining, a price including a tax of eight percent rounded to cents, and a flag for an overdue loan.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> age <span class="pr-b">:type</span> integer <span class="pr-b">:label</span> <span class="pr-s">&quot;Age&quot;</span>
+ <span class="pr-b">:computed</span> (tabularium-compute (age birth_date joined_on)))
+(<span class="pr-b">:name</span> gross <span class="pr-b">:type</span> number <span class="pr-b">:label</span> <span class="pr-s">&quot;Gross&quot;</span> <span class="pr-b">:decimals</span> 2
+ <span class="pr-b">:computed</span> (tabularium-compute (round (* net 1.08) 2)))
+(<span class="pr-b">:name</span> overdue <span class="pr-b">:type</span> text <span class="pr-b">:label</span> <span class="pr-s">&quot;Overdue&quot;</span>
+ <span class="pr-b">:computed</span> (tabularium-compute (<span class="pr-k">if</span> (&gt; days_out 21) <span class="pr-s">&quot;yes&quot;</span> <span class="pr-s">&quot;no&quot;</span>)))
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Durations-and-Date-Arithmetic">
+<h3 class="section" id="Durations-and-Date-Arithmetic-1"><span><span class="pr-hnum">17.5</span> Durations and Date Arithmetic<a class="copiable-link" href="#Durations-and-Date-Arithmetic-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-durations"></a>
+<a class="index-entry-id" id="index-date-arithmetic"></a>
+
+<p>The operators <code class="code">datetime-diff</code>, <code class="code">datetime-add</code>, and <code class="code">datetime-subtract</code> accept dates, times of day, and timestamps in any combination; the type of a column determines how its value is written, not what may be computed from it.  A duration is written as a sequence of quantities with units (<em class="emph">e.g.</em>, <samp class="samp">&quot;2Y 3M 3d 14h 35m&quot;</samp>), in which <samp class="samp">Y</samp> denotes years, <samp class="samp">M</samp> months, <samp class="samp">d</samp> days, <samp class="samp">h</samp> hours, <samp class="samp">m</samp> minutes, and <samp class="samp">s</samp> seconds.
+</p>
+<p>Without a unit argument, <code class="code">datetime-diff</code> returns a compound duration in this notation, which <code class="code">datetime-add</code> accepts in turn.  With one of the units <code class="code">years</code>, <code class="code">months</code>, <code class="code">weeks</code>, <code class="code">days</code>, <code class="code">hours</code>, <code class="code">minutes</code>, or <code class="code">seconds</code>, it returns the whole number of that unit.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Formulae-Across-Foreign-Keys">
+<h3 class="section" id="Formulae-Across-Foreign-Keys-1"><span><span class="pr-hnum">17.6</span> Formulae Across Foreign Keys<a class="copiable-link" href="#Formulae-Across-Foreign-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-parent-operator"></a>
+<a class="index-entry-id" id="index-children-operator"></a>
+
+<p>A formula may read across a foreign key without naming the join, since the foreign key determines it.
+</p>
+<dl class="table">
+<dt><code class="code">(parent COLUMN)</code></dt>
+<dd><p>The value of COLUMN in the parent row.  When the table has several foreign keys, <code class="code">(parent FK COLUMN)</code> names the child key.  COLUMN may be a column that the parent computes, provided that its formula compiles to SQL.
+</p></dd>
+<dt><code class="code">(children TABLE)</code></dt>
+<dd><p>The number of rows of TABLE that refer to this row.
+</p></dd>
+<dt><code class="code">(children TABLE :sum COLUMN)</code></dt>
+<dd><p>The sum of COLUMN over those rows; <code class="code">:min</code> and <code class="code">:max</code> give the least and greatest values.
+</p></dd>
+<dt><code class="code">(children TABLE :list COLUMN)</code></dt>
+<dd><p>The values of COLUMN in those rows, joined by commas.  They are listed in the hand order of TABLE when it has an order column (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a>), and otherwise in the order of its keys, which is the order in which its rows were entered.  A row of TABLE whose COLUMN is empty is passed over.
+</p></dd>
+</dl>
+
+<p><strong class="strong">Example 17.3.</strong>  In a database of orders, each order may count its lines, record the latest date on which one of them is to be shipped, and total the quantities ordered.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> n_lines <span class="pr-b">:type</span> integer
+ <span class="pr-b">:computed</span> (tabularium-compute (children <span class="pr-s">&quot;order_lines&quot;</span>)))
+(<span class="pr-b">:name</span> last_ship <span class="pr-b">:type</span> date
+ <span class="pr-b">:computed</span> (tabularium-compute (children <span class="pr-s">&quot;order_lines&quot;</span> <span class="pr-b">:max</span> ship_on)))
+(<span class="pr-b">:name</span> quantity <span class="pr-b">:type</span> integer
+ <span class="pr-b">:computed</span> (tabularium-compute
+            (children <span class="pr-s">&quot;order_lines&quot;</span> <span class="pr-b">:sum</span> qty)))
+</pre></div>
+
+<p><strong class="strong">Example 17.4.</strong>  In a case log, each case may list the CPT codes of its procedures, in the order in which the procedures are placed, for entry in another registry.  The codes are computed by the procedures from their catalog, as <code class="code">(parent catalog_id cpt)</code>.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> cpts <span class="pr-b">:label</span> <span class="pr-s">&quot;CPT codes&quot;</span> <span class="pr-b">:type</span> text
+ <span class="pr-b">:computed</span> (tabularium-compute (children <span class="pr-s">&quot;procedures&quot;</span> <span class="pr-b">:list</span> cpt)))
+</pre></div>
+
+<p>A foreign key over several columns is followed on all of them, and a column computed by the parent is read only across a foreign key over one column.  The column aggregated may be stored in the child table or computed by it in SQL, in which case its expression is evaluated in the child rows; a column that the child computes in Emacs Lisp cannot be aggregated.  The aggregate <code class="code">:sum</code> requires numbers, the type of a computed column being the one it declares, or else the one its formula produces; <code class="code">:list</code> takes a column of any type, and its result is text.  A sum over no rows is 0, and the least or greatest value, and the list, of no rows is empty.  Text is compared as text.  Dates, stored as ISO 8601 text, are therefore compared chronologically, and a graded scale written as text (such as <samp class="samp">A</samp> to <samp class="samp">E</samp>) is compared by its letters.
+</p>
+<a class="anchor" id="fig_003acomputed_002dfks"></a><div class="float" id="figcomputed_002dfks">
+<img class="image" src="img/screenshots/computed-links.png" style="width: 98.4%" alt="Computed columns of the cases">
+<div class="caption"><p><strong class="strong">Figure 17.1: </strong>The cases, with the number of their procedures, the lymph nodes removed in them, the number of their complications, and the worst grade among those, all computed across foreign keys.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Group-Numbering">
+<h3 class="section" id="Group-Numbering-1"><span><span class="pr-hnum">17.7</span> Group Numbering<a class="copiable-link" href="#Group-Numbering-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-sequence-operator"></a>
+<a class="index-entry-id" id="index-letter-operator"></a>
+
+<p>The position of a row among the rows that share its values of certain columns is given by <code class="code">sequence</code>, and a number is written as letters by <code class="code">letter</code>.
+</p>
+<dl class="table">
+<dt><code class="code">(sequence COLUMN...)</code></dt>
+<dd><p>The position of the row, counted from 1, among the rows of its table whose values of the COLUMNs equal its own, or among all its rows when no COLUMN is named.  The rows are counted in hand order when the table has an order column (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a>) and otherwise in the order of their keys, which is the order in which they were entered.  The position is empty when a COLUMN of the row is empty.
+</p></dd>
+<dt><code class="code">(sequence COLUMN... :by ORDER...)</code></dt>
+<dd><p>The same, counting the rows in ascending order of the ORDER columns, the key breaking any tie.  The position is empty when an ORDER column of the row is empty.
+</p></dd>
+<dt><code class="code">(letter N)</code></dt>
+<dd><p>The number <em class="emph">N</em> written as the columns of a spreadsheet are named: 1 is <samp class="samp">A</samp>, 26 is <samp class="samp">Z</samp>, 27 is <samp class="samp">AA</samp>, and so on to 702, which is <samp class="samp">ZZ</samp>.
+</p></dd>
+</dl>
+
+<p>The columns that <code class="code">sequence</code> names, whether to group the rows or to order them, must be stored columns.  The number itself, however, is computed rather than stored.  It is therefore recomputed whenever the rows change: when a row is deleted, the rows after it are renumbered without a gap, and when a row is moved, the rows between its old place and its new one are renumbered.  Such a number serves to display the position of a row, not to identify the row.  A reference to a row from another table is made by a foreign key, which holds the key of the row and does not change.
+</p>
+<p><strong class="strong">Example 17.5.</strong>  The cases of a log are numbered from the first operating day, whatever the order in which they were entered.  The procedures of a case are numbered from 1 within the case, and the specimens of a case are lettered as the parts of a pathology report are.  Each specimen shows the number of the procedure from which it came.
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted"><span class="pr-c">;; </span><span class="pr-c">In cases:
+</span>(<span class="pr-b">:name</span> case_no <span class="pr-b">:label</span> <span class="pr-s">&quot;No.&quot;</span> <span class="pr-b">:type</span> integer
+ <span class="pr-b">:computed</span> (tabularium-compute (sequence <span class="pr-b">:by</span> op_date)))
+<span class="pr-c">;; </span><span class="pr-c">In procedures, ordered by hand within each case:
+</span>(<span class="pr-b">:name</span> procedure_no <span class="pr-b">:label</span> <span class="pr-s">&quot;No.&quot;</span> <span class="pr-b">:type</span> integer
+ <span class="pr-b">:computed</span> (tabularium-compute (sequence case_id)))
+<span class="pr-c">;; </span><span class="pr-c">In specimens:
+</span>(<span class="pr-b">:name</span> part <span class="pr-b">:label</span> <span class="pr-s">&quot;Part&quot;</span> <span class="pr-b">:type</span> text
+ <span class="pr-b">:computed</span> (tabularium-compute (letter (sequence case_id))))
+(<span class="pr-b">:name</span> procedure_no <span class="pr-b">:label</span> <span class="pr-s">&quot;Proc&quot;</span> <span class="pr-b">:type</span> integer
+ <span class="pr-b">:computed</span> (tabularium-compute (parent procedure_id procedure_no)))
+</pre></div>
+
+<a class="anchor" id="fig_003aspecimens_002dparts"></a><div class="float" id="figspecimens_002dparts">
+<img class="image" src="img/screenshots/specimens-parts.png" style="width: 98.4%" alt="The view of specimens with parts and procedure numbers">
+<div class="caption"><p><strong class="strong">Figure 17.2: </strong>The specimens of the operations log, lettered within each case, each showing the number of the procedure from which it came.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Helper-Functions">
+<h3 class="section" id="Helper-Functions-1"><span><span class="pr-hnum">17.8</span> Helper Functions<a class="copiable-link" href="#Helper-Functions-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-helper-functions"></a>
+<a class="index-entry-id" id="index-lambda-columns"></a>
+
+<p>Every operator also exists as a function named <code class="code">tabularium-fn-OPERATOR</code>, so that a computed column may be written as a function of the row:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(<span class="pr-b">:name</span> total <span class="pr-b">:type</span> number
+ <span class="pr-b">:computed</span> (<span class="pr-k">lambda</span> (row)
+             (tabularium-fn-multiply (alist-get 'qty row)
+                                     (alist-get 'price row))))
+</pre></div>
+
+<p>The row is passed as an association list from column names to values.  A function has no SQL form, and it is evaluated in Emacs.  The operators whose names are punctuation, or would shadow functions of Emacs Lisp, are renamed as follows.
+</p>
+<div class="float" id="tab_003arenamed_002doperators">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Operator</th><th>Function</th></tr></thead>
+<tbody><tr><td><code class="code">+</code></td><td><code class="code">tabularium-fn-add</code></td></tr>
+<tr><td><code class="code">-</code></td><td><code class="code">tabularium-fn-subtract</code></td></tr>
+<tr><td><code class="code">*</code></td><td><code class="code">tabularium-fn-multiply</code></td></tr>
+<tr><td><code class="code">/</code></td><td><code class="code">tabularium-fn-divide</code></td></tr>
+<tr><td><code class="code">mod</code></td><td><code class="code">tabularium-fn-modulo</code></td></tr>
+<tr><td><code class="code">=</code></td><td><code class="code">tabularium-fn-equal</code></td></tr>
+<tr><td><code class="code">/=</code></td><td><code class="code">tabularium-fn-not-equal</code></td></tr>
+<tr><td><code class="code">&lt;</code></td><td><code class="code">tabularium-fn-less</code></td></tr>
+<tr><td><code class="code">&gt;</code></td><td><code class="code">tabularium-fn-greater</code></td></tr>
+<tr><td><code class="code">&lt;=</code></td><td><code class="code">tabularium-fn-at-most</code></td></tr>
+<tr><td><code class="code">&gt;=</code></td><td><code class="code">tabularium-fn-at-least</code></td></tr>
+<tr><td><code class="code">and</code></td><td><code class="code">tabularium-fn-all</code></td></tr>
+<tr><td><code class="code">or</code></td><td><code class="code">tabularium-fn-any</code></td></tr>
+<tr><td><code class="code">not</code></td><td><code class="code">tabularium-fn-invert</code></td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 17.2: </strong>The functions of the operators that are renamed.</p></div></div>
+<p>Further helpers serve purposes for which the formula language has no operator.
+</p>
+<div class="float" id="tab_003ahelpers">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Helper</th><th>Value</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-fn-sum-columns</code> ROW COLUMNS&hellip;</td><td>The sum of the numeric values of the named columns</td></tr>
+<tr><td><code class="code">tabularium-fn-concat-columns</code> ROW SEP COLUMNS&hellip;</td><td>The nonempty values of the named columns, joined by SEP</td></tr>
+<tr><td><code class="code">tabularium-fn-time-now</code></td><td>The current time of day, as <samp class="samp">HH:MM:SS</samp></td></tr>
+<tr><td><code class="code">tabularium-fn-time-add</code> TIME SECONDS</td><td>TIME advanced by SECONDS, modulo one day</td></tr>
+<tr><td><code class="code">tabularium-fn-time-diff</code> START END</td><td>The seconds from START to END, two times of day</td></tr>
+<tr><td><code class="code">tabularium-fn-seconds-add</code> DATETIME SECONDS</td><td>DATETIME advanced by SECONDS</td></tr>
+<tr><td><code class="code">tabularium-fn-seconds-between</code> START END</td><td>The seconds from START to END, two datetimes</td></tr>
+<tr><td><code class="code">tabularium-fn-duration-format</code> SECONDS [STYLE]</td><td>SECONDS written as <samp class="samp">H:MM:SS</samp>, or as <samp class="samp">Hh Mm Ss</samp> with the STYLE <code class="code">units</code></td></tr>
+<tr><td><code class="code">tabularium-fn-parse-duration</code> DURATION</td><td>DURATION, as <samp class="samp">2Y 3M</samp>, as an association list of its units</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 17.3: </strong>Further helper functions.</p></div></div>
+<p>The helpers of times count in plain numbers of seconds, where the operators <code class="code">datetime-add</code> and <code class="code">datetime-diff</code> count in durations such as <samp class="samp">&quot;1h 30m&quot;</samp>: a column that holds a number of seconds is added with <code class="code">tabularium-fn-seconds-add</code> and shown with <code class="code">tabularium-fn-duration-format</code>.
+</p>
+<p>Every helper returns <code class="code">nil</code> for an empty or unreadable argument, so that a chain of helpers fails gracefully.  The helpers that read other rows query the open database, quoting every value, so that no value can alter the SQL.
+</p>
+<p>A literal SQL expression, given as a string, is also accepted as the value of <code class="code">:computed</code>.  It is passed to the database as written, so that a column whose internal name is an SQL keyword is enclosed in double quotes within it.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Counting-and-Aggregation.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></span></a>
+<a class="pr-pager-next" href="Parent-and-Child-Tables.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

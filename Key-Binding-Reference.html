@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Key Binding Reference (Tabularium User Manual)</title>
+
+<meta name="description" content="Key Binding Reference (Tabularium User Manual)">
+<meta name="keywords" content="Key Binding Reference (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Mode-Reference.html" rel="next" title="Mode Reference">
+<link href="Extending-Tabularium.html#Extending-Tabularium" rel="prev" title="Extending Tabularium">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Key-Binding-Reference.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Key Binding Reference (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Key-Binding-Reference.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-appendix">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix pr-current"><a href="Key-Binding-Reference.html" aria-current="page"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Key-Binding-Reference.html#Command-Map-Keys"><span class="pr-num">A.1</span><span class="pr-title">Command Map Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Registry-Buffer-Keys"><span class="pr-num">A.2</span><span class="pr-title">Registry Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#View-Buffer-Keys"><span class="pr-num">A.3</span><span class="pr-title">View Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Form-Buffer-Keys"><span class="pr-num">A.4</span><span class="pr-title">Form Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Long-Text-Buffer-Keys"><span class="pr-num">A.5</span><span class="pr-title">Long Text Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Kill-Ring-Buffer-Keys"><span class="pr-num">A.6</span><span class="pr-title">Kill Ring Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Filter-Rule-List-Buffer-Keys"><span class="pr-num">A.7</span><span class="pr-title">Filter Rule List Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Sort-Rule-List-Buffer-Keys"><span class="pr-num">A.8</span><span class="pr-title">Sort Rule List Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Highlight-Rule-List-Buffer-Keys"><span class="pr-num">A.9</span><span class="pr-title">Highlight Rule List Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Column-Summary-Buffer-Keys"><span class="pr-num">A.10</span><span class="pr-title">Column Summary Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Details-Buffer-Keys"><span class="pr-num">A.11</span><span class="pr-title">Details Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Schema-Draft-Buffer-Keys"><span class="pr-num">A.12</span><span class="pr-title">Schema Draft Buffer Keys</span></a></li>
+<li><a href="Key-Binding-Reference.html#Table-Order-Buffer-Keys"><span class="pr-num">A.13</span><span class="pr-title">Table Order Buffer Keys</span></a></li>
+</ul></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="appendix-level-extent" id="Key-Binding-Reference">
+<h2 class="appendix" id="Key-Binding-Reference-1"><span><span class="pr-hnum">Appendix A</span> Key Binding Reference<a class="copiable-link" href="#Key-Binding-Reference-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-key-binding-reference"></a>
+
+<p>This appendix lists every key that the package binds by default, as read from its keymaps, in one table for each keymap: the command map first, and then each buffer of the package.  Each command appears once in its table, with all of its default keys.  Its effect is the first sentence of its documentation string, in which the names of its arguments are written in capitals, after the convention of Emacs.  The keys of the command map are given relative to the prefix key to which it is bound (<em class="emph">see</em> <a class="ref" href="Menus-and-Key-Bindings.html#Command-Map">24.2 Command Map</a>).  Its sub-prefixes <kbd class="kbd">e</kbd>, <kbd class="kbd">i</kbd>, <kbd class="kbd">.</kbd>, <kbd class="kbd">#</kbd>, and <kbd class="kbd">%</kbd> bind the keys of the prefixes of the same names in the view buffer, which are listed with the view buffer; the table of the command map gives its other keys, those of its creation prefix <kbd class="kbd">C</kbd> and the import of Org tables included.  Any of the keys may be changed (<em class="emph">see</em> <a class="ref" href="Menus-and-Key-Bindings.html#Rebinding-Keys">24.3 Rebinding Keys</a>).
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Command-Map-Keys">Command Map Keys</a></li>
+<li><a href="#Registry-Buffer-Keys">Registry Buffer Keys</a></li>
+<li><a href="#View-Buffer-Keys">View Buffer Keys</a></li>
+<li><a href="#Form-Buffer-Keys">Form Buffer Keys</a></li>
+<li><a href="#Long-Text-Buffer-Keys">Long Text Buffer Keys</a></li>
+<li><a href="#Kill-Ring-Buffer-Keys">Kill Ring Buffer Keys</a></li>
+<li><a href="#Filter-Rule-List-Buffer-Keys">Filter Rule List Buffer Keys</a></li>
+<li><a href="#Sort-Rule-List-Buffer-Keys">Sort Rule List Buffer Keys</a></li>
+<li><a href="#Highlight-Rule-List-Buffer-Keys">Highlight Rule List Buffer Keys</a></li>
+<li><a href="#Column-Summary-Buffer-Keys">Column Summary Buffer Keys</a></li>
+<li><a href="#Details-Buffer-Keys">Details Buffer Keys</a></li>
+<li><a href="#Schema-Draft-Buffer-Keys">Schema Draft Buffer Keys</a></li>
+<li><a href="#Table-Order-Buffer-Keys">Table Order Buffer Keys</a></li>
+</ul>
+<hr>
+<div class="appendixsec-level-extent" id="Command-Map-Keys">
+<h3 class="appendixsec" id="Command-Map-Keys-1"><span><span class="pr-hnum">A.1</span> Command Map Keys<a class="copiable-link" href="#Command-Map-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-o-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-O-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-x-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-X-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-r-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-_0024-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-R-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-N-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-P-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-Q-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-v-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-_002f-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-l-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-_003f-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-m-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-C-C-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-C-S-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-C-H-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-C-_002e-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-i-o-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-i-_007c-_0028command-map_0029"></a>
+<a class="index-entry-id" id="index-i-O-_0028command-map_0029"></a>
+
+<div class="float" id="tab_003akeys_002dcommand_002dmap">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-database-open</code></td><td><kbd class="kbd">o</kbd></td><td>Open database NAME, loading its schema file if present.</td></tr>
+<tr><td><code class="code">tabularium-database-open-and-view</code></td><td><kbd class="kbd">O</kbd></td><td>Open database NAME and immediately show the view buffer.</td></tr>
+<tr><td><code class="code">tabularium-database-close</code></td><td><kbd class="kbd">x</kbd></td><td>Close the current database.</td></tr>
+<tr><td><code class="code">tabularium-database-close-all</code></td><td><kbd class="kbd">X</kbd></td><td>Close every open database.</td></tr>
+<tr><td><code class="code">tabularium-registry</code></td><td><kbd class="kbd">r</kbd></td><td>Display a buffer listing all known databases.</td></tr>
+<tr><td><code class="code">tabularium-database-rename</code></td><td><kbd class="kbd">$</kbd></td><td>Rename database from OLD-NAME to NEW-NAME.</td></tr>
+<tr><td><code class="code">tabularium-database-register</code></td><td><kbd class="kbd">R</kbd></td><td>Register an existing database DB-FILE.</td></tr>
+<tr><td><code class="code">tabularium-entry-form</code></td><td><kbd class="kbd">N</kbd></td><td>Enter a row in a form: a new row, or the row ID when ID is given.</td></tr>
+<tr><td><code class="code">tabularium-entry-prompt</code></td><td><kbd class="kbd">P</kbd></td><td>Enter a new row by prompting for each of its columns in turn.</td></tr>
+<tr><td><code class="code">tabularium-entry-quick</code></td><td><kbd class="kbd">Q</kbd></td><td>Enter a new row by prompting for its quick-entry columns alone.</td></tr>
+<tr><td><code class="code">tabularium-view</code></td><td><kbd class="kbd">v</kbd></td><td>Open the view of the current table of the open database.</td></tr>
+<tr><td><code class="code">tabularium-row-find</code></td><td><kbd class="kbd">/</kbd></td><td>Fuzzy-find a row using <code class="code">completing-read</code>.</td></tr>
+<tr><td><code class="code">tabularium-row-find-latest</code></td><td><kbd class="kbd">l</kbd></td><td>Find most recent row where COLUMN matches PATTERN.</td></tr>
+<tr><td><code class="code">tabularium-database-describe</code></td><td><kbd class="kbd">?</kbd></td><td>Display a summary of a Tabularium database.</td></tr>
+<tr><td><code class="code">tabularium-schema-reload</code></td><td><kbd class="kbd">=</kbd></td><td>Load the schema file of the open database again.</td></tr>
+<tr><td><code class="code">tabularium-manual</code></td><td><kbd class="kbd">m</kbd></td><td>Open the Tabularium manual in Info.</td></tr>
+<tr><td><code class="code">tabularium-database-create</code></td><td><kbd class="kbd">C C</kbd></td><td>Create a new database labeled LABEL at DB-FILE using an interactive wizard.</td></tr>
+<tr><td><code class="code">tabularium-database-create-shorthand</code></td><td><kbd class="kbd">C S</kbd></td><td>Create a new database labeled LABEL at DB-FILE from a one-line SPEC string.</td></tr>
+<tr><td><code class="code">tabularium-database-create-from-header</code></td><td><kbd class="kbd">C H</kbd></td><td>Create a new database labeled LABEL at DB-FILE from a pasted HEADER row.</td></tr>
+<tr><td><code class="code">tabularium-database-create-from-schema-file</code></td><td><kbd class="kbd">C .</kbd></td><td>Create a database labeled LABEL at DB-FILE from SOURCE-SCHEMA-FILE.</td></tr>
+<tr><td><code class="code">tabularium-import-org-table-at-point</code></td><td><kbd class="kbd">i o</kbd></td><td>Import the Org table at point.</td></tr>
+<tr><td><code class="code">tabularium-import-org-select-table</code></td><td><kbd class="kbd">i |</kbd></td><td>Import one of the named tables of an Org file.</td></tr>
+<tr><td><code class="code">tabularium-import-org</code></td><td><kbd class="kbd">i O</kbd></td><td>Import an Org table into a specified database.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.1: </strong>The command map.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Registry-Buffer-Keys">
+<h3 class="appendixsec" id="Registry-Buffer-Keys-1"><span><span class="pr-hnum">A.2</span> Registry Buffer Keys<a class="copiable-link" href="#Registry-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-RET-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-O-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-o-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-v-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-C-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-N-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-R-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_0021-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-x-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_0024-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_002b-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_005f-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-D-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-X-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-m-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-u-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-U-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_002a-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-A-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_002e-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-i-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-e-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_003f-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-g-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-TAB-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-n-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-p-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-_002f-_0028registry_0029"></a>
+<a class="index-entry-id" id="index-q-_0028registry_0029"></a>
+
+<div class="float" id="tab_003akeys_002dregistry">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-open-and-view-at-point</code></td><td><kbd class="kbd">RET</kbd>, <kbd class="kbd">O</kbd>, <kbd class="kbd">v</kbd></td><td>Open the database at point and show the view buffer.</td></tr>
+<tr><td><code class="code">tabularium-registry-open-at-point</code></td><td><kbd class="kbd">o</kbd></td><td>Open the database at point.</td></tr>
+<tr><td><code class="code">tabularium-database-create</code></td><td><kbd class="kbd">C</kbd>, <kbd class="kbd">N</kbd></td><td>Create a new database labeled LABEL at DB-FILE using an interactive wizard.</td></tr>
+<tr><td><code class="code">tabularium-database-register</code></td><td><kbd class="kbd">R</kbd></td><td>Register an existing database DB-FILE.</td></tr>
+<tr><td><code class="code">tabularium-registry-relocate-at-point</code></td><td><kbd class="kbd">!</kbd></td><td>Point the registered database at point at a different database file.</td></tr>
+<tr><td><code class="code">tabularium-database-close</code></td><td><kbd class="kbd">x</kbd></td><td>Close the current database.</td></tr>
+<tr><td><code class="code">tabularium-registry-rename-at-point</code></td><td><kbd class="kbd">$</kbd></td><td>Rename databases from the registry.</td></tr>
+<tr><td><code class="code">tabularium-registry-duplicate-at-point</code></td><td><kbd class="kbd">+</kbd></td><td>Duplicate database schemata from the registry as new empty databases.</td></tr>
+<tr><td><code class="code">tabularium-registry-duplicate-data-at-point</code></td><td><kbd class="kbd">_</kbd></td><td>Copy the marked databases, or the one at point, as plain text tables.</td></tr>
+<tr><td><code class="code">tabularium-registry-delete-at-point</code></td><td><kbd class="kbd">D</kbd></td><td>Delete databases from the registry (files are not deleted).</td></tr>
+<tr><td><code class="code">tabularium-registry-expunge-at-point</code></td><td><kbd class="kbd">X</kbd></td><td>Expunge databases from the registry, deleting their files.</td></tr>
+<tr><td><code class="code">tabularium-registry-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark the database at point and move to the next row.</td></tr>
+<tr><td><code class="code">tabularium-registry-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark the database at point and move to the next row.</td></tr>
+<tr><td><code class="code">tabularium-registry-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Clear all marks in the registry buffer.</td></tr>
+<tr><td><code class="code">tabularium-registry-toggle-marks</code></td><td><kbd class="kbd">*</kbd></td><td>Toggle marks: mark every unmarked database and unmark every marked one.</td></tr>
+<tr><td><code class="code">tabularium-registry-action</code></td><td><kbd class="kbd">A</kbd></td><td>Run a chosen batch operation on the marked databases or the one at point.</td></tr>
+<tr><td><code class="code">tabularium-registry-edit-schema-at-point</code></td><td><kbd class="kbd">.</kbd></td><td>Edit the schema file for the database at point.</td></tr>
+<tr><td><code class="code">tabularium-import</code></td><td><kbd class="kbd">i</kbd></td><td>Import data or a schema, into a new database or the one open.</td></tr>
+<tr><td><code class="code">tabularium-registry-export-at-point</code></td><td><kbd class="kbd">e</kbd></td><td>Export databases from the registry.</td></tr>
+<tr><td><code class="code">tabularium-registry-describe-at-point</code></td><td><kbd class="kbd">?</kbd></td><td>Show <code class="code">tabularium-database-describe</code> for the database at point.</td></tr>
+<tr><td><code class="code">tabularium-registry</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Display a buffer listing all known databases.</td></tr>
+<tr><td><code class="code">tabularium-registry-next-database</code></td><td><kbd class="kbd">TAB</kbd>, <kbd class="kbd">n</kbd></td><td>Move to the next row, wrapping at the end.</td></tr>
+<tr><td><code class="code">tabularium-registry-previous-database</code></td><td><kbd class="kbd">p</kbd>, <kbd class="kbd">&lt;backtab&gt;</kbd></td><td>Move to the previous row, wrapping at the start.</td></tr>
+<tr><td><code class="code">tabularium-registry-dired-at-point</code></td><td><kbd class="kbd">/</kbd></td><td>Visit the directory of the database at point in Dired, in a new window.</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.2: </strong>The registry buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="View-Buffer-Keys">
+<h3 class="appendixsec" id="View-Buffer-Keys-1"><span><span class="pr-hnum">A.3</span> View Buffer Keys<a class="copiable-link" href="#View-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-RET-_0028view_0029"></a>
+<a class="index-entry-id" id="index-g-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-p-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_007b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_007d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002df-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002db-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002dn-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002dp-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_005d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_005b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_007d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_007b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_005f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_005b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_005d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-TAB-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cdown_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cup_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cright_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cleft_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003cdown_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003cup_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002dS_002d_003cdown_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002dS_002d_003cup_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002dS_002d_003cright_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002dS_002d_003cleft_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003cright_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003cleft_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-m-_0028view_0029"></a>
+<a class="index-entry-id" id="index-u-_0028view_0029"></a>
+<a class="index-entry-id" id="index-U-_0028view_0029"></a>
+<a class="index-entry-id" id="index-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-L-_0028view_0029"></a>
+<a class="index-entry-id" id="index-w-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_007e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-N-_0028view_0029"></a>
+<a class="index-entry-id" id="index-P-_0028view_0029"></a>
+<a class="index-entry-id" id="index-Q-_0028view_0029"></a>
+<a class="index-entry-id" id="index-I-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-D-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C-_0028view_0029"></a>
+<a class="index-entry-id" id="index-V-_0028view_0029"></a>
+<a class="index-entry-id" id="index-A-_0028view_0029"></a>
+<a class="index-entry-id" id="index-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-y-_0028view_0029"></a>
+<a class="index-entry-id" id="index-E-_0028view_0029"></a>
+<a class="index-entry-id" id="index-M-_0028view_0029"></a>
+<a class="index-entry-id" id="index-W-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_002f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_005f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002dx-u-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-C_002dS_002d_002f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0024-_0028view_0029"></a>
+<a class="index-entry-id" id="index-o-_0028view_0029"></a>
+<a class="index-entry-id" id="index-O-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_003f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-SPC-_0028view_0029"></a>
+<a class="index-entry-id" id="index-q-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-t-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-u-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-y-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-x-_0028view_0029"></a>
+<a class="index-entry-id" id="index-f-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-_0060-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-y-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-x-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-s-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-h-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-C-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-u-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-t-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-x-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-_002e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-h-_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-v-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-_002e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-0-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-x-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-1-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-2-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-3-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-4-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-5-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-6-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-7-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-8-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-9-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-R-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-z-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-k-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-_0023-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-_002b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-v-_003d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_002f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-t-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-h-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-o-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_007e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_003c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_003d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-N-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-D-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-I-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-E-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_002b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_005f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_0024-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-L-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-_002e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-F-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-M-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-W-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-C-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-V-_0028view_0029"></a>
+<a class="index-entry-id" id="index-c-A-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-F-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-p-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-_002c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-_002e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-S-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-D-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-R-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-F-x-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-S-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-E-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-p-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-R-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-_002f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-_003f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-R-c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-_002a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-p-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002a-_0023-_0028view_0029"></a>
+<a class="index-entry-id" id="index-z-z-_0028view_0029"></a>
+<a class="index-entry-id" id="index-z-u-_0028view_0029"></a>
+<a class="index-entry-id" id="index-z-x-_0028view_0029"></a>
+<a class="index-entry-id" id="index-z-U-_0028view_0029"></a>
+<a class="index-entry-id" id="index-z-X-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0027-c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0027-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0027-_0027-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-t-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_005b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_005d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_007b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_007d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-N-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-D-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_002b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_005f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-p-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-TAB-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_003cbacktab_003e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_0060-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_0027-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_0022-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-o-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-S-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-J-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-P-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_003f-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_003d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-k-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-_0024-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-B-_0028view_0029"></a>
+<a class="index-entry-id" id="index-t-O-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-_0024-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-_002e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-v-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-_003d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-w-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-l-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-L-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_002e-_002b-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-S-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-E-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-r-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-R-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-n-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-N-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-t-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-T-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-u-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-U-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-D-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-_0023-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0023-_002a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-s-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-S-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-m-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-M-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-d-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-D-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-i-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-I-_0028view_0029"></a>
+<a class="index-entry-id" id="index-_0025-_0025-_0028view_0029"></a>
+<a class="index-entry-id" id="index-i-i-_0028view_0029"></a>
+<a class="index-entry-id" id="index-i-N-_0028view_0029"></a>
+<a class="index-entry-id" id="index-i-A-_0028view_0029"></a>
+<a class="index-entry-id" id="index-i-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-i-p-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-T-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-t-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-e-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-_002a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-a-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-v-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-c-_0028view_0029"></a>
+<a class="index-entry-id" id="index-e-r-_0028view_0029"></a>
+
+<div class="float" id="tab_003akeys_002dview">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-open-form</code></td><td><kbd class="kbd">RET</kbd></td><td>Open the row at point in its form, whatever the method of entry.</td></tr>
+<tr><td><code class="code">tabularium-view-refresh</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Refresh the view buffer and reload the schema from disk.</td></tr>
+<tr><td><code class="code">tabularium-row-find</code></td><td><kbd class="kbd">/</kbd></td><td>Fuzzy-find a row using <code class="code">completing-read</code>.</td></tr>
+<tr><td><code class="code">next-line</code></td><td><kbd class="kbd">n</kbd></td><td>Move to the next line.</td></tr>
+<tr><td><code class="code">previous-line</code></td><td><kbd class="kbd">p</kbd></td><td>Move to the previous line.</td></tr>
+<tr><td><code class="code">tabularium-view-first-row</code></td><td><kbd class="kbd">{</kbd>, <kbd class="kbd">M-&lt;</kbd></td><td>Move to the first data row in the view, staying in the same column.</td></tr>
+<tr><td><code class="code">tabularium-view-last-row</code></td><td><kbd class="kbd">}</kbd>, <kbd class="kbd">M-&gt;</kbd></td><td>Move to the last data row in the view, staying in the same column.</td></tr>
+<tr><td><code class="code">tabularium-view-beginning-of-line</code></td><td><kbd class="kbd">[</kbd></td><td>Move to the first column of the current row.</td></tr>
+<tr><td><code class="code">tabularium-view-end-of-line</code></td><td><kbd class="kbd">]</kbd></td><td>Move to the end of the current row.</td></tr>
+<tr><td><code class="code">tabularium-view-forward-cell</code></td><td><kbd class="kbd">TAB</kbd>, <kbd class="kbd">M-f</kbd></td><td>Move forward N cells in the current row, stopping at the last column.</td></tr>
+<tr><td><code class="code">tabularium-view-backward-cell</code></td><td><kbd class="kbd">&lt;backtab&gt;</kbd>, <kbd class="kbd">M-b</kbd></td><td>Move backward N cells in the current row, stopping at the first column.</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-down</code></td><td><kbd class="kbd">M-n</kbd>, <kbd class="kbd">M-}</kbd>, <kbd class="kbd">M-&lt;down&gt;</kbd></td><td>Jump down to the next row where the current column value changes.</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-up</code></td><td><kbd class="kbd">M-p</kbd>, <kbd class="kbd">M-{</kbd>, <kbd class="kbd">M-&lt;up&gt;</kbd></td><td>Jump up to the next row where the current column value changes.</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-forward</code></td><td><kbd class="kbd">M-]</kbd>, <kbd class="kbd">M-&lt;right&gt;</kbd></td><td>Move right to the next column with a different value on this row.</td></tr>
+<tr><td><code class="code">tabularium-view-cell-jump-backward</code></td><td><kbd class="kbd">M-[</kbd>, <kbd class="kbd">M-&lt;left&gt;</kbd></td><td>Move left to the next column with a different value on this row.</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-row-down</code></td><td><kbd class="kbd">C-&lt;down&gt;</kbd></td><td>Scroll the view one row down without moving point within the table.</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-row-up</code></td><td><kbd class="kbd">C-&lt;up&gt;</kbd></td><td>Scroll the view one row up without moving point within the table.</td></tr>
+<tr><td><code class="code">tabularium-view-page-down</code></td><td><kbd class="kbd">C-S-&lt;down&gt;</kbd></td><td>Scroll the view down by a screenful of rows.</td></tr>
+<tr><td><code class="code">tabularium-view-page-up</code></td><td><kbd class="kbd">C-S-&lt;up&gt;</kbd></td><td>Scroll the view up by a screenful of rows.</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-page-right</code></td><td><kbd class="kbd">C-S-&lt;right&gt;</kbd></td><td>Scroll the view right by a screenful of columns.</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-page-left</code></td><td><kbd class="kbd">C-S-&lt;left&gt;</kbd></td><td>Scroll the view left by a screenful of columns.</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-column-right</code></td><td><kbd class="kbd">C-&lt;right&gt;</kbd></td><td>Scroll the view one column to the right.</td></tr>
+<tr><td><code class="code">tabularium-view-scroll-column-left</code></td><td><kbd class="kbd">C-&lt;left&gt;</kbd></td><td>Scroll the view one column to the left.</td></tr>
+<tr><td><code class="code">tabularium-view-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark row at point, or all rows in the active region.</td></tr>
+<tr><td><code class="code">tabularium-view-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark row at point, or all rows in the active region.</td></tr>
+<tr><td><code class="code">tabularium-view-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Unmark all rows.</td></tr>
+<tr><td><code class="code">tabularium-registry</code></td><td><kbd class="kbd">r</kbd></td><td>Display a buffer listing all known databases.</td></tr>
+<tr><td><code class="code">tabularium-view-children</code></td><td><kbd class="kbd">l</kbd></td><td>Show the rows of SCHEMA that point at the row at point.</td></tr>
+<tr><td><code class="code">tabularium-view-parent</code></td><td><kbd class="kbd">L</kbd></td><td>Go back to the parent row this view was opened from.</td></tr>
+<tr><td><code class="code">tabularium-view-widen</code></td><td><kbd class="kbd">w</kbd></td><td>Remove the filter rule added last, showing more of the table.</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-auxiliary-columns</code></td><td><kbd class="kbd">~</kbd>, <kbd class="kbd">c ~</kbd></td><td>Show the auxiliary columns of the table, or hide them again.</td></tr>
+<tr><td><code class="code">tabularium-view-action</code></td><td><kbd class="kbd">a</kbd>, <kbd class="kbd">* a</kbd></td><td>Execute an action on marked rows or row at point.</td></tr>
+<tr><td><code class="code">tabularium-entry-form</code></td><td><kbd class="kbd">N</kbd></td><td>Enter a row in a form: a new row, or the row ID when ID is given.</td></tr>
+<tr><td><code class="code">tabularium-entry-prompt</code></td><td><kbd class="kbd">P</kbd></td><td>Enter a new row by prompting for each of its columns in turn.</td></tr>
+<tr><td><code class="code">tabularium-entry-quick</code></td><td><kbd class="kbd">Q</kbd></td><td>Enter a new row by prompting for its quick-entry columns alone.</td></tr>
+<tr><td><code class="code">tabularium-view-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Open a form for a new row placed before the row at point.</td></tr>
+<tr><td><code class="code">tabularium-view-duplicate</code></td><td><kbd class="kbd">+</kbd></td><td>Duplicate row at point or all marked rows.</td></tr>
+<tr><td><code class="code">tabularium-view-delete</code></td><td><kbd class="kbd">D</kbd></td><td>Delete row at point or all marked rows.</td></tr>
+<tr><td><code class="code">tabularium-view-copy</code></td><td><kbd class="kbd">C</kbd></td><td>Copy row at point, or all marked rows as a batch.</td></tr>
+<tr><td><code class="code">tabularium-view-paste</code></td><td><kbd class="kbd">V</kbd></td><td>Paste the most recent kill ring batch at point.</td></tr>
+<tr><td><code class="code">tabularium-view-paste-append</code></td><td><kbd class="kbd">A</kbd></td><td>Paste the most recent kill ring batch at end of table.</td></tr>
+<tr><td><code class="code">tabularium-view-cut</code></td><td><kbd class="kbd">X</kbd></td><td>Cut row at point, or all marked rows as a batch.</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-view</code></td><td><kbd class="kbd">y</kbd></td><td>Show the contents of the Tabularium kill ring.</td></tr>
+<tr><td><code class="code">tabularium-view-edit</code></td><td><kbd class="kbd">E</kbd></td><td>Edit the row at point by the preferred entry method.</td></tr>
+<tr><td><code class="code">tabularium-view-move</code></td><td><kbd class="kbd">M</kbd></td><td>Move row at point or all marked rows to TO-POSITION in the hand order.</td></tr>
+<tr><td><code class="code">tabularium-view-swap</code></td><td><kbd class="kbd">W</kbd></td><td>Swap the places of two rows, ID1 and ID2, in the hand order.</td></tr>
+<tr><td><code class="code">tabularium-table-undo</code></td><td><kbd class="kbd">C-/</kbd>, <kbd class="kbd">C-_</kbd>, <kbd class="kbd">C-x u</kbd></td><td>Undo the last operation on this table.</td></tr>
+<tr><td><code class="code">tabularium-table-redo</code></td><td><kbd class="kbd">C-?</kbd>, <kbd class="kbd">C-S-/</kbd>, <kbd class="kbd">M-_</kbd></td><td>Redo the last operation undone on this table.</td></tr>
+<tr><td><code class="code">tabularium-database-rename</code></td><td><kbd class="kbd">$</kbd></td><td>Rename database from OLD-NAME to NEW-NAME.</td></tr>
+<tr><td><code class="code">tabularium-database-open</code></td><td><kbd class="kbd">o</kbd></td><td>Open database NAME, loading its schema file if present.</td></tr>
+<tr><td><code class="code">tabularium-database-open-and-view</code></td><td><kbd class="kbd">O</kbd></td><td>Open database NAME and immediately show the view buffer.</td></tr>
+<tr><td><code class="code">tabularium-database-describe</code></td><td><kbd class="kbd">?</kbd></td><td>Display a summary of a Tabularium database.</td></tr>
+<tr><td><code class="code">tabularium-view-menu</code></td><td><kbd class="kbd">SPC</kbd></td><td>Open the view&rsquo;s menu, or the keys of <code class="code">tabularium-view-command-map</code>.</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-add</code></td><td><kbd class="kbd">f a</kbd></td><td>Add a filter rule, walking the shared rule-creation prompts.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-at-point</code></td><td><kbd class="kbd">f f</kbd></td><td>Add an exact-match filter on the cell at point.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-substring</code></td><td><kbd class="kbd">f s</kbd></td><td>Add a substring filter rule: VALUE appears in any of COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-exact</code></td><td><kbd class="kbd">f e</kbd></td><td>Add an exact-match filter rule: VALUE equals a cell in any of COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-numeric</code></td><td><kbd class="kbd">f n</kbd></td><td>Add a numeric comparison filter: COLUMNS OP VALUE, or VALUE2 above it.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-datetime</code></td><td><kbd class="kbd">f t</kbd></td><td>Add a chronological filter: COLUMNS OP VALUE.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-regexp</code></td><td><kbd class="kbd">f r</kbd></td><td>Add a regexp filter: rows where any of COLUMNS matches REGEXP.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-column</code></td><td><kbd class="kbd">f c</kbd></td><td>Add a column-scoped filter rule: keep columns whose values satisfy it.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-duplicates</code></td><td><kbd class="kbd">f d</kbd></td><td>Keep rows whose value in COLUMNS is shared with another row.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-unique</code></td><td><kbd class="kbd">f u</kbd></td><td>Keep rows whose value in COLUMNS appears exactly once.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-buffer</code></td><td><kbd class="kbd">f l</kbd></td><td>Open the interactive filter rule list buffer for the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-cycle-connective</code></td><td><kbd class="kbd">f y</kbd></td><td>Cycle the logical connective of a filter rule.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-remove</code></td><td><kbd class="kbd">f x</kbd></td><td>Remove filter rules from the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-filter-remove-all</code></td><td><kbd class="kbd">f X</kbd></td><td>Remove every filter rule.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-reverse</code></td><td><kbd class="kbd">s s</kbd></td><td>Sort by the column at point, descending first.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-index</code></td><td><kbd class="kbd">s `</kbd></td><td>Sort by the primary-key (index) column, ascending first.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-add</code></td><td><kbd class="kbd">s a</kbd></td><td>Add COLUMN as additional sort key with DIRECTION.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-cycle</code></td><td><kbd class="kbd">s y</kbd></td><td>Flip the sort direction of COLUMN in the current sort.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-remove</code></td><td><kbd class="kbd">s x</kbd></td><td>Remove sort columns from the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-remove-all</code></td><td><kbd class="kbd">s X</kbd></td><td>Remove every sort rule, returning to the default order.</td></tr>
+<tr><td><code class="code">tabularium-view-sort-buffer</code></td><td><kbd class="kbd">s l</kbd></td><td>Open the interactive sort rule list buffer for the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-rows</code></td><td><kbd class="kbd">h h</kbd></td><td>Quick-highlight the marked rows, or the row at point if none are marked.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-column</code></td><td><kbd class="kbd">h c</kbd></td><td>Quick-highlight every cell of the column at point.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-columns</code></td><td><kbd class="kbd">h C</kbd></td><td>Quick-highlight every cell of one or more chosen columns.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-add</code></td><td><kbd class="kbd">h a</kbd></td><td>Add a highlight rule, walking the shared rule-creation prompts.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-numeric</code></td><td><kbd class="kbd">h n</kbd></td><td>Add a numeric/comparison highlight rule for COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-duplicates</code></td><td><kbd class="kbd">h d</kbd></td><td>Highlight cells whose value is duplicated within their column.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-unique</code></td><td><kbd class="kbd">h u</kbd></td><td>Highlight cells whose value occurs exactly once in their column.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-regexp</code></td><td><kbd class="kbd">h r</kbd></td><td>Highlight cells in COLUMNS whose text matches REGEXP.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-substring</code></td><td><kbd class="kbd">h s</kbd></td><td>Highlight cells in COLUMNS containing the literal text VALUE.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-exact</code></td><td><kbd class="kbd">h e</kbd></td><td>Highlight cells in COLUMNS whose value is exactly VALUE.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-datetime</code></td><td><kbd class="kbd">h t</kbd></td><td>Highlight cells in COLUMNS by a chronological comparison.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-buffer</code></td><td><kbd class="kbd">h l</kbd></td><td>Open the interactive highlight rule list buffer for the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-remove</code></td><td><kbd class="kbd">h x</kbd></td><td>Remove highlight rules from the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-expunge</code></td><td><kbd class="kbd">h X</kbd></td><td>Expunge the saved highlight rules from the schema file.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-save</code></td><td><kbd class="kbd">h .</kbd></td><td>Save one runtime highlight RULE into the schema file.</td></tr>
+<tr><td><code class="code">tabularium-view-highlight-save-all</code></td><td><kbd class="kbd">h &gt;</kbd></td><td>Save the whole view&rsquo;s highlight state into the schema file.</td></tr>
+<tr><td><code class="code">tabularium-view-load</code></td><td><kbd class="kbd">v v</kbd></td><td>Load a saved view of the table, chosen by its label.</td></tr>
+<tr><td><code class="code">tabularium-view-save</code></td><td><kbd class="kbd">v .</kbd></td><td>Save the current visible state as saved view number SLOT.</td></tr>
+<tr><td><code class="code">tabularium-view-expunge</code></td><td><kbd class="kbd">v X</kbd></td><td>Remove saved view SLOTS from the schema file.</td></tr>
+<tr><td><code class="code">tabularium-view-default</code></td><td><kbd class="kbd">v 0</kbd></td><td>Return the view to the state in which the table opens.</td></tr>
+<tr><td><code class="code">tabularium-view-clear</code></td><td><kbd class="kbd">v x</kbd></td><td>Clear the current view: no filter, all columns, default sort.</td></tr>
+<tr><td><code class="code">tabularium-view-1</code></td><td><kbd class="kbd">v 1</kbd></td><td>Apply view #1 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-2</code></td><td><kbd class="kbd">v 2</kbd></td><td>Apply view #2 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-3</code></td><td><kbd class="kbd">v 3</kbd></td><td>Apply view #3 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-4</code></td><td><kbd class="kbd">v 4</kbd></td><td>Apply view #4 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-5</code></td><td><kbd class="kbd">v 5</kbd></td><td>Apply view #5 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-6</code></td><td><kbd class="kbd">v 6</kbd></td><td>Apply view #6 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-7</code></td><td><kbd class="kbd">v 7</kbd></td><td>Apply view #7 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-8</code></td><td><kbd class="kbd">v 8</kbd></td><td>Apply view #8 from schema.</td></tr>
+<tr><td><code class="code">tabularium-view-9</code></td><td><kbd class="kbd">v 9</kbd></td><td>Apply view #9 from schema.</td></tr>
+<tr><td><code class="code">tabularium-table-toggle-read-only</code></td><td><kbd class="kbd">v R</kbd></td><td>Turn <code class="code">:read-only</code> on or off for the current table.</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-stripes</code></td><td><kbd class="kbd">v z</kbd></td><td>Shade alternate rows, or stop.</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-key-highlight</code></td><td><kbd class="kbd">v k</kbd></td><td>Draw the primary-key column in its own face, or stop.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-tally</code></td><td><kbd class="kbd">v #</kbd>, <kbd class="kbd"># #</kbd></td><td>Report the number of rows and columns currently shown.</td></tr>
+<tr><td><code class="code">tabularium-view-show-more</code></td><td><kbd class="kbd">v &gt;</kbd></td><td>Increase the number of visible rows by COUNT.</td></tr>
+<tr><td><code class="code">tabularium-view-show-all</code></td><td><kbd class="kbd">v a</kbd></td><td>Show every row in the table.</td></tr>
+<tr><td><code class="code">tabularium-view-show-all-in-view</code></td><td><kbd class="kbd">v +</kbd></td><td>Show all rows that match the current view constraints.</td></tr>
+<tr><td><code class="code">tabularium-view-show-range</code></td><td><kbd class="kbd">v r</kbd></td><td>Restrict the view to the rows named by SPEC.</td></tr>
+<tr><td><code class="code">tabularium-view-reset-limit</code></td><td><kbd class="kbd">v =</kbd></td><td>Reset view to default page size.</td></tr>
+<tr><td><code class="code">tabularium-view-select-columns</code></td><td><kbd class="kbd">c /</kbd></td><td>Hide the columns whose name or label does not match PATTERN.</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-column</code></td><td><kbd class="kbd">c t</kbd></td><td>Toggle visibility of COLUMN-NAME in the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-hide-columns</code></td><td><kbd class="kbd">c h</kbd></td><td>Hide multiple COLUMNS in the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-show-columns</code></td><td><kbd class="kbd">c s</kbd></td><td>Show one or more hidden COLUMNS in the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-show-only-columns</code></td><td><kbd class="kbd">c o</kbd></td><td>Show only the selected COLUMNS, hiding all others.</td></tr>
+<tr><td><code class="code">tabularium-view-show-all-columns</code></td><td><kbd class="kbd">c a</kbd></td><td>Show all columns in the current view.</td></tr>
+<tr><td><code class="code">tabularium-view-reorder-columns</code></td><td><kbd class="kbd">c r</kbd></td><td>Interactively reorder columns.</td></tr>
+<tr><td><code class="code">tabularium-view-move-column-left</code></td><td><kbd class="kbd">c &lt;</kbd></td><td>Move the current column one position left.</td></tr>
+<tr><td><code class="code">tabularium-view-move-column-right</code></td><td><kbd class="kbd">c &gt;</kbd></td><td>Move the current column one position right.</td></tr>
+<tr><td><code class="code">tabularium-view-reset-column-order</code></td><td><kbd class="kbd">c =</kbd></td><td>Reset columns to schema-defined order.</td></tr>
+<tr><td><code class="code">tabularium-view-column-add</code></td><td><kbd class="kbd">c N</kbd>, <kbd class="kbd">. +</kbd></td><td>Add a new column NAME with TYPE and PROMPT to the current table.</td></tr>
+<tr><td><code class="code">tabularium-view-column-delete</code></td><td><kbd class="kbd">c D</kbd></td><td>Delete one or more columns NAMES from the current table.</td></tr>
+<tr><td><code class="code">tabularium-view-column-insert</code></td><td><kbd class="kbd">c I</kbd></td><td>Insert a new empty column NAME with TYPE and PROMPT before BEFORE-COLUMN.</td></tr>
+<tr><td><code class="code">tabularium-view-column-edit</code></td><td><kbd class="kbd">c E</kbd></td><td>Edit properties of one or more columns.</td></tr>
+<tr><td><code class="code">tabularium-view-column-duplicate</code></td><td><kbd class="kbd">c +</kbd></td><td>Copy column SOURCE as NEW-NAME, placed after column AFTER.</td></tr>
+<tr><td><code class="code">tabularium-view-column-duplicate-data</code></td><td><kbd class="kbd">c _</kbd></td><td>Copy the values of column SOURCE into a new text column NEW-NAME.</td></tr>
+<tr><td><code class="code">tabularium-view-column-rename</code></td><td><kbd class="kbd">c $</kbd></td><td>Rename column OLD-NAME to NEW-NAME in the current schema.</td></tr>
+<tr><td><code class="code">tabularium-view-column-relabel-at-point</code></td><td><kbd class="kbd">c l</kbd>, <kbd class="kbd">. l</kbd></td><td>Set the display heading of column NAME, the one at point, to LABEL.</td></tr>
+<tr><td><code class="code">tabularium-view-column-relabel</code></td><td><kbd class="kbd">c L</kbd>, <kbd class="kbd">. L</kbd></td><td>Set the display heading of column NAME to LABEL.</td></tr>
+<tr><td><code class="code">tabularium-view-column-decimals</code></td><td><kbd class="kbd">c .</kbd></td><td>Show number column NAME with PLACES decimal places, or as stored if nil.</td></tr>
+<tr><td><code class="code">tabularium-view-column-formula</code></td><td><kbd class="kbd">c F</kbd></td><td>Set or change the formula of computed column NAME.</td></tr>
+<tr><td><code class="code">tabularium-view-column-move</code></td><td><kbd class="kbd">c M</kbd></td><td>Move SELECTED columns (a list of symbols) to follow TARGET.</td></tr>
+<tr><td><code class="code">tabularium-view-column-swap</code></td><td><kbd class="kbd">c W</kbd></td><td>Swap positions of columns COL-A and COL-B in the schema.</td></tr>
+<tr><td><code class="code">tabularium-view-column-copy</code></td><td><kbd class="kbd">c C</kbd></td><td>Copy COLUMNS to the kill ring.</td></tr>
+<tr><td><code class="code">tabularium-view-column-cut</code></td><td><kbd class="kbd">c X</kbd></td><td>Cut COLUMNS: copy to kill ring then delete from schema/database.</td></tr>
+<tr><td><code class="code">tabularium-view-column-paste</code></td><td><kbd class="kbd">c V</kbd></td><td>Paste columns from the kill ring before a chosen column.</td></tr>
+<tr><td><code class="code">tabularium-view-column-paste-append</code></td><td><kbd class="kbd">c A</kbd></td><td>Append columns from the kill ring at the end of the table.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-forward</code></td><td><kbd class="kbd">F f</kbd></td><td>Fill forward from point: propagate a value into blank cells below.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-backward</code></td><td><kbd class="kbd">F F</kbd></td><td>Fill backward from point: propagate a value into blank cells above.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-down</code></td><td><kbd class="kbd">F n</kbd></td><td>Fill COLUMN downward with SOURCE-VALUE from point.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-up</code></td><td><kbd class="kbd">F p</kbd></td><td>Fill COLUMN upward with SOURCE-VALUE from point.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-up-to-point</code></td><td><kbd class="kbd">F ,</kbd></td><td>Fill the blank gap that starts at point, upward from a source below.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-down-to-point</code></td><td><kbd class="kbd">F .</kbd></td><td>Fill the blank gap that ends at point, downward from a source above.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-series</code></td><td><kbd class="kbd">F s</kbd></td><td>Fill COLUMN downward with a series starting at START with INCREMENT.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-series-up</code></td><td><kbd class="kbd">F S</kbd></td><td>Fill COLUMN upward with a series starting at START with INCREMENT.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-delete</code></td><td><kbd class="kbd">F d</kbd></td><td>Delete a same-value run in the current column downward from point.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-delete-up</code></td><td><kbd class="kbd">F D</kbd></td><td>Delete a same-value run in the current column upward from point.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-replace</code></td><td><kbd class="kbd">F r</kbd></td><td>Replace a same-value run in the current column downward from point.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-replace-up</code></td><td><kbd class="kbd">F R</kbd></td><td>Replace a same-value run in the current column upward from point.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-clear-to-point</code></td><td><kbd class="kbd">F X</kbd></td><td>Clear the current column upward from point through TARGET-ID.</td></tr>
+<tr><td><code class="code">tabularium-view-fill-clear</code></td><td><kbd class="kbd">F x</kbd></td><td>Clear the current column downward from point through TARGET-ID.</td></tr>
+<tr><td><code class="code">tabularium-replace-substring</code></td><td><kbd class="kbd">R s</kbd></td><td>Replace substring OLD-VALUE with NEW-VALUE across COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-replace-visible-substring</code></td><td><kbd class="kbd">R S</kbd></td><td>Replace substring OLD-VALUE with NEW-VALUE in COLUMNS of visible rows.</td></tr>
+<tr><td><code class="code">tabularium-replace-exact</code></td><td><kbd class="kbd">R e</kbd></td><td>Replace exact OLD-VALUE with NEW-VALUE across COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-replace-visible-exact</code></td><td><kbd class="kbd">R E</kbd></td><td>Replace exact OLD-VALUE with NEW-VALUE in COLUMNS of visible rows.</td></tr>
+<tr><td><code class="code">tabularium-replace-pattern</code></td><td><kbd class="kbd">R p</kbd></td><td>Replace cells matching SQL PATTERN with REPLACEMENT across COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-replace-regexp</code></td><td><kbd class="kbd">R r</kbd></td><td>Replace cells matching Emacs REGEXP with REPLACEMENT across COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-replace-visible-regexp</code></td><td><kbd class="kbd">R R</kbd></td><td>Replace REGEXP with REPLACEMENT in COLUMNS of visible rows.</td></tr>
+<tr><td><code class="code">tabularium-replace-query</code></td><td><kbd class="kbd">R /</kbd></td><td>Replace OLD-VALUE with NEW-VALUE across COLUMNS, asking at each match.</td></tr>
+<tr><td><code class="code">tabularium-replace-visible-query</code></td><td><kbd class="kbd">R ?</kbd></td><td>Query-replace OLD-VALUE with NEW-VALUE in COLUMNS, visible rows only.</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-case-sensitive</code></td><td><kbd class="kbd">R c</kbd></td><td>Toggle case sensitivity for replace and mark operations.</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-marks</code></td><td><kbd class="kbd">* *</kbd></td><td>Toggle marks on all visible rows.</td></tr>
+<tr><td><code class="code">tabularium-view-mark-matching</code></td><td><kbd class="kbd">* s</kbd></td><td>Mark all rows where VALUE appears as a substring in COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-view-mark-exact</code></td><td><kbd class="kbd">* e</kbd></td><td>Mark all rows where VALUE equals a cell value exactly in COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-view-mark-pattern</code></td><td><kbd class="kbd">* p</kbd></td><td>Mark all rows where COLUMNS match PATTERN.</td></tr>
+<tr><td><code class="code">tabularium-view-mark-regexp</code></td><td><kbd class="kbd">* r</kbd></td><td>Mark all rows where COLUMNS match Emacs REGEXP.</td></tr>
+<tr><td><code class="code">tabularium-view-mark-range</code></td><td><kbd class="kbd">* n</kbd></td><td>Mark rows by position: SPEC names rows, as in &quot;2,3,5-9&quot;.</td></tr>
+<tr><td><code class="code">tabularium-view-count-marked</code></td><td><kbd class="kbd">* #</kbd>, <kbd class="kbd"># *</kbd></td><td>Count marked rows.</td></tr>
+<tr><td><code class="code">tabularium-view-freeze</code></td><td><kbd class="kbd">z z</kbd></td><td>Freeze rows to the top of the view.</td></tr>
+<tr><td><code class="code">tabularium-view-unfreeze</code></td><td><kbd class="kbd">z u</kbd>, <kbd class="kbd">z x</kbd></td><td>Unfreeze rows.</td></tr>
+<tr><td><code class="code">tabularium-view-unfreeze-all</code></td><td><kbd class="kbd">z U</kbd>, <kbd class="kbd">z X</kbd></td><td>Unfreeze all frozen rows.</td></tr>
+<tr><td><code class="code">tabularium-view-goto-column</code></td><td><kbd class="kbd">' c</kbd></td><td>Go to COLUMN-NAME on the current row, with completion.</td></tr>
+<tr><td><code class="code">tabularium-view-goto-row</code></td><td><kbd class="kbd">' r</kbd></td><td>Go to row N of those shown, counting from 1.</td></tr>
+<tr><td><code class="code">tabularium-view-goto-id</code></td><td><kbd class="kbd">' '</kbd></td><td>Go to the row whose primary key is ID.</td></tr>
+<tr><td><code class="code">tabularium-table-switch</code></td><td><kbd class="kbd">t t</kbd></td><td>Switch to table NAME in the same database file.</td></tr>
+<tr><td><code class="code">tabularium-table-previous</code></td><td><kbd class="kbd">t [</kbd>, <kbd class="kbd">t p</kbd>, <kbd class="kbd">t &lt;backtab&gt;</kbd></td><td>Switch to the previous table in this database file, wrapping.</td></tr>
+<tr><td><code class="code">tabularium-table-next</code></td><td><kbd class="kbd">t ]</kbd>, <kbd class="kbd">t n</kbd>, <kbd class="kbd">t TAB</kbd></td><td>Switch to the next table in this database file, wrapping.</td></tr>
+<tr><td><code class="code">tabularium-table-first</code></td><td><kbd class="kbd">t {</kbd></td><td>Switch to the first table in this database file, in its table order.</td></tr>
+<tr><td><code class="code">tabularium-table-last</code></td><td><kbd class="kbd">t }</kbd></td><td>Switch to the last table in this database file, in its table order.</td></tr>
+<tr><td><code class="code">tabularium-table-list</code></td><td><kbd class="kbd">t l</kbd></td><td>Show the tables in this database file, and their foreign keys.</td></tr>
+<tr><td><code class="code">tabularium-table-new</code></td><td><kbd class="kbd">t N</kbd></td><td>Add an empty table NAME to the open database.</td></tr>
+<tr><td><code class="code">tabularium-table-delete</code></td><td><kbd class="kbd">t D</kbd></td><td>Delete table NAME from the open database, data and all.</td></tr>
+<tr><td><code class="code">tabularium-table-duplicate</code></td><td><kbd class="kbd">t +</kbd></td><td>Copy table NAME to NEW-NAME in the same database.</td></tr>
+<tr><td><code class="code">tabularium-table-duplicate-data</code></td><td><kbd class="kbd">t _</kbd></td><td>Copy the rows of table NAME into a new table NEW-NAME, as text.</td></tr>
+<tr><td><code class="code">tabularium-table-reorder</code></td><td><kbd class="kbd">t `</kbd></td><td>Set the order this database&rsquo;s tables are offered and stepped through.</td></tr>
+<tr><td><code class="code">tabularium-table-follow-key-next</code></td><td><kbd class="kbd">t '</kbd></td><td>Go to the next table, landing on the first row sharing this key.</td></tr>
+<tr><td><code class="code">tabularium-table-follow-key-previous</code></td><td><kbd class="kbd">t &quot;</kbd></td><td>Go to the previous table, landing on the first row sharing this key.</td></tr>
+<tr><td><code class="code">tabularium-table-check-integrity</code></td><td><kbd class="kbd">t o</kbd></td><td>Report the referential integrity of this table.</td></tr>
+<tr><td><code class="code">tabularium-table-describe-sql</code></td><td><kbd class="kbd">t S</kbd></td><td>Show the SQL a formula compiles to, or why it has none.</td></tr>
+<tr><td><code class="code">tabularium-join-new</code></td><td><kbd class="kbd">t J</kbd></td><td>Build a join from the tables in this database, one at a time.</td></tr>
+<tr><td><code class="code">tabularium-pivot-new</code></td><td><kbd class="kbd">t P</kbd></td><td>Build a pivot from a table or join in this database.</td></tr>
+<tr><td><code class="code">tabularium-table-describe</code></td><td><kbd class="kbd">t ?</kbd></td><td>Show what the current table is: its columns and foreign keys, or its spec.</td></tr>
+<tr><td><code class="code">tabularium-table-check</code></td><td><kbd class="kbd">t =</kbd></td><td>Report tables and schemata in this database that do not match.</td></tr>
+<tr><td><code class="code">tabularium-table-set-follow-key</code></td><td><kbd class="kbd">t k</kbd></td><td>Set COLUMN as the one this database is organized around.</td></tr>
+<tr><td><code class="code">tabularium-table-relabel</code></td><td><kbd class="kbd">t $</kbd></td><td>Give table NAME the label LABEL; an empty one clears it.</td></tr>
+<tr><td><code class="code">tabularium-table-rebuild</code></td><td><kbd class="kbd">t B</kbd></td><td>Rebuild this table so the database matches its schema.</td></tr>
+<tr><td><code class="code">tabularium-table-repair-orphans</code></td><td><kbd class="kbd">t O</kbd></td><td>Find rows whose foreign key names no parent, and fix them.</td></tr>
+<tr><td><code class="code">tabularium-database-relabel</code></td><td><kbd class="kbd">. $</kbd></td><td>Give the current database the label LABEL in the registry.</td></tr>
+<tr><td><code class="code">tabularium-schema-edit</code></td><td><kbd class="kbd">. .</kbd></td><td>Edit the schema file for the current database.</td></tr>
+<tr><td><code class="code">tabularium-schema-view</code></td><td><kbd class="kbd">. v</kbd></td><td>Display the current database schema in a read-only buffer.</td></tr>
+<tr><td><code class="code">tabularium-schema-reload</code></td><td><kbd class="kbd">. =</kbd></td><td>Load the schema file of the open database again.</td></tr>
+<tr><td><code class="code">tabularium-database-switch</code></td><td><kbd class="kbd">. w</kbd></td><td>Open another database, chosen among those of the registry.</td></tr>
+<tr><td><code class="code">tabularium-count-substring</code></td><td><kbd class="kbd"># s</kbd></td><td>Count rows where VALUE appears in COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-substring</code></td><td><kbd class="kbd"># S</kbd></td><td>Count rows in the current view where VALUE appears in COLUMNS.</td></tr>
+<tr><td><code class="code">tabularium-count-exact</code></td><td><kbd class="kbd"># e</kbd></td><td>Count rows where COLUMNS equal VALUE exactly, in view if VISIBLE.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-exact</code></td><td><kbd class="kbd"># E</kbd></td><td>Count rows in the current view where COLUMNS equal VALUE exactly.</td></tr>
+<tr><td><code class="code">tabularium-count-regexp</code></td><td><kbd class="kbd"># r</kbd></td><td>Count rows where COLUMNS match regular expression PATTERN, in view if VISIBLE.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-regexp</code></td><td><kbd class="kbd"># R</kbd></td><td>Count rows in the current view whose COLUMNS match the regexp PATTERN.</td></tr>
+<tr><td><code class="code">tabularium-count-numeric</code></td><td><kbd class="kbd"># n</kbd></td><td>Count rows where COLUMNS satisfy the numeric comparison OP against VALUE.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-numeric</code></td><td><kbd class="kbd"># N</kbd></td><td>Count rows in the current view whose COLUMNS satisfy OP against VALUE.</td></tr>
+<tr><td><code class="code">tabularium-count-datetime</code></td><td><kbd class="kbd"># t</kbd></td><td>Count rows where COLUMNS satisfy the chronological comparison OP.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-datetime</code></td><td><kbd class="kbd"># T</kbd></td><td>Count rows in the current view whose COLUMNS satisfy OP against VALUE.</td></tr>
+<tr><td><code class="code">tabularium-count-unique</code></td><td><kbd class="kbd"># u</kbd></td><td>Count rows whose value in COLUMNS occurs exactly once, in view if VISIBLE.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-unique</code></td><td><kbd class="kbd"># U</kbd></td><td>Count rows in the current view whose value in COLUMNS occurs once.</td></tr>
+<tr><td><code class="code">tabularium-count-duplicate</code></td><td><kbd class="kbd"># d</kbd></td><td>Count rows whose value in COLUMNS occurs more than once, in view if VISIBLE.</td></tr>
+<tr><td><code class="code">tabularium-count-visible-duplicate</code></td><td><kbd class="kbd"># D</kbd></td><td>Count rows in the current view whose value in COLUMNS repeats.</td></tr>
+<tr><td><code class="code">tabularium-count-tally</code></td><td><kbd class="kbd"># a</kbd></td><td>Report the number of rows and columns in the table.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-sum</code></td><td><kbd class="kbd">% s</kbd></td><td>Calculate sum of COLUMN values.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-visible-sum</code></td><td><kbd class="kbd">% S</kbd></td><td>Calculate sum of a numeric column for currently visible rows.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-min-max</code></td><td><kbd class="kbd">% m</kbd></td><td>Show minimum and maximum values of COLUMN.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-visible-min-max</code></td><td><kbd class="kbd">% M</kbd></td><td>Show min and max of a numeric column for visible rows.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-mean-sd</code></td><td><kbd class="kbd">% d</kbd></td><td>Show mean ± standard deviation for COLUMN.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-visible-mean-sd</code></td><td><kbd class="kbd">% D</kbd></td><td>Show mean ± SD of a numeric column for visible rows.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-median-iqr</code></td><td><kbd class="kbd">% i</kbd></td><td>Show median [Q1, Q3] (interquartile range) for COLUMN.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-visible-median-iqr</code></td><td><kbd class="kbd">% I</kbd></td><td>Show median [Q1–Q3] of a numeric column for visible rows.</td></tr>
+<tr><td><code class="code">tabularium-aggregate-column-summary</code></td><td><kbd class="kbd">% %</kbd></td><td>Show a comprehensive summary of COLUMN.</td></tr>
+<tr><td><code class="code">tabularium-import</code></td><td><kbd class="kbd">i i</kbd></td><td>Import data or a schema, into a new database or the one open.</td></tr>
+<tr><td><code class="code">tabularium-import-new</code></td><td><kbd class="kbd">i N</kbd></td><td>Import into a database created now.</td></tr>
+<tr><td><code class="code">tabularium-import-active</code></td><td><kbd class="kbd">i A</kbd></td><td>Import into the database already open.</td></tr>
+<tr><td><code class="code">tabularium-import-append</code></td><td><kbd class="kbd">i a</kbd></td><td>Append the rows of FILE, a CSV, TSV, or Org file, to the open table.</td></tr>
+<tr><td><code class="code">tabularium-import-preview-schema</code></td><td><kbd class="kbd">i p</kbd></td><td>Display the schema that would be inferred from FILE.</td></tr>
+<tr><td><code class="code">tabularium-export-multiple</code></td><td><kbd class="kbd">e T</kbd></td><td>Export each of NAMES to DIRECTORY in FORMAT, one file per table.</td></tr>
+<tr><td><code class="code">tabularium-export-table</code></td><td><kbd class="kbd">e t</kbd></td><td>Export table NAME from this database to FILE in FORMAT.</td></tr>
+<tr><td><code class="code">tabularium-export</code></td><td><kbd class="kbd">e e</kbd></td><td>Export rows to FILE in FORMAT (tsv or csv).</td></tr>
+<tr><td><code class="code">tabularium-export-marked</code></td><td><kbd class="kbd">e *</kbd></td><td>Export the marked rows, refusing when nothing is marked.</td></tr>
+<tr><td><code class="code">tabularium-export-all</code></td><td><kbd class="kbd">e a</kbd></td><td>Export every row and every column to FILE in FORMAT (tsv or csv).</td></tr>
+<tr><td><code class="code">tabularium-export-visible</code></td><td><kbd class="kbd">e v</kbd></td><td>Export the current view to FILE in FORMAT (<code class="code">tsv</code> or <code class="code">csv</code>).</td></tr>
+<tr><td><code class="code">tabularium-export-to-clipboard</code></td><td><kbd class="kbd">e c</kbd></td><td>Copy the current view to the kill ring in FORMAT.</td></tr>
+<tr><td><code class="code">tabularium-export-range</code></td><td><kbd class="kbd">e r</kbd></td><td>Export an explicit range of rows and columns to FILE in FORMAT.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.3: </strong>The view buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Form-Buffer-Keys">
+<h3 class="appendixsec" id="Form-Buffer-Keys-1"><span><span class="pr-hnum">A.4</span> Form Buffer Keys<a class="copiable-link" href="#Form-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-TAB-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_003cdown_003e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_003cup_003e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-M_002d_005d-_0028form_0029"></a>
+<a class="index-entry-id" id="index-M_002d_005b-_0028form_0029"></a>
+<a class="index-entry-id" id="index-M_002dn-_0028form_0029"></a>
+<a class="index-entry-id" id="index-M_002dp-_0028form_0029"></a>
+<a class="index-entry-id" id="index-M_002d_005f-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dn-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dp-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002de-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dd-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dr-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dx-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dc-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dk-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002ds-_0028form_0029"></a>
+<a class="index-entry-id" id="index-RET-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028form_0029"></a>
+<a class="index-entry-id" id="index-DEL-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_003cdelete_003e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_003cdeletechar_003e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-x-_0028form_0029"></a>
+<a class="index-entry-id" id="index-X-_0028form_0029"></a>
+<a class="index-entry-id" id="index-o-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_007e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003creturn_003e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_002e-_0028form_0029"></a>
+<a class="index-entry-id" id="index-N-_0028form_0029"></a>
+<a class="index-entry-id" id="index-I-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_002b-_0028form_0029"></a>
+<a class="index-entry-id" id="index-D-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dx-C_002ds-_0028form_0029"></a>
+<a class="index-entry-id" id="index-n-_0028form_0029"></a>
+<a class="index-entry-id" id="index-p-_0028form_0029"></a>
+<a class="index-entry-id" id="index-_0027-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002d_002f-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002d_005f-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002d_003f-_0028form_0029"></a>
+<a class="index-entry-id" id="index-C_002dS_002d_002f-_0028form_0029"></a>
+<a class="index-entry-id" id="index-q-_0028form_0029"></a>
+<a class="index-entry-id" id="index-v-_0028form_0029"></a>
+
+<div class="float" id="tab_003akeys_002dform">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-form-next-field</code></td><td><kbd class="kbd">TAB</kbd>, <kbd class="kbd">&lt;down&gt;</kbd>, <kbd class="kbd">M-]</kbd>, <kbd class="kbd">C-c C-n</kbd></td><td>Move to the next navigable position.</td></tr>
+<tr><td><code class="code">tabularium-form-previous-field</code></td><td><kbd class="kbd">&lt;backtab&gt;</kbd>, <kbd class="kbd">&lt;up&gt;</kbd>, <kbd class="kbd">M-[</kbd>, <kbd class="kbd">C-c C-p</kbd></td><td>Move to the previous navigable position.</td></tr>
+<tr><td><code class="code">tabularium-form-edit-field</code></td><td><kbd class="kbd">RET</kbd>, <kbd class="kbd">C-c C-e</kbd></td><td>Edit the column at point with completion.</td></tr>
+<tr><td><code class="code">tabularium-form-set-default</code></td><td><kbd class="kbd">=</kbd>, <kbd class="kbd">C-c C-d</kbd></td><td>Set current column to its default value.</td></tr>
+<tr><td><code class="code">tabularium-form-clear-field</code></td><td><kbd class="kbd">DEL</kbd>, <kbd class="kbd">x</kbd>, <kbd class="kbd">&lt;delete&gt;</kbd>, <kbd class="kbd">&lt;deletechar&gt;</kbd>, <kbd class="kbd">C-c C-r</kbd></td><td>Clear the value of the current field.</td></tr>
+<tr><td><code class="code">tabularium-form-clear-and-edit</code></td><td><kbd class="kbd">X</kbd>, <kbd class="kbd">C-c C-x</kbd></td><td>Clear the current column and immediately prompt for a new value.</td></tr>
+<tr><td><code class="code">tabularium-form-toggle-auxiliary-fields</code></td><td><kbd class="kbd">~</kbd></td><td>Show every field of the form, or the essential ones again.</td></tr>
+<tr><td><code class="code">tabularium-form-submit</code></td><td><kbd class="kbd">.</kbd>, <kbd class="kbd">C-&lt;return&gt;</kbd>, <kbd class="kbd">C-c C-c</kbd>, <kbd class="kbd">C-c C-s</kbd>, <kbd class="kbd">C-x C-s</kbd></td><td>Submit the form and save the row.</td></tr>
+<tr><td><code class="code">tabularium-form-cancel</code></td><td><kbd class="kbd">q</kbd>, <kbd class="kbd">C-c C-k</kbd></td><td>Cancel the form without saving.</td></tr>
+<tr><td><code class="code">tabularium-form-new</code></td><td><kbd class="kbd">N</kbd></td><td>Save current row and open a new blank form.</td></tr>
+<tr><td><code class="code">tabularium-form-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Open a form for a new row before the row in this form.</td></tr>
+<tr><td><code class="code">tabularium-form-duplicate</code></td><td><kbd class="kbd">+</kbd></td><td>Save current row and open a duplicate for editing.</td></tr>
+<tr><td><code class="code">tabularium-form-delete</code></td><td><kbd class="kbd">D</kbd></td><td>Delete the row being edited, and what its foreign keys take with it.</td></tr>
+<tr><td><code class="code">next-line</code></td><td><kbd class="kbd">n</kbd></td><td>Move to the next line.</td></tr>
+<tr><td><code class="code">previous-line</code></td><td><kbd class="kbd">p</kbd></td><td>Move to the previous line.</td></tr>
+<tr><td><code class="code">tabularium-form-goto-row</code></td><td><kbd class="kbd">'</kbd></td><td>Center the view buffer on the row currently open in this form.</td></tr>
+<tr><td><code class="code">tabularium-table-undo</code></td><td><kbd class="kbd">C-/</kbd>, <kbd class="kbd">C-_</kbd></td><td>Undo the last operation on this table.</td></tr>
+<tr><td><code class="code">tabularium-table-redo</code></td><td><kbd class="kbd">C-?</kbd>, <kbd class="kbd">C-S-/</kbd>, <kbd class="kbd">M-_</kbd></td><td>Redo the last operation undone on this table.</td></tr>
+<tr><td><code class="code">tabularium-form-goto-view</code></td><td><kbd class="kbd">v</kbd></td><td>Save and switch to the view buffer, centering on current row.</td></tr>
+<tr><td><code class="code">tabularium-form-next-row</code></td><td><kbd class="kbd">M-n</kbd></td><td>Save current row and move to the next one in filtered order.</td></tr>
+<tr><td><code class="code">tabularium-form-previous-row</code></td><td><kbd class="kbd">M-p</kbd></td><td>Save current row and move to the previous one in filtered order.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.4: </strong>The form buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Long-Text-Buffer-Keys">
+<h3 class="appendixsec" id="Long-Text-Buffer-Keys-1"><span><span class="pr-hnum">A.5</span> Long Text Buffer Keys<a class="copiable-link" href="#Long-Text-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-C_002dc-C_002dc-_0028long-text_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dk-_0028long-text_0029"></a>
+
+<div class="float" id="tab_003akeys_002dlong_002dtext">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-long-save</code></td><td><kbd class="kbd">C-c C-c</kbd></td><td>Save the long-column buffer contents and close.</td></tr>
+<tr><td><code class="code">tabularium-long-cancel</code></td><td><kbd class="kbd">C-c C-k</kbd></td><td>Cancel long-column editing without saving.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.5: </strong>The long text buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Kill-Ring-Buffer-Keys">
+<h3 class="appendixsec" id="Kill-Ring-Buffer-Keys-1"><span><span class="pr-hnum">A.6</span> Kill Ring Buffer Keys<a class="copiable-link" href="#Kill-Ring-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-V-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-X-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-g-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-TAB-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-n-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-p-_0028kill-ring_0029"></a>
+<a class="index-entry-id" id="index-q-_0028kill-ring_0029"></a>
+
+<div class="float" id="tab_003akeys_002dkill_002dring">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-kill-ring-paste-selected</code></td><td><kbd class="kbd">V</kbd></td><td>Paste the batch at point in the kill ring buffer.</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-clear</code></td><td><kbd class="kbd">X</kbd></td><td>Clear the Tabularium kill ring.</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-refresh</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Draw the kill ring buffer again, as the ring now stands.</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-next-batch</code></td><td><kbd class="kbd">TAB</kbd>, <kbd class="kbd">n</kbd></td><td>Move to the next batch in the kill ring buffer.</td></tr>
+<tr><td><code class="code">tabularium-kill-ring-previous-batch</code></td><td><kbd class="kbd">p</kbd>, <kbd class="kbd">&lt;backtab&gt;</kbd></td><td>Move to the previous batch in the kill ring buffer.</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.6: </strong>The kill ring buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Filter-Rule-List-Buffer-Keys">
+<h3 class="appendixsec" id="Filter-Rule-List-Buffer-Keys-1"><span><span class="pr-hnum">A.7</span> Filter Rule List Buffer Keys<a class="copiable-link" href="#Filter-Rule-List-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-m-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-u-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-U-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-t-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-x-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-X-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-y-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-M_002dp-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-M_002dn-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cup_003e-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cdown_003e-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-RET-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-g-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-n-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-p-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-TAB-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-I-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-A-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-_003cdown_003e-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-_003cup_003e-_0028filter-list_0029"></a>
+<a class="index-entry-id" id="index-q-_0028filter-list_0029"></a>
+
+<div class="float" id="tab_003akeys_002dfilter_002dlist">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-filter-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark the filter rule at point for removal, then advance.</td></tr>
+<tr><td><code class="code">tabularium-filter-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark the filter rule at point, then advance.</td></tr>
+<tr><td><code class="code">tabularium-filter-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Clear all marks in the filter rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-filter-toggle-marks</code></td><td><kbd class="kbd">t</kbd></td><td>Toggle every mark in the filter rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-filter-remove</code></td><td><kbd class="kbd">x</kbd></td><td>Remove the marked filter rules, or the rule at point if none marked.</td></tr>
+<tr><td><code class="code">tabularium-filter-remove-all</code></td><td><kbd class="kbd">X</kbd></td><td>Remove every filter rule from the owning view.</td></tr>
+<tr><td><code class="code">tabularium-filter-cycle-connective</code></td><td><kbd class="kbd">y</kbd></td><td>Cycle the logical connective of the filter rule at point.</td></tr>
+<tr><td><code class="code">tabularium-filter-move-up</code></td><td><kbd class="kbd">M-p</kbd>, <kbd class="kbd">M-&lt;up&gt;</kbd></td><td>Move the filter rule at point one position earlier.</td></tr>
+<tr><td><code class="code">tabularium-filter-move-down</code></td><td><kbd class="kbd">M-n</kbd>, <kbd class="kbd">M-&lt;down&gt;</kbd></td><td>Move the filter rule at point one position later.</td></tr>
+<tr><td><code class="code">tabularium-filter-modify</code></td><td><kbd class="kbd">RET</kbd></td><td>Re-enter the filter rule at point.</td></tr>
+<tr><td><code class="code">tabularium-filter-revert</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Refresh the filter rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-filter-next</code></td><td><kbd class="kbd">n</kbd>, <kbd class="kbd">TAB</kbd>, <kbd class="kbd">&lt;down&gt;</kbd></td><td>Move to the next filter rule, wrapping at the end.</td></tr>
+<tr><td><code class="code">tabularium-filter-previous</code></td><td><kbd class="kbd">p</kbd>, <kbd class="kbd">&lt;backtab&gt;</kbd>, <kbd class="kbd">&lt;up&gt;</kbd></td><td>Move to the previous filter rule, wrapping at the start.</td></tr>
+<tr><td><code class="code">tabularium-filter-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Insert a new filter rule before the rule at point.</td></tr>
+<tr><td><code class="code">tabularium-filter-add</code></td><td><kbd class="kbd">A</kbd></td><td>Add a new filter rule at the end of the stack.</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.7: </strong>The filter rule list buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Sort-Rule-List-Buffer-Keys">
+<h3 class="appendixsec" id="Sort-Rule-List-Buffer-Keys-1"><span><span class="pr-hnum">A.8</span> Sort Rule List Buffer Keys<a class="copiable-link" href="#Sort-Rule-List-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-m-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-u-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-U-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-t-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-x-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-X-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-y-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-M_002dp-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-M_002dn-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cup_003e-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cdown_003e-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-RET-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-g-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-n-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-p-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-TAB-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-I-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-A-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-_003cdown_003e-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-_003cup_003e-_0028sort-list_0029"></a>
+<a class="index-entry-id" id="index-q-_0028sort-list_0029"></a>
+
+<div class="float" id="tab_003akeys_002dsort_002dlist">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-sort-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark the sort rule at point for removal, then advance.</td></tr>
+<tr><td><code class="code">tabularium-sort-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark the sort rule at point, then advance.</td></tr>
+<tr><td><code class="code">tabularium-sort-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Clear all marks in the sort rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-sort-toggle-marks</code></td><td><kbd class="kbd">t</kbd></td><td>Toggle every mark in the sort rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-sort-remove</code></td><td><kbd class="kbd">x</kbd></td><td>Remove the marked sort rules, or the rule at point if none marked.</td></tr>
+<tr><td><code class="code">tabularium-sort-remove-all</code></td><td><kbd class="kbd">X</kbd></td><td>Remove every sort rule, returning to the default order.</td></tr>
+<tr><td><code class="code">tabularium-sort-cycle-order</code></td><td><kbd class="kbd">y</kbd></td><td>Flip the sort direction of the rule at point (ascending ↔ descending).</td></tr>
+<tr><td><code class="code">tabularium-sort-move-up</code></td><td><kbd class="kbd">M-p</kbd>, <kbd class="kbd">M-&lt;up&gt;</kbd></td><td>Move the sort rule at point one position earlier (higher priority).</td></tr>
+<tr><td><code class="code">tabularium-sort-move-down</code></td><td><kbd class="kbd">M-n</kbd>, <kbd class="kbd">M-&lt;down&gt;</kbd></td><td>Move the sort rule at point one position later (lower priority).</td></tr>
+<tr><td><code class="code">tabularium-sort-modify</code></td><td><kbd class="kbd">RET</kbd></td><td>Re-enter the sort rule at point.</td></tr>
+<tr><td><code class="code">tabularium-sort-revert</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Refresh the sort rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-sort-next</code></td><td><kbd class="kbd">n</kbd>, <kbd class="kbd">TAB</kbd>, <kbd class="kbd">&lt;down&gt;</kbd></td><td>Move to the next sort rule, respecting bounds.</td></tr>
+<tr><td><code class="code">tabularium-sort-previous</code></td><td><kbd class="kbd">p</kbd>, <kbd class="kbd">&lt;backtab&gt;</kbd>, <kbd class="kbd">&lt;up&gt;</kbd></td><td>Move to the previous sort rule, respecting bounds.</td></tr>
+<tr><td><code class="code">tabularium-sort-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Insert a new sort key before the key at point.</td></tr>
+<tr><td><code class="code">tabularium-sort-add</code></td><td><kbd class="kbd">A</kbd></td><td>Add a new sort key at the end (lowest priority).</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.8: </strong>The sort rule list buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Highlight-Rule-List-Buffer-Keys">
+<h3 class="appendixsec" id="Highlight-Rule-List-Buffer-Keys-1"><span><span class="pr-hnum">A.9</span> Highlight Rule List Buffer Keys<a class="copiable-link" href="#Highlight-Rule-List-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-A-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-I-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-m-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-u-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-U-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-t-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-x-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-RET-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-M_002dp-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-M_002dn-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cup_003e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-M_002d_003cdown_003e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-_002e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-_003e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-X-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-g-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-n-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-p-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-TAB-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-_003cbacktab_003e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-_003cdown_003e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-_003cup_003e-_0028highlight-list_0029"></a>
+<a class="index-entry-id" id="index-q-_0028highlight-list_0029"></a>
+
+<div class="float" id="tab_003akeys_002dhighlight_002dlist">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-highlight-add</code></td><td><kbd class="kbd">A</kbd></td><td>Add a new highlight rule from the highlight rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-highlight-insert</code></td><td><kbd class="kbd">I</kbd></td><td>Insert a new highlight rule at the rule at point.</td></tr>
+<tr><td><code class="code">tabularium-highlight-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark the highlight rule at point for removal, then advance.</td></tr>
+<tr><td><code class="code">tabularium-highlight-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark the highlight rule at point, then advance.</td></tr>
+<tr><td><code class="code">tabularium-highlight-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Clear all marks in the highlight rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-highlight-toggle-marks</code></td><td><kbd class="kbd">t</kbd></td><td>Toggle every mark in the highlight rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-highlight-remove</code></td><td><kbd class="kbd">x</kbd></td><td>Remove the marked highlight rules, or the rule at point if none marked.</td></tr>
+<tr><td><code class="code">tabularium-highlight-modify</code></td><td><kbd class="kbd">RET</kbd></td><td>Re-enter the highlight rule at point.</td></tr>
+<tr><td><code class="code">tabularium-highlight-move-up</code></td><td><kbd class="kbd">M-p</kbd>, <kbd class="kbd">M-&lt;up&gt;</kbd></td><td>Move the highlight rule at point one position earlier in its group.</td></tr>
+<tr><td><code class="code">tabularium-highlight-move-down</code></td><td><kbd class="kbd">M-n</kbd>, <kbd class="kbd">M-&lt;down&gt;</kbd></td><td>Move the highlight rule at point one position later in its group.</td></tr>
+<tr><td><code class="code">tabularium-highlight-save</code></td><td><kbd class="kbd">.</kbd></td><td>Save the marked highlight rules, or the rule at point if none marked.</td></tr>
+<tr><td><code class="code">tabularium-highlight-save-all</code></td><td><kbd class="kbd">&gt;</kbd></td><td>Save the whole view&rsquo;s highlight state from the rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-highlight-expunge</code></td><td><kbd class="kbd">X</kbd></td><td>Expunge the marked rules, or the rule at point if none are marked.</td></tr>
+<tr><td><code class="code">tabularium-highlight-revert</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Refresh the highlight rule list buffer.</td></tr>
+<tr><td><code class="code">tabularium-highlight-next</code></td><td><kbd class="kbd">n</kbd>, <kbd class="kbd">TAB</kbd>, <kbd class="kbd">&lt;down&gt;</kbd></td><td>Move to the next rule, respecting bounds.</td></tr>
+<tr><td><code class="code">tabularium-highlight-previous</code></td><td><kbd class="kbd">p</kbd>, <kbd class="kbd">&lt;backtab&gt;</kbd>, <kbd class="kbd">&lt;up&gt;</kbd></td><td>Move to the previous rule, respecting bounds.</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.9: </strong>The highlight rule list buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Column-Summary-Buffer-Keys">
+<h3 class="appendixsec" id="Column-Summary-Buffer-Keys-1"><span><span class="pr-hnum">A.10</span> Column Summary Buffer Keys<a class="copiable-link" href="#Column-Summary-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-q-_0028summary_0029"></a>
+<a class="index-entry-id" id="index-g-_0028summary_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028summary_0029"></a>
+<a class="index-entry-id" id="index-v-_0028summary_0029"></a>
+
+<div class="float" id="tab_003akeys_002dcolumn_002dsummary">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+<tr><td><code class="code">revert-buffer</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Draw the buffer again.</td></tr>
+<tr><td><code class="code">tabularium-summary-values</code></td><td><kbd class="kbd">v</kbd></td><td>Toggle between the abbreviated frequency table and the whole list.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.10: </strong>The column summary buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Details-Buffer-Keys">
+<h3 class="appendixsec" id="Details-Buffer-Keys-1"><span><span class="pr-hnum">A.11</span> Details Buffer Keys<a class="copiable-link" href="#Details-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-g-_0028details_0029"></a>
+<a class="index-entry-id" id="index-_003d-_0028details_0029"></a>
+
+<div class="float" id="tab_003akeys_002ddetails">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-details-refresh</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Draw this details buffer again from the database as it is now.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.11: </strong>The details buffers.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Schema-Draft-Buffer-Keys">
+<h3 class="appendixsec" id="Schema-Draft-Buffer-Keys-1"><span><span class="pr-hnum">A.12</span> Schema Draft Buffer Keys<a class="copiable-link" href="#Schema-Draft-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-C_002dc-C_002dc-_0028schema-draft_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dk-_0028schema-draft_0029"></a>
+
+<div class="float" id="tab_003akeys_002dschema_002ddraft">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-schema-capture-finish</code></td><td><kbd class="kbd">C-c C-c</kbd></td><td>Check the schema in this buffer, then write and load it.</td></tr>
+<tr><td><code class="code">tabularium-schema-capture-abort</code></td><td><kbd class="kbd">C-c C-k</kbd></td><td>Abandon the schema draft, writing nothing.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.12: </strong>The schema draft buffer.</p></div></div>
+<hr>
+</div>
+<div class="appendixsec-level-extent" id="Table-Order-Buffer-Keys">
+<h3 class="appendixsec" id="Table-Order-Buffer-Keys-1"><span><span class="pr-hnum">A.13</span> Table Order Buffer Keys<a class="copiable-link" href="#Table-Order-Buffer-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-C_002dc-C_002dc-_0028table-order_0029"></a>
+<a class="index-entry-id" id="index-C_002dc-C_002dk-_0028table-order_0029"></a>
+
+<div class="float" id="tab_003akeys_002dtable_002dorder">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-table-reorder-apply</code></td><td><kbd class="kbd">C-c C-c</kbd></td><td>Apply the order in the reorder buffer.</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">C-c C-k</kbd></td><td>Quit the window, burying its buffer.</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table A.13: </strong>The table order buffer.</p></div></div>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Extending-Tabularium.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></span></a>
+<a class="pr-pager-next" href="Mode-Reference.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

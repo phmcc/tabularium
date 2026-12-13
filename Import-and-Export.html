@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Import and Export (Tabularium User Manual)</title>
+
+<meta name="description" content="Import and Export (Tabularium User Manual)">
+<meta name="keywords" content="Import and Export (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Duplicating-Data.html#Duplicating-Data" rel="next" title="Duplicating Data">
+<link href="Pivots.html#Pivots" rel="prev" title="Pivots">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Import-and-Export.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Import and Export (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Import-and-Export.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Import-and-Export.html" aria-current="page"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Import-and-Export.html#Importing-CSV_002fTSV-Files"><span class="pr-num">21.1</span><span class="pr-title">Importing CSV/TSV Files</span></a></li>
+<li><a href="Import-and-Export.html#Importing-Org-Tables"><span class="pr-num">21.2</span><span class="pr-title">Importing Org Tables</span></a></li>
+<li><a href="Import-and-Export.html#Exporting-Data"><span class="pr-num">21.3</span><span class="pr-title">Exporting Data</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Import-and-Export">
+<h2 class="chapter" id="Import-and-Export-1"><span><span class="pr-hnum">21</span> Import and Export<a class="copiable-link" href="#Import-and-Export-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-import"></a>
+<a class="index-entry-id" id="index-export"></a>
+
+<p>Data enter the package from delimited files and Org tables, and they leave it as delimited files.  This chapter describes both directions.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Importing-CSV_002fTSV-Files">Importing CSV/TSV Files</a></li>
+<li><a href="#Importing-Org-Tables">Importing Org Tables</a></li>
+<li><a href="#Exporting-Data">Exporting Data</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Importing-CSV_002fTSV-Files">
+<h3 class="section" id="Importing-CSV_002fTSV-Files-1"><span><span class="pr-hnum">21.1</span> Importing CSV/TSV Files<a class="copiable-link" href="#Importing-CSV_002fTSV-Files-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-importing"></a>
+<a class="index-entry-id" id="index-appending-rows"></a>
+<a class="index-entry-id" id="index-tabularium_002dimport"></a>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dnew"></a>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dactive"></a>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dappend"></a>
+
+<p>The import commands are gathered under the prefix <kbd class="kbd">i</kbd> of the view buffer and of the command map.
+</p>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dpreview_002dschema"></a>
+<div class="float" id="tab_003aimport">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-import</code></td><td><kbd class="kbd">i i</kbd>, <kbd class="kbd">i</kbd><sup class="sup">‡</sup></td><td>Import data or a schema, into a new database or the one open</td></tr>
+<tr><td><code class="code">tabularium-import-new</code></td><td><kbd class="kbd">i N</kbd></td><td>Import into a database created for the purpose</td></tr>
+<tr><td><code class="code">tabularium-import-active</code></td><td><kbd class="kbd">i A</kbd></td><td>Import into the database already open</td></tr>
+<tr><td><code class="code">tabularium-import-append</code></td><td><kbd class="kbd">i a</kbd></td><td>Append the rows of a file to the open table</td></tr>
+<tr><td><code class="code">tabularium-import-preview-schema</code></td><td><kbd class="kbd">i p</kbd></td><td>Display the schema that would be inferred from a file</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 21.1: </strong>Importing data.  View buffer key bindings listed, except those marked <sup class="sup">‡</sup> (the registry buffer).</p></div></div>
+<p>The command <code class="code">tabularium-import</code> asks two questions: where the data are to go (<em class="emph">i.e.</em>, into a new database or into the database already open), and what is to be imported.  The commands <code class="code">tabularium-import-new</code> and <code class="code">tabularium-import-active</code> answer the first question in advance.
+</p>
+<p>Files of comma- or tab-separated values are accepted, as well as Org tables.  The importer detects the header row, infers the type of each column from its values, derives internal names from the headers, recognizes a column that can serve as the key, and gives historical completion to text columns whose values repeat.
+</p>
+<p>When the data form a new database, the importer offers the following ways of obtaining its schema.
+</p>
+<dl class="table">
+<dt><samp class="samp">Auto-generate</samp></dt>
+<dd><p>Infer the schema from the data, as described above.
+</p></dd>
+<dt><samp class="samp">Locate</samp></dt>
+<dd><p>Borrow the columns of an existing schema file, which is left unaltered.
+</p></dd>
+<dt><samp class="samp">Wizard</samp></dt>
+<dd><p>Describe the columns, beginning from the headers of the file, using the column wizard interface.
+</p></dd>
+<dt><samp class="samp">Shorthand</samp></dt>
+<dd><p>Describe the columns, beginning from the headers of the file, using the column shorthand specification.
+</p></dd>
+<dt><samp class="samp">Manual</samp></dt>
+<dd><p>Write the schema in a draft.
+</p></dd>
+<dt><samp class="samp">Skip</samp></dt>
+<dd><p>Build the tables without writing a schema file.
+</p></dd>
+</dl>
+
+<p>A schema file belongs to one database.  When a schema file of another database is imported, the new database receives a copy of its own, written beside it.  In that copy, every table name that another database holds is numbered.  The original database, its tables, and its registry entry are left as they were.
+</p>
+<p>The command <code class="code">tabularium-import-append</code> (default key sequence <kbd class="kbd">i a</kbd>) appends the rows of a file of comma- or tab-separated values (or of an Org table) to the open table.  Each column of the file is matched to a column of the table by its header.  The header is compared first with the internal names of the columns and, failing any match, with their labels, without regard to case.  The key column is never written, so that the appended rows receive new identifiers and cannot collide with existing rows.
+</p>
+<p>The command <code class="code">tabularium-import-preview-schema</code> (default key sequence <kbd class="kbd">i p</kbd>) displays the inferred schema without importing anything, so that a file may be examined before it is imported.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Importing-Org-Tables">
+<h3 class="section" id="Importing-Org-Tables-1"><span><span class="pr-hnum">21.2</span> Importing Org Tables<a class="copiable-link" href="#Importing-Org-Tables-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-Org-tables"></a>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dorg_002dtable_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dorg_002dselect_002dtable"></a>
+
+<p>An Org table may be directly imported from the buffer in which it resides by the following commands.  Since they act on an Org buffer, they are bound in the command map alone, under its prefix <kbd class="kbd">i</kbd>, so that they may be reached from any buffer once the command map is bound to a key (<em class="emph">see</em> <a class="ref" href="Menus-and-Key-Bindings.html#Command-Map">24.2 Command Map</a>).
+</p>
+<a class="index-entry-id" id="index-tabularium_002dimport_002dorg"></a>
+<div class="float" id="tab_003aorg_002dimport">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-import-org-table-at-point</code></td><td><kbd class="kbd">i o</kbd></td><td>Import the Org table at point</td></tr>
+<tr><td><code class="code">tabularium-import-org-select-table</code></td><td><kbd class="kbd">i |</kbd></td><td>Import one of the named tables of an Org file</td></tr>
+<tr><td><code class="code">tabularium-import-org</code></td><td><kbd class="kbd">i O</kbd></td><td>Import an Org table into a specified database</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 21.2: </strong>Importing Org tables.  Command map key bindings listed.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Exporting-Data">
+<h3 class="section" id="Exporting-Data-1"><span><span class="pr-hnum">21.3</span> Exporting Data<a class="copiable-link" href="#Exporting-Data-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-exporting"></a>
+<a class="index-entry-id" id="index-tabularium_002dexport"></a>
+<a class="index-entry-id" id="index-tabularium_002dexport_002dvisible"></a>
+<a class="index-entry-id" id="index-tabularium_002dexport_002dformat"></a>
+
+<p>The export commands are gathered under the prefix <kbd class="kbd">e</kbd> of the view buffer and of the command map.  Each asks for the format (tab-separated or comma-separated), offering <code class="code">tabularium-export-format</code> as the default.  It then asks for the destination, offering the <code class="code">:export-file</code> of the schema when it has one.
+</p>
+<div class="float" id="tab_003aexport">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-export</code></td><td><kbd class="kbd">e e</kbd></td><td>Export the marked rows, or the whole table when none is marked</td></tr>
+<tr><td><code class="code">tabularium-export-marked</code></td><td><kbd class="kbd">e *</kbd></td><td>Export the marked rows, refusing when none is marked</td></tr>
+<tr><td><code class="code">tabularium-export-all</code></td><td><kbd class="kbd">e a</kbd></td><td>Export the whole table, regardless of marks</td></tr>
+<tr><td><code class="code">tabularium-export-visible</code></td><td><kbd class="kbd">e v</kbd></td><td>Export the view as displayed: its columns, its rows, and its order</td></tr>
+<tr><td><code class="code">tabularium-export-range</code></td><td><kbd class="kbd">e r</kbd></td><td>Export an explicit range of row identifiers and columns</td></tr>
+<tr><td><code class="code">tabularium-export-table</code></td><td><kbd class="kbd">e t</kbd></td><td>Export one table of the database</td></tr>
+<tr><td><code class="code">tabularium-export-multiple</code></td><td><kbd class="kbd">e T</kbd></td><td>Export several tables, one file to each, into a directory</td></tr>
+<tr><td><code class="code">tabularium-export-to-clipboard</code></td><td><kbd class="kbd">e c</kbd></td><td>Copy the view to the kill ring, as an Org table or delimited text</td></tr>
+<tr><td><code class="code">tabularium-registry-export-at-point</code></td><td><kbd class="kbd">e</kbd><sup class="sup">‡</sup></td><td>Export every table of the marked databases, or of the one at point</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 21.3: </strong>Exporting data.  View buffer key bindings listed, except those marked <sup class="sup">‡</sup> (the registry buffer).</p></div></div>
+<p>Comma-separated output follows RFC 4180: a field containing a comma, a quotation mark, or a line break is enclosed in quotation marks, and a quotation mark within it is doubled.  Tab-separated output is recommended for files kept under version control, since it avoids the quoting of CSV and its lines differ only where the data differ.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Pivots.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">20</span><span class="pr-title">Pivots</span></span></a>
+<a class="pr-pager-next" href="Duplicating-Data.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

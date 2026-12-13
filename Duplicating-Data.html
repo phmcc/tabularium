@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Duplicating Data (Tabularium User Manual)</title>
+
+<meta name="description" content="Duplicating Data (Tabularium User Manual)">
+<meta name="keywords" content="Duplicating Data (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Schema-Files.html#Schema-Files" rel="next" title="Schema Files">
+<link href="Import-and-Export.html#Import-and-Export" rel="prev" title="Import and Export">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Duplicating-Data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Duplicating Data (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Duplicating-Data.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Duplicating-Data.html" aria-current="page"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Duplicating-Data.html#Structural-Duplicates"><span class="pr-num">22.1</span><span class="pr-title">Structural Duplicates</span></a></li>
+<li><a href="Duplicating-Data.html#Data_002dOnly-Duplicates"><span class="pr-num">22.2</span><span class="pr-title">Data-Only Duplicates</span></a></li>
+<li><a href="Duplicating-Data.html#Numbering-of-Duplicates"><span class="pr-num">22.3</span><span class="pr-title">Numbering of Duplicates</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Duplicating-Data">
+<h2 class="chapter" id="Duplicating-Data-1"><span><span class="pr-hnum">22</span> Duplicating Data<a class="copiable-link" href="#Duplicating-Data-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-duplicating-data"></a>
+<a class="index-entry-id" id="index-duplication"></a>
+
+<p>Duplicates are made in two forms.  A <em class="emph">structural</em> duplicate reproduces the definition of a database, table, or column, and it then asks whether the data are to follow.  A <em class="emph">data-only</em> duplicate reproduces the values alone, as text.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Structural-Duplicates">Structural Duplicates</a></li>
+<li><a href="#Data_002dOnly-Duplicates">Data-Only Duplicates</a></li>
+<li><a href="#Numbering-of-Duplicates">Numbering of Duplicates</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Structural-Duplicates">
+<h3 class="section" id="Structural-Duplicates-1"><span><span class="pr-hnum">22.1</span> Structural Duplicates<a class="copiable-link" href="#Structural-Duplicates-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dduplicate_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dduplicate"></a>
+
+<div class="float" id="tab_003astructural_002dcopies">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-duplicate-at-point</code></td><td><kbd class="kbd">+</kbd><sup class="sup">‡</sup></td><td>Duplicate the tables, joins, and pivots of a database as a new one</td></tr>
+<tr><td><code class="code">tabularium-table-duplicate</code></td><td><kbd class="kbd">t +</kbd></td><td>Duplicate a table within its database</td></tr>
+<tr><td><code class="code">tabularium-view-column-duplicate</code></td><td><kbd class="kbd">c +</kbd></td><td>Duplicate a column within its table</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 22.1: </strong>Structural duplicates.  View buffer key bindings listed, except those marked <sup class="sup">‡</sup> (the registry buffer).</p></div></div>
+<p>Each command first duplicates the definition, with its columns, foreign keys, saved views, and highlight rules.  It then asks whether the rows (or the values of the column) are to be duplicated as well.  Foreign keys within a duplicated database are renamed to refer to the duplicated tables.  A duplicated table is opened in a view buffer.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Data_002dOnly-Duplicates">
+<h3 class="section" id="Data_002dOnly-Duplicates-1"><span><span class="pr-hnum">22.2</span> Data-Only Duplicates<a class="copiable-link" href="#Data_002dOnly-Duplicates-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dduplicate_002ddata_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dduplicate_002ddata"></a>
+
+<div class="float" id="tab_003adata_002dcopies">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-duplicate-data-at-point</code></td><td><kbd class="kbd">_</kbd><sup class="sup">‡</sup></td><td>Duplicate every table, join, and pivot as text tables of a new one</td></tr>
+<tr><td><code class="code">tabularium-table-duplicate-data</code></td><td><kbd class="kbd">t _</kbd></td><td>Duplicate one table as a text table</td></tr>
+<tr><td><code class="code">tabularium-view-column-duplicate-data</code></td><td><kbd class="kbd">c _</kbd></td><td>Duplicate one column as a text column</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 22.2: </strong>Data-only duplicates.  View buffer key bindings listed, except those marked <sup class="sup">‡</sup> (the registry buffer).</p></div></div>
+<p>A data-only duplicate holds every value as the table displays it, computed values included, in text columns without foreign keys, formulae, types, or constraints.  Each duplicated table receives a key of its own.  Such a duplicate is the means of preserving the result of a join or pivot as ordinary data, or of passing a table to a context in which its constraints are not wanted.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Numbering-of-Duplicates">
+<h3 class="section" id="Numbering-of-Duplicates-1"><span><span class="pr-hnum">22.3</span> Numbering of Duplicates<a class="copiable-link" href="#Numbering-of-Duplicates-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-numbering-of-duplicates"></a>
+
+<p>A duplicate is named after its original.  Its internal name receives an underscore and a number (<em class="emph">e.g.</em>, <samp class="samp">cases_2</samp>), and its label receives a number in angle brackets (<em class="emph">e.g.</em>, <samp class="samp">Cases&lt;2&gt;</samp>), by the convention with which Emacs names a buffer whose name is in use.  A duplicate of a duplicate is renumbered rather than numbered twice, so that a duplicate of <samp class="samp">Cases&lt;2&gt;</samp> is <samp class="samp">Cases&lt;3&gt;</samp>.  The automatic key of a text duplicate is labeled <samp class="samp">&lt;id&gt;</samp>.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Import-and-Export.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></span></a>
+<a class="pr-pager-next" href="Schema-Files.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

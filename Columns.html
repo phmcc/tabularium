@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Columns (Tabularium User Manual)</title>
+
+<meta name="description" content="Columns (Tabularium User Manual)">
+<meta name="keywords" content="Columns (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Undo-and-the-Kill-Ring.html#Undo-and-the-Kill-Ring" rel="next" title="Undo and the Kill Ring">
+<link href="Rows.html#Rows" rel="prev" title="Rows">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Columns.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Columns (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Columns.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Columns.html" aria-current="page"><span class="pr-num">9</span><span class="pr-title">Columns</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Columns.html#Column-Visibility"><span class="pr-num">9.1</span><span class="pr-title">Column Visibility</span></a></li>
+<li><a href="Columns.html#Rearranging-Columns"><span class="pr-num">9.2</span><span class="pr-title">Rearranging Columns</span></a></li>
+<li><a href="Columns.html#Adding-and-Inserting-Columns"><span class="pr-num">9.3</span><span class="pr-title">Adding and Inserting Columns</span></a></li>
+<li><a href="Columns.html#Editing-Column-Definitions"><span class="pr-num">9.4</span><span class="pr-title">Editing Column Definitions</span></a></li>
+<li><a href="Columns.html#Copying-Columns"><span class="pr-num">9.5</span><span class="pr-title">Copying Columns</span></a></li>
+<li><a href="Columns.html#Deleting-Columns"><span class="pr-num">9.6</span><span class="pr-title">Deleting Columns</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Columns">
+<h2 class="chapter" id="Columns-1"><span><span class="pr-hnum">9</span> Columns<a class="copiable-link" href="#Columns-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-columns_002c-operations"></a>
+
+<p>The columns of a table may be hidden, rearranged, added, altered, copied, and deleted from the view.  Hiding a column and rearranging the display alter the view alone; the other operations alter both the database and the schema file.  Every such operation may be undone.  The commands are gathered under the prefix <kbd class="kbd">c</kbd> of the view buffer.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Column-Visibility">Column Visibility</a></li>
+<li><a href="#Rearranging-Columns">Rearranging Columns</a></li>
+<li><a href="#Adding-and-Inserting-Columns">Adding and Inserting Columns</a></li>
+<li><a href="#Editing-Column-Definitions">Editing Column Definitions</a></li>
+<li><a href="#Copying-Columns">Copying Columns</a></li>
+<li><a href="#Deleting-Columns">Deleting Columns</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Column-Visibility">
+<h3 class="section" id="Column-Visibility-1"><span><span class="pr-hnum">9.1</span> Column Visibility<a class="copiable-link" href="#Column-Visibility-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-hiding-columns"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dselect_002dcolumns"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dtoggle_002dcolumn"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dhide_002dcolumns"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dshow_002dcolumns"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dtoggle_002dauxiliary_002dcolumns"></a>
+
+<p>Hiding a column affects the view alone; the column and its values remain in the table.
+</p>
+<div class="float" id="tab_003acolumn_002dvisibility">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-toggle-column</code></td><td><kbd class="kbd">c t</kbd></td><td>Hide or show one column</td></tr>
+<tr><td><code class="code">tabularium-view-hide-columns</code></td><td><kbd class="kbd">c h</kbd></td><td>Hide chosen columns</td></tr>
+<tr><td><code class="code">tabularium-view-show-columns</code></td><td><kbd class="kbd">c s</kbd></td><td>Show chosen hidden columns</td></tr>
+<tr><td><code class="code">tabularium-view-show-only-columns</code></td><td><kbd class="kbd">c o</kbd></td><td>Show only chosen columns</td></tr>
+<tr><td><code class="code">tabularium-view-show-all-columns</code></td><td><kbd class="kbd">c a</kbd></td><td>Show every column</td></tr>
+<tr><td><code class="code">tabularium-view-select-columns</code></td><td><kbd class="kbd">c /</kbd></td><td>Show only the columns whose name or label matches</td></tr>
+<tr><td><code class="code">tabularium-view-toggle-auxiliary-columns</code></td><td><kbd class="kbd">~</kbd>, <kbd class="kbd">c ~</kbd></td><td>Show the auxiliary columns, or hide them again</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 9.1: </strong>Column visibility.  View buffer key bindings listed.</p></div></div>
+<a class="anchor" id="fig_003amenu_002dcolumns"></a><div class="float" id="figmenu_002dcolumns">
+<img class="image" src="img/screenshots/menu-columns.png" style="width: 98.4%" alt="The transient menu Columns">
+<div class="caption"><p><strong class="strong">Figure 9.1: </strong>The Columns menu of <code class="code">transient</code>, opened by <kbd class="kbd">SPC c</kbd> in the view buffer.</p></div></div>
+<p>The command <code class="code">tabularium-view-select-columns</code> selects columns by what they are called; with a prefix argument it hides the matching columns instead.  Selecting columns by what they contain is the task of a column filter rule (<em class="emph">see</em> <a class="ref" href="Sorting-and-Filtering.html#Row_002fColumn-Rule-Notation">12.5 Row/Column Rule Notation</a>).  The set of visible columns is part of the state of a view and may be saved with it.
+</p>
+<a class="index-entry-id" id="index-auxiliary-columns"></a>
+<a class="index-entry-id" id="index-_003aaux-property"></a>
+<p><strong class="strong">Definition 9.1.</strong>  An <em class="emph">auxiliary column</em> is a column that serves the others rather than being read, such as a key, an order column, or a foreign key displayed through the columns of its parent.  A column is auxiliary when its schema declares <code class="code">:aux t</code> (<em class="emph">see</em> <a class="ref" href="Schema-Files.html#Column-Properties">23.4 Column Properties</a>); an automatic key to whose table no other table refers, the key that numbers the rows of a join or a pivot, and the order column of a table ordered by hand are auxiliary unless their schema declares otherwise.
+</p>
+<p>An auxiliary column is hidden whenever a view of its table opens, and it is shown as any hidden column is.  The command <code class="code">tabularium-view-toggle-auxiliary-columns</code> shows every auxiliary column at once, and hides them all again when all are shown; the columns hidden or shown by the other commands are left as they are.  The auxiliary columns may thus be consulted or edited without disturbing the arrangement of the view.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Rearranging-Columns">
+<h3 class="section" id="Rearranging-Columns-1"><span><span class="pr-hnum">9.2</span> Rearranging Columns<a class="copiable-link" href="#Rearranging-Columns-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-column-order"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dmove"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dswap"></a>
+
+<p>The first four of the following commands rearrange the display of the view alone; the last two rearrange the columns of the schema, and thus the order of every view.
+</p>
+<div class="float" id="tab_003acolumn_002dorder">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-move-column-left</code></td><td><kbd class="kbd">c &lt;</kbd></td><td>Move the column at point one place to the left</td></tr>
+<tr><td><code class="code">tabularium-view-move-column-right</code></td><td><kbd class="kbd">c &gt;</kbd></td><td>Move the column at point one place to the right</td></tr>
+<tr><td><code class="code">tabularium-view-reorder-columns</code></td><td><kbd class="kbd">c r</kbd></td><td>Reorder the displayed columns, choosing them in turn</td></tr>
+<tr><td><code class="code">tabularium-view-reset-column-order</code></td><td><kbd class="kbd">c =</kbd></td><td>Restore the order of the schema</td></tr>
+<tr><td><code class="code">tabularium-view-column-move</code></td><td><kbd class="kbd">c M</kbd></td><td>Move chosen columns of the schema to follow a chosen column</td></tr>
+<tr><td><code class="code">tabularium-view-column-swap</code></td><td><kbd class="kbd">c W</kbd></td><td>Exchange two columns of the schema</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 9.2: </strong>Rearranging columns.  View buffer key bindings listed.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Adding-and-Inserting-Columns">
+<h3 class="section" id="Adding-and-Inserting-Columns-1"><span><span class="pr-hnum">9.3</span> Adding and Inserting Columns<a class="copiable-link" href="#Adding-and-Inserting-Columns-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dadd"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dinsert"></a>
+
+<div class="float" id="tab_003acolumn_002dadd">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-column-add</code></td><td><kbd class="kbd">c N</kbd>, <kbd class="kbd">. +</kbd></td><td>Add a column at the end of the table</td></tr>
+<tr><td><code class="code">tabularium-view-column-insert</code></td><td><kbd class="kbd">c I</kbd></td><td>Insert a column before a chosen column</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 9.3: </strong>Adding and inserting columns.  View buffer key bindings listed.</p></div></div>
+<p>Each asks whether the column is to be described by the wizard or by a shorthand token; the wizard asks the questions of table creation (<em class="emph">see</em> <a class="ref" href="Creating-Databases-and-Tables.html#Creation-Wizard">6.1 Creation Wizard</a>), and the shorthand follows the same notation (<em class="emph">see</em> <a class="ref" href="Creating-Databases-and-Tables.html#Creation-from-a-Shorthand-Specification">6.2 Creation from a Shorthand Specification</a>).  A new stored column is empty in every existing row, unless a default is given, in which case the default fills it.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Editing-Column-Definitions">
+<h3 class="section" id="Editing-Column-Definitions-1"><span><span class="pr-hnum">9.4</span> Editing Column Definitions<a class="copiable-link" href="#Editing-Column-Definitions-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dedit"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dformula"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002drename"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002drelabel"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002drelabel_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002ddecimals"></a>
+
+<div class="float" id="tab_003acolumn_002dedit">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-column-edit</code></td><td><kbd class="kbd">c E</kbd></td><td>Edit the properties of columns through the wizard</td></tr>
+<tr><td><code class="code">tabularium-view-column-formula</code></td><td><kbd class="kbd">c F</kbd></td><td>Set or change the formula of a computed column</td></tr>
+<tr><td><code class="code">tabularium-view-column-rename</code></td><td><kbd class="kbd">c $</kbd></td><td>Change the internal name of a column</td></tr>
+<tr><td><code class="code">tabularium-view-column-relabel-at-point</code></td><td><kbd class="kbd">c l</kbd>, <kbd class="kbd">. l</kbd></td><td>Change the label of the column at point</td></tr>
+<tr><td><code class="code">tabularium-view-column-relabel</code></td><td><kbd class="kbd">c L</kbd>, <kbd class="kbd">. L</kbd></td><td>Change the label of a chosen column</td></tr>
+<tr><td><code class="code">tabularium-view-column-decimals</code></td><td><kbd class="kbd">c .</kbd></td><td>Set the decimal places of a number column</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 9.4: </strong>Editing column definitions.  View buffer key bindings listed.</p></div></div>
+<p>The wizard of <code class="code">tabularium-view-column-edit</code> begins from the current properties of the column, and keeps those it does not ask about, such as a foreign key or a pattern.  Renaming a column renames it in the database and in every reference to it within the schema file: saved views, highlight rules, quick-entry columns, formulae, and the specifications of joins and pivots.  A column that a join or pivot reads cannot be renamed while the join or pivot exists; the refusal names it.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Copying-Columns">
+<h3 class="section" id="Copying-Columns-1"><span><span class="pr-hnum">9.5</span> Copying Columns<a class="copiable-link" href="#Copying-Columns-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-copying-columns"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dduplicate"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dduplicate_002ddata"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dcopy"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dcut"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dpaste"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002dpaste_002dappend"></a>
+
+<div class="float" id="tab_003acolumn_002dcopy">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-view-column-duplicate</code></td><td><kbd class="kbd">c +</kbd></td><td>Copy the definition of a column, and on request its values</td></tr>
+<tr><td><code class="code">tabularium-view-column-duplicate-data</code></td><td><kbd class="kbd">c _</kbd></td><td>Copy the values of a column into a new text column</td></tr>
+<tr><td><code class="code">tabularium-view-column-copy</code></td><td><kbd class="kbd">c C</kbd></td><td>Copy chosen columns to the kill ring</td></tr>
+<tr><td><code class="code">tabularium-view-column-cut</code></td><td><kbd class="kbd">c X</kbd></td><td>Copy chosen columns to the kill ring and delete them</td></tr>
+<tr><td><code class="code">tabularium-view-column-paste</code></td><td><kbd class="kbd">c V</kbd></td><td>Paste the latest batch of columns before a chosen column</td></tr>
+<tr><td><code class="code">tabularium-view-column-paste-append</code></td><td><kbd class="kbd">c A</kbd></td><td>Paste the latest batch of columns at the end of the table</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 9.5: </strong>Copying columns.  View buffer key bindings listed.</p></div></div>
+<p>The command <code class="code">tabularium-view-column-duplicate</code> asks for the source column, the name of the copy, and the column after which the copy is placed, and it then asks whether the values are to be copied as well.  The copy is labeled after its original with a number (<em class="emph">e.g.</em>, <samp class="samp">Amount&lt;2&gt;</samp>).  A computed column is copied as its formula, without the question about values.  The command <code class="code">tabularium-view-column-duplicate-data</code> copies the values as they are displayed, with none of the type, constraints, foreign key, or formula of the original.
+</p>
+<p>Columns may also be moved between tables through the kill ring (<em class="emph">see</em> <a class="ref" href="Undo-and-the-Kill-Ring.html#Kill-Ring">10.2 Kill Ring</a>).  A batch of columns holds their definitions and their values together.  It is pasted before the column at point by default, and the pasting commands refuse unless the latest batch holds columns.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Deleting-Columns">
+<h3 class="section" id="Deleting-Columns-1"><span><span class="pr-hnum">9.6</span> Deleting Columns<a class="copiable-link" href="#Deleting-Columns-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dview_002dcolumn_002ddelete"></a>
+
+<p>The command <code class="code">tabularium-view-column-delete</code> (default key sequence <kbd class="kbd">c D</kbd>) deletes one or more columns, together with their values, after confirmation.  A column that is part of the key, that a foreign key of another table refers to, or that a join or pivot reads cannot be deleted; the refusal names the dependency.  A deletion may be undone, values included.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Rows.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">8</span><span class="pr-title">Rows</span></span></a>
+<a class="pr-pager-next" href="Undo-and-the-Kill-Ring.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

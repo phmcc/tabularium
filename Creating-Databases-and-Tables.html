@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Creating Databases and Tables (Tabularium User Manual)</title>
+
+<meta name="description" content="Creating Databases and Tables (Tabularium User Manual)">
+<meta name="keywords" content="Creating Databases and Tables (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="The-Table-View.html#The-Table-View" rel="next" title="The Table View">
+<link href="The-Registry.html#The-Registry" rel="prev" title="The Registry">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Creating-Databases-and-Tables.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Creating Databases and Tables (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Creating-Databases-and-Tables.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Creating-Databases-and-Tables.html" aria-current="page"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Creating-Databases-and-Tables.html#Creation-Wizard"><span class="pr-num">6.1</span><span class="pr-title">Creation Wizard</span></a></li>
+<li><a href="Creating-Databases-and-Tables.html#Creation-from-a-Shorthand-Specification"><span class="pr-num">6.2</span><span class="pr-title">Creation from a Shorthand Specification</span></a></li>
+<li><a href="Creating-Databases-and-Tables.html#Creation-from-a-Header-Row"><span class="pr-num">6.3</span><span class="pr-title">Creation from a Header Row</span></a></li>
+<li><a href="Creating-Databases-and-Tables.html#Creation-from-an-Existing-Schema-File"><span class="pr-num">6.4</span><span class="pr-title">Creation from an Existing Schema File</span></a></li>
+<li><a href="Creating-Databases-and-Tables.html#Writing-a-Schema-by-Hand"><span class="pr-num">6.5</span><span class="pr-title">Writing a Schema by Hand</span></a></li>
+<li><a href="Creating-Databases-and-Tables.html#Creating-Tables-in-a-Database"><span class="pr-num">6.6</span><span class="pr-title">Creating Tables in a Database</span></a></li>
+<li><a href="Creating-Databases-and-Tables.html#Relabeling-and-Deleting-Tables"><span class="pr-num">6.7</span><span class="pr-title">Relabeling and Deleting Tables</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Creating-Databases-and-Tables">
+<h2 class="chapter" id="Creating-Databases-and-Tables-1"><span><span class="pr-hnum">6</span> Creating Databases and Tables<a class="copiable-link" href="#Creating-Databases-and-Tables-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-creating-databases"></a>
+<a class="index-entry-id" id="index-creating-tables"></a>
+
+<p>A database may be created interactively from multiple sources&mdash;a compact specification, a handwritten schema, an existing dataset, an existing schema file.  This chapter describes each method, followed by the creation, naming, and deletion of tables within an existing database.  The creation of a database from a file of data is described separately in <a class="ref" href="Import-and-Export.html#Import-and-Export">21 Import and Export</a>.
+</p>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dcreate-1"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dcreate_002dshorthand"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dcreate_002dfrom_002dheader"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dcreate_002dfrom_002dschema_002dfile"></a>
+<p>The commands that create a database are the following.  The command map binds them under its prefix <kbd class="kbd">C</kbd> (<em class="emph">see</em> <a class="ref" href="Menus-and-Key-Bindings.html#Command-Map">24.2 Command Map</a>).
+</p>
+<div class="float" id="tab_003adatabase_002dcreation">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-database-create</code></td><td><kbd class="kbd">N</kbd><sup class="sup">‡</sup>, <kbd class="kbd">C</kbd><sup class="sup">‡</sup>, <kbd class="kbd">C C</kbd></td><td>Create a database, its columns given by a chosen method</td></tr>
+<tr><td><code class="code">tabularium-database-create-shorthand</code></td><td><kbd class="kbd">C S</kbd></td><td>Create a database from a shorthand specification</td></tr>
+<tr><td><code class="code">tabularium-database-create-from-header</code></td><td><kbd class="kbd">C H</kbd></td><td>Create a database from the header row of a table</td></tr>
+<tr><td><code class="code">tabularium-database-create-from-schema-file</code></td><td><kbd class="kbd">C .</kbd></td><td>Create an empty database with the structure of another</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 6.1: </strong>Creation of databases.  Command map key bindings listed, except those marked <sup class="sup">‡</sup> (the registry buffer).</p></div></div>
+
+<ul class="mini-toc">
+<li><a href="#Creation-Wizard">Creation Wizard</a></li>
+<li><a href="#Creation-from-a-Shorthand-Specification">Creation from a Shorthand Specification</a></li>
+<li><a href="#Creation-from-a-Header-Row">Creation from a Header Row</a></li>
+<li><a href="#Creation-from-an-Existing-Schema-File">Creation from an Existing Schema File</a></li>
+<li><a href="#Writing-a-Schema-by-Hand">Writing a Schema by Hand</a></li>
+<li><a href="#Creating-Tables-in-a-Database">Creating Tables in a Database</a></li>
+<li><a href="#Relabeling-and-Deleting-Tables">Relabeling and Deleting Tables</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Creation-Wizard">
+<h3 class="section" id="Creation-Wizard-1"><span><span class="pr-hnum">6.1</span> Creation Wizard<a class="copiable-link" href="#Creation-Wizard-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-wizard"></a>
+
+<p>The command <code class="code">tabularium-database-create</code> (default key sequences <kbd class="kbd">N</kbd> and <kbd class="kbd">C</kbd> in the registry buffer, and <kbd class="kbd">C C</kbd> in the command map) asks for a label, a database file, and a method by which the columns are to be given.  The label defaults to <samp class="samp">New Database</samp>, numbered as any label is when a registered database already bears it, and it may contain spaces and punctuation.  The default file name is derived from the label.  The first table of the new database receives an internal name derived from the label in the same manner.
+</p>
+<p>The method is one of three:
+</p>
+<dl class="table">
+<dt>Wizard</dt>
+<dd><p>Each column is read in turn by a sequence of prompts: its label, from which an internal name is suggested; its type; its choices (for a <code class="code">choice</code> column); whether it is required entry; its default value (if any); its character width; its decimal places (if applicable); and whether it is computed, edited at length, indexed, or auto-completed.  An empty label ends the sequence.
+</p></dd>
+<dt>Shorthand</dt>
+<dd><p>The columns are read from a single line in the shorthand notation (<em class="emph">see</em> <a class="ref" href="#Creation-from-a-Shorthand-Specification">6.2 Creation from a Shorthand Specification</a>).
+</p></dd>
+<dt>Manual</dt>
+<dd><p>The database is created with its automatic key alone, and its schema file is visited so that the remaining columns may be written by hand.
+</p></dd>
+</dl>
+
+<a class="anchor" id="fig_003acreation_002dwizard"></a><div class="float" id="figcreation_002dwizard">
+<img class="image" src="img/screenshots/creation-wizard.png" style="width: 98.4%" alt="The minibuffer of the creation wizard">
+<div class="caption"><p><strong class="strong">Figure 6.1: </strong>The creation wizard reading the type of a column.</p></div></div>
+<p>The command then writes the database file and the schema file, records the database in the registry, opens it, and offers to visit the schema file.  When either file already exists, confirmation is required before it is replaced.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Creation-from-a-Shorthand-Specification">
+<h3 class="section" id="Creation-from-a-Shorthand-Specification-1"><span><span class="pr-hnum">6.2</span> Creation from a Shorthand Specification<a class="copiable-link" href="#Creation-from-a-Shorthand-Specification-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-shorthand"></a>
+<a class="index-entry-id" id="index-column-specification_002c-shorthand"></a>
+
+<p>The command <code class="code">tabularium-database-create-shorthand</code> (default key sequence <kbd class="kbd">C S</kbd> in the command map) creates a database whose columns are given in a single prompt, without further questions.  It is the most economical method when the structure of the table is known in advance.
+</p>
+<p>The columns are written in the custom Tabularium <em class="emph">shorthand</em>, a compact notation that is accepted wherever columns are created from a prompt.  A shorthand specification is a sequence of column tokens, separated by commas or semicolons with optional spaces, or by whitespace alone when neither separator occurs.  Each token has the form <samp class="samp">NAME:TYPE[:FLAG]...</samp>, in which <samp class="samp">NAME</samp> is the internal name of the column, <samp class="samp">TYPE</samp> is one of the eight types, and each <samp class="samp">FLAG</samp> is one of the following.
+</p>
+<div class="float" id="tab_003ashorthand_002dflags">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Flag</th><th>Effect</th></tr></thead>
+<tbody><tr><td><samp class="samp">pk</samp></td><td>The column is the key</td></tr>
+<tr><td><samp class="samp">req</samp></td><td>The column is required; <samp class="samp">required</samp> is accepted as well</td></tr>
+<tr><td><samp class="samp">long</samp></td><td>The value is edited in the long text buffer</td></tr>
+<tr><td><samp class="samp">hist</samp></td><td>Completion is historical</td></tr>
+<tr><td><samp class="samp">lab=LABEL</samp></td><td>The label, with underscores standing for spaces</td></tr>
+<tr><td><samp class="samp">w=N</samp></td><td>The width</td></tr>
+<tr><td><samp class="samp">dec=N</samp></td><td>The decimal places displayed</td></tr>
+<tr><td><samp class="samp">d=VALUE</samp></td><td>The default value, with underscores standing for spaces</td></tr>
+<tr><td><samp class="samp">c=SOURCE</samp></td><td>The completion source, such as <samp class="samp">recent</samp></td></tr>
+<tr><td>A|B|C</td><td>The choices of a <code class="code">choice</code> column</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 6.2: </strong>Flags of a shorthand column token.</p></div></div>
+<p>A flag that is not recognized causes the whole specification to be refused, so that no misspelling can alter a schema unnoticed.  When no token declares <code class="code">pk</code>, the key <samp class="samp">row_id</samp> is added before the first column.
+</p>
+<p><strong class="strong">Example 6.1.</strong>  The following specification declares four columns, labeled <samp class="samp">Book Title</samp>, <samp class="samp">Year</samp>, <samp class="samp">Format</samp>, and <samp class="samp">Rating</samp>, preceded by the automatic key.  The specification is entered on one line; it is broken here only to fit the page.
+</p>
+<div class="example">
+<pre class="example-preformatted">title:text:req:lab=Book_Title, year:integer:w=6;
+format:choice:Hardcover|Paperback|Ebook, rating:number:dec=1
+</pre></div>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Creation-from-a-Header-Row">
+<h3 class="section" id="Creation-from-a-Header-Row-1"><span><span class="pr-hnum">6.3</span> Creation from a Header Row<a class="copiable-link" href="#Creation-from-a-Header-Row-1"> &para;</a></span></h3>
+
+<p>The command <code class="code">tabularium-database-create-from-header</code> (default key sequence <kbd class="kbd">C H</kbd> in the command map) accepts the header row of a table (its fields separated by tabs, vertical bars, or commas) and creates a database with one text column for each field.  The internal names of the columns are derived from the fields, and the fields themselves become the labels.  The method suits data whose columns are known by name but whose types are to be refined afterward.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Creation-from-an-Existing-Schema-File">
+<h3 class="section" id="Creation-from-an-Existing-Schema-File-1"><span><span class="pr-hnum">6.4</span> Creation from an Existing Schema File<a class="copiable-link" href="#Creation-from-an-Existing-Schema-File-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-Save-As"></a>
+
+<p>The command <code class="code">tabularium-database-create-from-schema-file</code> (default key sequence <kbd class="kbd">C .</kbd> in the command map) creates a new, empty database whose structure mirrors that of an existing one, in the fashion similar to a &quot;Save As&quot; command, but for schemata.  It prompts for the source schema file, a label, and a new database file.  It then writes a schema file that reproduces every table, join, and pivot of the source, together with their columns, foreign keys, saved views, highlight rules, default sort, backend, and table order.  The first table of the copy receives an internal name derived from the label, as at the creation of a database.
+</p>
+<p>The first table of the copy takes the new name.  The others retain their names, numbered where the source database still holds them, and every reference to a renamed table is renamed to match.  No rows are copied; a database is duplicated with its rows by <code class="code">tabularium-registry-duplicate-at-point</code> (<em class="emph">see</em> <a class="ref" href="Duplicating-Data.html#Duplicating-Data">22 Duplicating Data</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Writing-a-Schema-by-Hand">
+<h3 class="section" id="Writing-a-Schema-by-Hand-1"><span><span class="pr-hnum">6.5</span> Writing a Schema by Hand<a class="copiable-link" href="#Writing-a-Schema-by-Hand-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-schema_002c-written-by-hand"></a>
+
+<p>A schema may be written entirely by hand and saved beside an empty or existing database file.  The command <code class="code">tabularium-database-register</code> (default key sequence <kbd class="kbd">R</kbd> in the registry buffer and in the command map) then records the database in the registry (<em class="emph">see</em> <a class="ref" href="The-Registry.html#Registering-an-Existing-Database">5.3 Registering an Existing Database</a>).  When the database file does not yet contain the tables declared, they are created when the database is first opened.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Creating-Tables-in-a-Database">
+<h3 class="section" id="Creating-Tables-in-a-Database-1"><span><span class="pr-hnum">6.6</span> Creating Tables in a Database<a class="copiable-link" href="#Creating-Tables-in-a-Database-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-new-table"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002dnew"></a>
+<a class="index-entry-id" id="index-t-N"></a>
+
+<p>The command <code class="code">tabularium-table-new</code> (default key sequence <kbd class="kbd">t N</kbd>) adds a table to the open database.  It asks for the internal name of the table and for the method by which its columns are to be given, as at the creation of a database.  With the method <samp class="samp">Manual</samp>, a schema draft opens with a definition of the new table, its key, and a commented example column.  When the draft is confirmed with <code class="code">tabularium-schema-capture-finish</code> (default key sequence <kbd class="kbd">C-c C-c</kbd>), the definition is added to the schema file and the table is created.  Schema drafts are described in <a class="ref" href="Schema-Files.html#Editing-and-Reloading-a-Schema">23.11 Editing and Reloading a Schema</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Relabeling-and-Deleting-Tables">
+<h3 class="section" id="Relabeling-and-Deleting-Tables-1"><span><span class="pr-hnum">6.7</span> Relabeling and Deleting Tables<a class="copiable-link" href="#Relabeling-and-Deleting-Tables-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-tabularium_002dtable_002drelabel"></a>
+<a class="index-entry-id" id="index-tabularium_002dtable_002ddelete"></a>
+<a class="index-entry-id" id="index-t-_0024"></a>
+<a class="index-entry-id" id="index-t-D"></a>
+
+<div class="float" id="tab_003atable_002drelabel_002ddelete">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-table-relabel</code></td><td><kbd class="kbd">t $</kbd></td><td>Set the label of a table and, optionally, its internal name</td></tr>
+<tr><td><code class="code">tabularium-table-delete</code></td><td><kbd class="kbd">t D</kbd></td><td>Delete a table, offering the current table as the default</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 6.3: </strong>Relabeling and deletion of tables.  View buffer key bindings listed.</p></div></div>
+<p>A change of internal name renames the SQL table and every reference to it in the schema file, including the foreign keys of other tables and the specifications of joins and pivots.  An empty label clears the label of the table, which is then displayed by its internal name.
+</p>
+<p>The deletion of a table is refused while another table refers to the table, or while a join or pivot reads it; the refusal names the dependent table, which must be edited or deleted first.  Deleting a join or pivot removes its view and leaves untouched the rows from which it was computed.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="The-Registry.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">5</span><span class="pr-title">The Registry</span></span></a>
+<a class="pr-pager-next" href="The-Table-View.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">7</span><span class="pr-title">The Table View</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

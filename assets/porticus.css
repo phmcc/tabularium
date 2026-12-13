@@ -1,0 +1,560 @@
+/* porticus.css --- the theme porticus of Prelum.
+
+   Copyright (C) 2026 Paul H. McClelland
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Prelum is free software: it may be redistributed and modified under
+   the terms of the GNU General Public License, version 3 or later, whose
+   text is in the file LICENSE of Prelum's repository.
+
+   Porticus is the Latin for a portico, a walk along a row of columns, and
+   was the first name of prelum, whose house style this was.  White
+   marble for the page, black marble for the sidebar: dark text on an
+   off-white ground, light text on a near-black one, rules of a vein's
+   gray, and one accent, the package's own, for links.  The sidebar is
+   fluted at its left edge, as a column is.  Libertinus Sans sets the
+   text and Libertinus Serif the headings; Junicode writes the package's
+   name, and Porticus Mono, a subset of JuliaMono, the code.
+
+   The accent is --pr-accent, and --pr-accent-dark its form for dark
+   grounds, which is otherwise the accent lightened; prelum writes both
+   into each page from the keywords of the manual, so that a theme that
+   draws its links and marks from them takes each package's own color.
+
+   The fonts are licensed under the SIL Open Font License, version 1.1;
+   their licenses are in the directory `fonts'.  */
+
+/* Fonts ------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Libertinus Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libertinus Sans"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-sans-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Sans"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-sans-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libertinus Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/libertinus-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/libertinus-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-700-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libertinus Serif"; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("fonts/libertinus-serif-latin-ext-700-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Porticus Mono, the Latin, Greek, and symbols of JuliaMono, renamed as
+   its license requires of a subset: the code and the keys. */
+@font-face {
+  font-family: "Porticus Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/porticus-mono-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Porticus Mono"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/porticus-mono-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Porticus Mono"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/porticus-mono-bold.woff2") format("woff2");
+}
+/* Junicode Medium Italic, its Latin alone: the package's name. */
+@font-face {
+  font-family: "Junicode"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("fonts/junicode-medium-italic.woff2") format("woff2");
+}
+
+/* Colors and measures ---------------------------------------------- */
+
+:root {
+  --pr-accent: #1f4e79;           /* navy, until a manual sets its own */
+  --pr-accent-dark: color-mix(in oklab, var(--pr-accent) 55%, #fff);
+
+  --pr-bg: #f7f6f2;               /* white marble */
+  --pr-bg-raised: #fcfbf8;
+  --pr-fg: #1c1b19;
+  --pr-fg-muted: #67635c;
+  --pr-rule: #dcd7cd;             /* a vein's gray */
+  --pr-rule-strong: #1c1b19;
+  --pr-code-bg: #eeebe4;
+  --pr-link: var(--pr-accent);
+
+  --pr-side-bg: #1b1c1e;          /* black marble */
+  --pr-side-fg: #dcd9d1;
+  --pr-side-muted: #99948b;
+  --pr-side-rule: rgba(255, 255, 255, 0.09);
+  --pr-side-hover: rgba(255, 255, 255, 0.05);
+  --pr-side-link: var(--pr-accent-dark);
+  /* The flutes of a column at the sidebar's left edge: three channels,
+     each lit on its left and shadowed toward its right, and a fillet
+     between them and the sidebar.  --pr-flutes-gap is the plain margin
+     between the fillet and the contents of the sidebar, which are
+     centered in what remains.  --pr-flutes: none, --pr-flutes-width: 0px
+     and --pr-flutes-gap: 0px leave the sidebar plain. */
+  --pr-flutes-width: 18px;
+  --pr-flutes-gap: 0.75rem;
+  --pr-flutes: repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.10) 0, rgba(255, 255, 255, 0.10) 1px,
+      rgba(255, 255, 255, 0.035) 1px, rgba(0, 0, 0, 0.32) 4px,
+      rgba(255, 255, 255, 0.05) 6px);
+
+  --pr-sans: "Libertinus Sans", "Linux Biolinum O", "Gill Sans", "Gill Sans MT", sans-serif;
+  --pr-serif: "Libertinus Serif", "Linux Libertine O", Georgia, serif;
+  --pr-title: "Junicode", "Libertinus Serif", Georgia, serif;
+  --pr-mono: "Porticus Mono", "JuliaMono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+  --pr-sidebar-width: 20.25rem;
+  --pr-measure: 42rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pr-bg: #151617;             /* the page in black marble */
+    --pr-bg-raised: #1c1d1f;
+    --pr-fg: #e5e2db;
+    --pr-fg-muted: #a39e94;
+    --pr-rule: #34353a;
+    --pr-rule-strong: #e5e2db;
+    --pr-code-bg: #1e1f22;
+    --pr-link: var(--pr-accent-dark);
+    --pr-side-bg: #0e0f10;
+    color-scheme: dark;
+  }
+}
+
+/* The page --------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: 1.5rem; }
+
+body.pr-page {
+  margin: 0;
+  background: var(--pr-bg);
+  color: var(--pr-fg);
+  font-family: var(--pr-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: color-mix(in srgb, var(--pr-link) 22%, transparent); }
+
+.pr-skip {
+  position: absolute; left: 1rem; top: -3rem; z-index: 30;
+  padding: 0.4rem 0.8rem; background: var(--pr-bg); color: var(--pr-link);
+}
+.pr-skip:focus { top: 1rem; }
+
+.pr-main {
+  margin-left: var(--pr-sidebar-width);
+  padding: 3.25rem clamp(1.5rem, 5vw, 4.5rem) 2rem;
+  min-height: 100vh;
+  outline: none;
+}
+
+.pr-article { max-width: var(--pr-measure); }
+
+/* Text */
+
+.pr-article p { margin: 0 0 1em; }
+.pr-article a { color: var(--pr-link); text-decoration: underline;
+  text-decoration-thickness: 0.06em; text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, var(--pr-link) 35%, transparent); }
+.pr-article a:hover { text-decoration-color: currentColor; }
+.pr-article a:focus-visible, .pr-sidebar a:focus-visible, .pr-pager a:focus-visible {
+  outline: 2px solid var(--pr-link); outline-offset: 2px; border-radius: 2px; }
+
+em, i, .emph { letter-spacing: -0.01em; }
+strong, b { font-weight: 700; }
+
+/* Headings: Libertinus Serif, and the italic below the chapter. */
+
+.pr-article h1, .pr-article h2, .pr-article h3,
+.pr-article h4, .pr-article h5, .pr-article h6 {
+  font-family: var(--pr-serif); font-weight: 400; line-height: 1.2;
+  color: var(--pr-fg); margin: 2.4rem 0 0.9rem;
+}
+.pr-article h1 { font-size: 2.65rem; margin-top: 0; }
+.pr-article h2 { font-size: 2.25rem; }
+.pr-article h3 { font-size: 1.75rem; font-style: italic; }
+.pr-article h4 { font-size: 1.4rem; font-style: italic; }
+.pr-article h5 { font-size: 1.2rem; }
+.pr-article h6 { font-size: 1rem; font-style: italic; }
+
+.pr-article h2.chapter, .pr-article h2.appendix, .pr-article h2.unnumbered {
+  margin-top: 0; padding-bottom: 0.55rem; border-bottom: 1px solid var(--pr-rule);
+}
+.pr-hnum { color: var(--pr-fg-muted); margin-right: 0.15em; font-variant-numeric: lining-nums; }
+.pr-article h3 .pr-hnum { font-style: normal; }
+
+/* The link stands outside the flow of its heading, so that a hidden
+   link does not push a centered heading off its center. */
+a.copiable-link {
+  position: absolute; visibility: hidden; margin-left: 0.45em; font-size: 0.6em;
+  color: var(--pr-fg-muted) !important; text-decoration: none !important;
+}
+h1:hover a.copiable-link, h2:hover a.copiable-link, h3:hover a.copiable-link,
+h4:hover a.copiable-link, h5:hover a.copiable-link, h6:hover a.copiable-link,
+a.copiable-link:focus { visibility: visible; }
+
+/* makeinfo's rules between nodes: the headings carry the structure. */
+[class$="-level-extent"] > hr, .pr-article > hr { display: none; }
+
+/* Lists */
+
+.pr-article ul, .pr-article ol { padding-left: 1.6em; margin: 0 0 1em; }
+.pr-article li { margin: 0.2em 0; }
+.pr-article li > p { margin-bottom: 0.4em; }
+
+ul.mini-toc {
+  list-style: none; padding: 0.7rem 1.1rem; margin: 1.4rem 0 1.8rem;
+  border-left: 2px solid var(--pr-rule); columns: 2 16rem; column-gap: 2rem;
+  font-size: 0.95rem;
+}
+ul.mini-toc li { margin: 0.15em 0; break-inside: avoid; }
+
+.pr-article dl { margin: 0 0 1.2em; }
+.pr-article dt { font-weight: 700; margin-top: 0.9em; }
+.pr-article dt code { font-weight: 400; }
+.pr-article dd { margin: 0.25em 0 0 1.6em; }
+.pr-article dd > p:last-child { margin-bottom: 0.3em; }
+
+/* Code, keys, and literal text.  Porticus Mono stands tall, its x-height
+   0.55 of its em against Libertinus Sans's 0.46, and is set at four
+   fifths of the text so that the two stand alike. */
+
+code, samp, kbd, pre, var { font-family: var(--pr-mono); font-size: 0.8em; }
+code, samp, kbd, pre, var { font-variant-ligatures: none; }
+kbd, kbd.kbd {
+  font-style: normal; font-size: 0.76em; white-space: nowrap;
+  padding: 0.05em 0.36em 0.08em; border: 1px solid var(--pr-rule);
+  border-bottom-width: 2px; border-radius: 4px; background: var(--pr-bg-raised);
+}
+.pr-article a code, .pr-article a samp { color: inherit; }
+.pr-article code, .pr-article samp {
+  padding: 0.06em 0.28em; border-radius: 3px; background: var(--pr-code-bg);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.pr-article pre code, .pr-article pre samp { padding: 0; border-radius: 0; background: none; }
+
+div.example { margin: 0 0 1.2em; position: relative; }
+pre.example-preformatted, pre.lisp-preformatted, pre.verbatim, pre.display-preformatted {
+  margin: 0; padding: 0.85rem 1.1rem; overflow-x: auto;
+  background: var(--pr-code-bg); border-left: 3px solid var(--pr-rule);
+  border-radius: 0 4px 4px 0; line-height: 1.45; font-size: 0.77rem; tab-size: 8;
+}
+pre.lisp-preformatted { border-left-color: var(--pr-link); }
+
+/* Emacs Lisp, as Emacs fontifies it, in a restrained palette. */
+.pr-c { color: var(--pr-fg-muted); font-style: italic; }
+.pr-s { color: color-mix(in srgb, var(--pr-link) 72%, var(--pr-fg)); }
+.pr-k { font-weight: 700; }
+.pr-b, .pr-n { color: var(--pr-link); }
+.pr-f, .pr-v, .pr-t { font-weight: 700; }
+.pr-w { color: #9b2c2c; font-weight: 700; }
+
+.pr-copy {
+  position: absolute; top: 0.45rem; right: 0.45rem; padding: 0.1rem 0.5rem;
+  font: 0.75rem var(--pr-sans); color: var(--pr-fg-muted); cursor: pointer;
+  background: var(--pr-bg-raised); border: 1px solid var(--pr-rule); border-radius: 4px;
+  opacity: 0; transition: opacity 0.15s;
+}
+div.example:hover .pr-copy, .pr-copy:focus { opacity: 1; }
+
+/* Tables: rules above and below, and under the head, as in print. */
+
+.pr-table { overflow-x: auto; margin: 0.4rem 0 1.4rem; }
+table.multitable { border-collapse: collapse; width: 100%; font-size: 0.95rem;
+  border-top: 1.5px solid var(--pr-rule-strong); border-bottom: 1.5px solid var(--pr-rule-strong); }
+table.multitable th { text-align: left; font-weight: 700; padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid var(--pr-rule-strong); white-space: nowrap; }
+table.multitable td { padding: 0.32rem 0.8rem; vertical-align: top;
+  border-top: 1px solid color-mix(in srgb, var(--pr-rule) 55%, transparent); }
+table.multitable tbody tr:first-child td { border-top: 0; }
+table.multitable th:first-child, table.multitable td:first-child { padding-left: 0.2rem; }
+table.multitable td:first-child code { white-space: nowrap; }
+
+/* Figures */
+
+div.float { margin: 1.8rem 0 2rem; text-align: center; }
+div.float img, .pr-article img.image {
+  max-width: 100%; height: auto; border: 1px solid var(--pr-rule); border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+div.caption, div.float-caption { max-width: 38rem; margin: 0.7rem auto 0;
+  font-size: 0.92rem; color: var(--pr-fg-muted); text-align: left; }
+div.caption p { margin: 0; }
+div.caption strong { color: var(--pr-fg); font-weight: 400; font-variant: small-caps;
+  letter-spacing: 0.03em; }
+
+/* A table set as a float: its cells keep their own alignment, and its
+   caption follows it as that of a figure does. */
+div.float .pr-table { margin: 0; text-align: left; }
+div.float .pr-table + div.caption { margin-top: 0.6rem; }
+
+/* The marks beside keys, raised without opening the line. */
+sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
+
+blockquote { margin: 1.2em 0; padding: 0.1em 1.2em; border-left: 2px solid var(--pr-rule);
+  color: var(--pr-fg-muted); }
+
+/* The indexes */
+
+div.printindex table { border-collapse: collapse; width: 100%; }
+table[class$="-letters-header-printindex"], table[class$="-letters-footer-printindex"] {
+  margin: 0.4rem 0 1.4rem; font-size: 0.95rem; }
+table[class$="-letters-header-printindex"] th, table[class$="-letters-footer-printindex"] th {
+  display: none; }
+table[class$="-letters-header-printindex"] br, table[class$="-letters-footer-printindex"] br {
+  display: none; }
+a.summary-letter-printindex { display: inline-block; min-width: 1.9em; margin: 0.12rem 0;
+  padding: 0.05rem 0.3rem; text-align: center; border: 1px solid var(--pr-rule);
+  border-radius: 4px; text-decoration: none !important; font-family: var(--pr-serif); }
+a.summary-letter-printindex b { font-weight: 400; }
+a.summary-letter-printindex:hover { border-color: var(--pr-link); }
+table[class$="-entries-printindex"] th[id] { padding: 1.4rem 0 0.35rem; text-align: left;
+  font-family: var(--pr-serif); font-weight: 400; font-size: 1.55rem; color: var(--pr-fg); }
+th.entries-header-printindex, th.sections-header-printindex { font-weight: 400;
+  font-variant: small-caps; letter-spacing: 0.06em; color: var(--pr-fg-muted);
+  font-size: 0.9rem; padding-bottom: 0.3rem; }
+td.printindex-index-entry { padding: 0.12rem 1rem 0.12rem 0; }
+td.printindex-index-entry a { text-decoration: none; }
+td.printindex-index-entry a:hover { text-decoration: underline; }
+td.printindex-index-section { padding: 0.12rem 0 0.12rem 1em; font-size: 0.9em; }
+td.printindex-index-section a { color: var(--pr-fg-muted); text-decoration: none; }
+td.printindex-index-section a:hover { color: var(--pr-link); }
+div.printindex hr { display: none; }
+
+/* The first page */
+
+.pr-hero { margin: 0.5rem 0 2.2rem; text-align: center; }
+.pr-hero img { width: auto; height: auto; max-width: min(25rem, 100%); max-height: 18rem; }
+.pr-page-top .pr-article h1.top { text-align: center; font-size: 2.3rem; margin-bottom: 0.4rem; }
+.pr-lede { text-align: center; font-family: var(--pr-serif); font-style: italic;
+  font-size: 1.25rem; color: var(--pr-fg-muted); margin: 0 0 0.4rem !important; }
+.pr-meta { text-align: center; font-size: 0.95rem; color: var(--pr-fg-muted); margin-bottom: 2.6rem !important; }
+
+.pr-page-top h2.contents-heading { font-size: 1.15rem; font-variant: small-caps;
+  letter-spacing: 0.12em; text-transform: lowercase; color: var(--pr-fg-muted);
+  border-bottom: 1px solid var(--pr-rule); padding-bottom: 0.4rem; margin-top: 0; }
+.pr-page-top div.contents ul { list-style: none; padding: 0; margin: 0; }
+.pr-page-top div.contents > ul > li { margin: 0; padding: 0.55rem 0 0.6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--pr-rule) 60%, transparent); }
+.pr-page-top div.contents > ul > li > a { font-family: var(--pr-serif); font-size: 1.2rem;
+  color: var(--pr-fg); text-decoration: none; }
+.pr-page-top div.contents > ul > li > a:hover { color: var(--pr-link); }
+.pr-page-top div.contents > ul > li > ul { margin-top: 0.15rem; font-size: 0.9rem; line-height: 1.5; }
+.pr-page-top div.contents > ul > li > ul > li { display: inline; margin: 0; }
+.pr-page-top div.contents > ul > li > ul > li:not(:last-child)::after {
+  content: " \00b7  "; color: var(--pr-fg-muted); }
+.pr-page-top div.contents > ul > li > ul > li > a { color: var(--pr-fg-muted); text-decoration: none; }
+.pr-page-top div.contents > ul > li > ul > li > a:hover { color: var(--pr-link); }
+.pr-page-top div.contents li ul ul { display: none; }
+
+.pr-copying { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--pr-rule);
+  font-size: 0.85rem; color: var(--pr-fg-muted); }
+.pr-copying p { margin: 0 0 0.6em; }
+
+/* The pager and the footer */
+
+.pr-pager { max-width: var(--pr-measure); display: flex; gap: 1rem; justify-content: space-between;
+  margin: 3.5rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--pr-rule); }
+.pr-pager > * { flex: 1 1 0; }
+.pr-pager a { display: block; padding: 0.7rem 1rem; text-decoration: none; color: var(--pr-fg);
+  border: 1px solid var(--pr-rule); border-radius: 5px; background: var(--pr-bg-raised); }
+.pr-pager a:hover { border-color: var(--pr-link); }
+.pr-pager-next { text-align: right; }
+.pr-pager-dir { display: block; font-size: 0.78rem; font-variant: small-caps; letter-spacing: 0.1em;
+  text-transform: lowercase; color: var(--pr-fg-muted); }
+.pr-pager-previous .pr-pager-dir::before { content: "\2039\00a0"; }
+.pr-pager-next .pr-pager-dir::after { content: "\00a0\203a"; }
+.pr-pager-title { font-family: var(--pr-serif); font-size: 1.12rem; color: var(--pr-link); }
+.pr-pager .pr-num { color: var(--pr-fg-muted); margin-right: 0.35em; }
+
+.pr-footer { max-width: var(--pr-measure); margin: 2.5rem 0 0; padding: 1rem 0 0.5rem;
+  text-align: center; font-size: 0.82rem; color: var(--pr-fg-muted); }
+.pr-footer p { margin: 0.2rem 0; }
+.pr-footer a { color: var(--pr-link); text-decoration: none; }
+.pr-footer a:hover { text-decoration: underline; }
+.pr-colophon { width: 11rem; max-width: 60%; height: auto; margin: 0 auto 0.8rem; display: block;
+  opacity: 0.85; }
+
+/* The sidebar: black marble */
+
+.pr-sidebar {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 20;
+  width: var(--pr-sidebar-width); overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.6rem 0 2rem calc(var(--pr-flutes-width) + var(--pr-flutes-gap));
+  background-color: var(--pr-side-bg);
+  background-image: var(--pr-flutes),
+    linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13));
+  background-size: var(--pr-flutes-width) 100%, 1px 100%;
+  background-position: 0 0, var(--pr-flutes-width) 0;
+  background-repeat: no-repeat;
+  color: var(--pr-side-fg); font-size: 0.93rem; line-height: 1.4;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.18) transparent;
+}
+.pr-sidebar a { color: inherit; text-decoration: none; }
+
+.pr-brand { padding: 0 1.4rem 1.3rem; text-align: center; }
+.pr-brand-link { display: block; }
+.pr-brand-mark { display: block; width: 4.2rem; height: auto; margin: 0 auto 0.45rem; }
+.pr-brand-name { display: block; font-family: var(--pr-title); font-style: italic; font-weight: 500;
+  font-size: 2.15rem; line-height: 1.05; color: #f1eee7; }
+.pr-brand-sub { margin: 0.45rem 0 0; font-family: var(--pr-serif); font-size: 0.72rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--pr-side-muted); }
+
+.pr-search { position: relative; padding: 0 1.1rem 1.1rem; border-bottom: 1px solid var(--pr-side-rule); }
+.pr-search-input {
+  width: 100%; padding: 0.42rem 0.7rem; font: 0.9rem var(--pr-sans); color: var(--pr-side-fg);
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 4px; outline: none;
+}
+.pr-search-input::placeholder { color: var(--pr-side-muted); }
+.pr-search-input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.7); cursor: pointer; }
+.pr-search-input:focus { border-color: var(--pr-side-link); background: rgba(255, 255, 255, 0.09); }
+.pr-search-results { list-style: none; margin: 0.4rem 0 0; padding: 0; max-height: 60vh; overflow-y: auto; }
+.pr-search-results:empty { display: none; }
+.pr-search-results li { margin: 0; }
+.pr-search-results a { display: block; padding: 0.32rem 0.55rem; border-radius: 3px; }
+.pr-search-results a:hover, .pr-search-results li.pr-active a { background: rgba(255, 255, 255, 0.08); }
+.pr-search-results li.pr-active a { box-shadow: inset 2px 0 0 var(--pr-side-link); }
+.pr-result-term { display: block; color: #f1eee7; }
+.pr-result-context { display: block; font-size: 0.78rem; color: var(--pr-side-muted); }
+.pr-result-kind { font-variant: small-caps; letter-spacing: 0.05em; text-transform: lowercase;
+  color: var(--pr-side-link); margin-right: 0.4em; }
+.pr-search-none { padding: 0.32rem 0.55rem; font-size: 0.85rem; color: var(--pr-side-muted); }
+
+.pr-toc { list-style: none; margin: 0; padding: 0.7rem 0 0; }
+.pr-toc > li > a {
+  display: flex; gap: 0.55rem; padding: 0.34rem 1.4rem 0.34rem 1.25rem;
+  border-left: 3px solid transparent; color: var(--pr-side-fg);
+}
+.pr-toc > li > a:hover { background: var(--pr-side-hover); color: #fff; }
+.pr-toc > li.pr-current > a { border-left-color: var(--pr-side-link); color: #fff;
+  background: rgba(255, 255, 255, 0.06); }
+.pr-toc .pr-num { flex: 0 0 1.55rem; color: var(--pr-side-muted); font-variant-numeric: tabular-nums; }
+.pr-toc .pr-title { flex: 1 1 auto; }
+.pr-toc code { font-family: var(--pr-mono); font-size: 0.8em; }
+.pr-toc-sections { list-style: none; margin: 0.15rem 0 0.4rem; padding: 0; font-size: 0.86rem; }
+.pr-toc-sections a {
+  display: flex; gap: 0.5rem; padding: 0.22rem 1.2rem 0.22rem 3.05rem;
+  color: var(--pr-side-muted); border-left: 3px solid transparent;
+}
+.pr-toc-sections a:hover { color: #fff; background: var(--pr-side-hover); }
+.pr-toc-sections li.pr-active > a { color: #fff; border-left-color: color-mix(in srgb, var(--pr-side-link) 55%, transparent); }
+.pr-toc-sections .pr-num { flex: 0 0 2.1rem; }
+.pr-toc-caption { margin: 1.3rem 1.4rem 0; padding-top: 0.9rem; border-top: 1px solid var(--pr-side-rule);
+  font-family: var(--pr-serif); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--pr-side-muted); }
+.pr-toc-caption + .pr-toc { padding-top: 0.4rem; }
+.pr-sidebar-links { margin: 1.3rem 1.4rem 0; padding-top: 0.9rem; border-top: 1px solid var(--pr-side-rule);
+  font-size: 0.82rem; line-height: 1.7; }
+.pr-sidebar-links a { color: var(--pr-side-link); }
+.pr-keys { margin: 0.9rem 1.4rem 0; font-size: 0.76rem; color: var(--pr-side-muted); line-height: 1.8; }
+.pr-keys kbd { color: var(--pr-side-fg); background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16); font-size: 0.72rem; }
+.pr-sidebar-links a:hover { text-decoration: underline; }
+
+/* The bar of narrow screens, and its menu */
+
+.pr-nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.pr-topbar { display: none; }
+
+@media (max-width: 62rem) {
+  .pr-topbar {
+    display: flex; align-items: center; gap: 0.9rem; position: sticky; top: 0; z-index: 25;
+    height: 3.2rem; padding: 0 1rem; background-color: var(--pr-side-bg);
+    color: var(--pr-side-fg);
+  }
+  .pr-topbar-name { font-family: var(--pr-title); font-style: italic; font-weight: 500;
+    font-size: 1.6rem; color: #f1eee7; text-decoration: none; }
+  .pr-menu { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+    font-size: 0.85rem; color: var(--pr-side-muted); }
+  .pr-menu > span:first-child, .pr-menu > span:first-child::before, .pr-menu > span:first-child::after {
+    display: block; width: 1.2rem; height: 2px; background: var(--pr-side-fg); position: relative; content: ""; }
+  .pr-menu > span:first-child::before { position: absolute; top: -6px; }
+  .pr-menu > span:first-child::after { position: absolute; top: 6px; }
+  .pr-sidebar { transform: translateX(-100%); transition: transform 0.2s ease;
+    top: 3.2rem; box-shadow: none; }
+  .pr-nav-toggle:checked ~ .pr-sidebar { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.35); }
+  .pr-main { margin-left: 0; padding-top: 2rem; }
+  html { scroll-padding-top: 4.2rem; }
+}
+
+@media (max-width: 36rem) {
+  body.pr-page { font-size: 1.05rem; }
+  .pr-article h1 { font-size: 2.1rem; }
+  .pr-article h2 { font-size: 1.85rem; }
+  .pr-article h3 { font-size: 1.45rem; }
+  .pr-pager { flex-direction: column; }
+  .pr-pager-next { text-align: left; }
+}
+
+/* Paper */
+
+@media print {
+  .pr-sidebar, .pr-topbar, .pr-pager, .pr-copy, .pr-skip, a.copiable-link { display: none !important; }
+  .pr-main { margin: 0; padding: 0; }
+  body.pr-page { background: #fff; color: #000; font-size: 11pt; }
+  .pr-article { max-width: none; }
+  .pr-article a { color: inherit; text-decoration: none; }
+  pre.example-preformatted, pre.lisp-preformatted { white-space: pre-wrap; }
+}

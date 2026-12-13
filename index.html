@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Top (Tabularium User Manual)</title>
+
+<meta name="description" content="Top (Tabularium User Manual)">
+<meta name="keywords" content="Top (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="#Top" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="Introduction.html#Introduction" rel="next" title="Introduction">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+span:hover a.copiable-link {visibility: visible}
+ul.toc-numbered-mark {list-style: none}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Top (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-top">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+
+
+
+
+
+<div class="top-level-extent" id="Top">
+<div class="pr-hero"><img src="img/logo/tabularium-hero.svg" alt="tabularium"></div>
+<h1 class="top" id="Tabularium-User-Manual"><span>Tabularium User Manual<a class="copiable-link" href="#Tabularium-User-Manual"> &para;</a></span></h1>
+<p class="pr-lede">Structured data management in Emacs with SQL</p>
+<p class="pr-meta">Version 0.8.0 · <a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a></p>
+
+
+
+<div class="region-contents" id="SEC_Contents">
+<h2 class="contents-heading">Contents</h2>
+
+<div class="contents">
+
+<ul class="toc-numbered-mark">
+  <li><a id="toc-Introduction" href="Introduction.html#Introduction">1 Introduction</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Purpose-and-Scope" href="Introduction.html#Purpose-and-Scope">1.1 Purpose and Scope</a></li>
+    <li><a id="toc-Design-Principles" href="Introduction.html#Design-Principles">1.2 Design Principles</a></li>
+    <li><a id="toc-Terminology-and-Notation" href="Introduction.html#Terminology-and-Notation">1.3 Terminology and Notation</a></li>
+    <li><a id="toc-Manual-Structure" href="Introduction.html#Manual-Structure">1.4 Manual Structure</a></li>
+  </ul></li>
+  <li><a id="toc-Installation" href="Installation.html#Installation">2 Installation</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Prerequisites" href="Installation.html#Prerequisites">2.1 Prerequisites</a></li>
+    <li><a id="toc-Installation-with-package_002dvc" href="Installation.html#Installation-with-package_002dvc">2.2 Installation with <code class="code">package-vc</code></a></li>
+    <li><a id="toc-Installation-with-a-Package-Manager" href="Installation.html#Installation-with-a-Package-Manager">2.3 Installation with a Package Manager</a></li>
+    <li><a id="toc-Installation-from-a-Source-Checkout" href="Installation.html#Installation-from-a-Source-Checkout">2.4 Installation from a Source Checkout</a></li>
+    <li><a id="toc-Modules-and-Optional-Modules" href="Installation.html#Modules-and-Optional-Modules">2.5 Modules and Optional Modules</a></li>
+    <li><a id="toc-Example-Databases" href="Installation.html#Example-Databases">2.6 Example Databases</a></li>
+    <li><a id="toc-Reading-This-Manual-in-Emacs" href="Installation.html#Reading-This-Manual-in-Emacs">2.7 Reading This Manual in Emacs</a></li>
+  </ul></li>
+  <li><a id="toc-Tutorial" href="Tutorial.html#Tutorial">3 Tutorial</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Following-the-Examples" href="Tutorial.html#Following-the-Examples">3.1 Following the Examples</a></li>
+    <li><a id="toc-Entering-Rows" href="Tutorial.html#Entering-Rows">3.2 Entering Rows</a></li>
+    <li><a id="toc-Viewing-and-Sorting" href="Tutorial.html#Viewing-and-Sorting">3.3 Viewing and Sorting</a></li>
+    <li><a id="toc-Narrowing-the-View" href="Tutorial.html#Narrowing-the-View">3.4 Narrowing the View</a></li>
+    <li><a id="toc-Highlighting-and-Totals" href="Tutorial.html#Highlighting-and-Totals">3.5 Highlighting and Totals</a></li>
+    <li><a id="toc-A-Computed-Column" href="Tutorial.html#A-Computed-Column">3.6 A Computed Column</a></li>
+    <li><a id="toc-Exporting-the-Results" href="Tutorial.html#Exporting-the-Results">3.7 Exporting the Results</a></li>
+    <li><a id="toc-Creating-a-New-Database" href="Tutorial.html#Creating-a-New-Database">3.8 Creating a New Database</a></li>
+  </ul></li>
+  <li><a id="toc-Fundamental-Concepts" href="Fundamental-Concepts.html#Fundamental-Concepts">4 Fundamental Concepts</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Databases-and-the-Registry" href="Fundamental-Concepts.html#Databases-and-the-Registry">4.1 Databases and the Registry</a></li>
+    <li><a id="toc-Schemata-and-Schema-Files" href="Fundamental-Concepts.html#Schemata-and-Schema-Files">4.2 Schemata and Schema Files</a></li>
+    <li><a id="toc-Table-Structure" href="Fundamental-Concepts.html#Table-Structure">4.3 Table Structure</a></li>
+    <li><a id="toc-Keys-and-Row-Identifiers" href="Fundamental-Concepts.html#Keys-and-Row-Identifiers">4.4 Keys and Row Identifiers</a></li>
+    <li><a id="toc-Labels-and-Internal-Names" href="Fundamental-Concepts.html#Labels-and-Internal-Names">4.5 Labels and Internal Names</a></li>
+    <li><a id="toc-Foreign-Keys-Between-Tables" href="Fundamental-Concepts.html#Foreign-Keys-Between-Tables">4.6 Foreign Keys Between Tables</a></li>
+    <li><a id="toc-Read_002dOnly-Tables" href="Fundamental-Concepts.html#Read_002dOnly-Tables">4.7 Read-Only Tables</a></li>
+    <li><a id="toc-Prompt-Conventions" href="Fundamental-Concepts.html#Prompt-Conventions">4.8 Prompt Conventions</a></li>
+  </ul></li>
+  <li><a id="toc-The-Registry" href="The-Registry.html#The-Registry">5 The Registry</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Registry-Buffer" href="The-Registry.html#Registry-Buffer">5.1 Registry Buffer</a></li>
+    <li><a id="toc-Opening-and-Closing-Databases" href="The-Registry.html#Opening-and-Closing-Databases">5.2 Opening and Closing Databases</a></li>
+    <li><a id="toc-Registering-an-Existing-Database" href="The-Registry.html#Registering-an-Existing-Database">5.3 Registering an Existing Database</a></li>
+    <li><a id="toc-Database-Maintenance" href="The-Registry.html#Database-Maintenance">5.4 Database Maintenance</a></li>
+    <li><a id="toc-Marks-in-the-Registry" href="The-Registry.html#Marks-in-the-Registry">5.5 Marks in the Registry</a></li>
+    <li><a id="toc-Registry-File" href="The-Registry.html#Registry-File">5.6 Registry File</a></li>
+  </ul></li>
+  <li><a id="toc-Creating-Databases-and-Tables" href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables">6 Creating Databases and Tables</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Creation-Wizard" href="Creating-Databases-and-Tables.html#Creation-Wizard">6.1 Creation Wizard</a></li>
+    <li><a id="toc-Creation-from-a-Shorthand-Specification" href="Creating-Databases-and-Tables.html#Creation-from-a-Shorthand-Specification">6.2 Creation from a Shorthand Specification</a></li>
+    <li><a id="toc-Creation-from-a-Header-Row" href="Creating-Databases-and-Tables.html#Creation-from-a-Header-Row">6.3 Creation from a Header Row</a></li>
+    <li><a id="toc-Creation-from-an-Existing-Schema-File" href="Creating-Databases-and-Tables.html#Creation-from-an-Existing-Schema-File">6.4 Creation from an Existing Schema File</a></li>
+    <li><a id="toc-Writing-a-Schema-by-Hand" href="Creating-Databases-and-Tables.html#Writing-a-Schema-by-Hand">6.5 Writing a Schema by Hand</a></li>
+    <li><a id="toc-Creating-Tables-in-a-Database" href="Creating-Databases-and-Tables.html#Creating-Tables-in-a-Database">6.6 Creating Tables in a Database</a></li>
+    <li><a id="toc-Relabeling-and-Deleting-Tables" href="Creating-Databases-and-Tables.html#Relabeling-and-Deleting-Tables">6.7 Relabeling and Deleting Tables</a></li>
+  </ul></li>
+  <li><a id="toc-The-Table-View" href="The-Table-View.html#The-Table-View">7 The Table View</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-View-Layout" href="The-Table-View.html#View-Layout">7.1 View Layout</a></li>
+    <li><a id="toc-Navigation" href="The-Table-View.html#Navigation">7.2 Navigation</a></li>
+    <li><a id="toc-Paging-Through-Rows" href="The-Table-View.html#Paging-Through-Rows">7.3 Paging Through Rows</a></li>
+    <li><a id="toc-Rows-in-Detail" href="The-Table-View.html#Rows-in-Detail">7.4 Rows in Detail</a></li>
+    <li><a id="toc-Marking-Rows" href="The-Table-View.html#Marking-Rows">7.5 Marking Rows</a></li>
+    <li><a id="toc-Frozen-Rows" href="The-Table-View.html#Frozen-Rows">7.6 Frozen Rows</a></li>
+    <li><a id="toc-Display-Settings" href="The-Table-View.html#Display-Settings">7.7 Display Settings</a></li>
+    <li><a id="toc-Switching-Between-Tables" href="The-Table-View.html#Switching-Between-Tables">7.8 Switching Between Tables</a></li>
+  </ul></li>
+  <li><a id="toc-Rows" href="Rows.html#Rows">8 Rows</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Methods-of-Entry" href="Rows.html#Methods-of-Entry">8.1 Methods of Entry</a></li>
+    <li><a id="toc-The-Form-Buffer" href="Rows.html#The-Form-Buffer">8.2 The Form Buffer</a></li>
+    <li><a id="toc-Prompted-and-Quick-Entry" href="Rows.html#Prompted-and-Quick-Entry">8.3 Prompted and Quick Entry</a></li>
+    <li><a id="toc-Editing-Long-Text" href="Rows.html#Editing-Long-Text">8.4 Editing Long Text</a></li>
+    <li><a id="toc-Row-Operations-in-the-View" href="Rows.html#Row-Operations-in-the-View">8.5 Row Operations in the View</a></li>
+  </ul></li>
+  <li><a id="toc-Columns" href="Columns.html#Columns">9 Columns</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Column-Visibility" href="Columns.html#Column-Visibility">9.1 Column Visibility</a></li>
+    <li><a id="toc-Rearranging-Columns" href="Columns.html#Rearranging-Columns">9.2 Rearranging Columns</a></li>
+    <li><a id="toc-Adding-and-Inserting-Columns" href="Columns.html#Adding-and-Inserting-Columns">9.3 Adding and Inserting Columns</a></li>
+    <li><a id="toc-Editing-Column-Definitions" href="Columns.html#Editing-Column-Definitions">9.4 Editing Column Definitions</a></li>
+    <li><a id="toc-Copying-Columns" href="Columns.html#Copying-Columns">9.5 Copying Columns</a></li>
+    <li><a id="toc-Deleting-Columns" href="Columns.html#Deleting-Columns">9.6 Deleting Columns</a></li>
+  </ul></li>
+  <li><a id="toc-Undo-and-the-Kill-Ring" href="Undo-and-the-Kill-Ring.html#Undo-and-the-Kill-Ring">10 Undo and the Kill Ring</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Undo-and-Redo" href="Undo-and-the-Kill-Ring.html#Undo-and-Redo">10.1 Undo and Redo</a></li>
+    <li><a id="toc-Kill-Ring" href="Undo-and-the-Kill-Ring.html#Kill-Ring">10.2 Kill Ring</a></li>
+  </ul></li>
+  <li><a id="toc-Filling-and-Replacing" href="Filling-and-Replacing.html#Filling-and-Replacing">11 Filling and Replacing</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Filling-Values" href="Filling-and-Replacing.html#Filling-Values">11.1 Filling Values</a></li>
+    <li><a id="toc-Replacing-Values" href="Filling-and-Replacing.html#Replacing-Values">11.2 Replacing Values</a></li>
+  </ul></li>
+  <li><a id="toc-Sorting-and-Filtering" href="Sorting-and-Filtering.html#Sorting-and-Filtering">12 Sorting and Filtering</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Sort-Rules" href="Sorting-and-Filtering.html#Sort-Rules">12.1 Sort Rules</a></li>
+    <li><a id="toc-Default-Order" href="Sorting-and-Filtering.html#Default-Order">12.2 Default Order</a></li>
+    <li><a id="toc-Hand-Order" href="Sorting-and-Filtering.html#Hand-Order">12.3 Hand Order</a></li>
+    <li><a id="toc-Filter-Rules" href="Sorting-and-Filtering.html#Filter-Rules">12.4 Filter Rules</a></li>
+    <li><a id="toc-Row_002fColumn-Rule-Notation" href="Sorting-and-Filtering.html#Row_002fColumn-Rule-Notation">12.5 Row/Column Rule Notation</a></li>
+  </ul></li>
+  <li><a id="toc-Highlighting" href="Highlighting.html#Highlighting">13 Highlighting</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Highlight-Rules" href="Highlighting.html#Highlight-Rules">13.1 Highlight Rules</a></li>
+    <li><a id="toc-Faces-and-Stacking" href="Highlighting.html#Faces-and-Stacking">13.2 Faces and Stacking</a></li>
+    <li><a id="toc-Managing-Highlight-Rules" href="Highlighting.html#Managing-Highlight-Rules">13.3 Managing Highlight Rules</a></li>
+    <li><a id="toc-Saving-Highlight-Rules" href="Highlighting.html#Saving-Highlight-Rules">13.4 Saving Highlight Rules</a></li>
+    <li><a id="toc-Declared-Highlighting" href="Highlighting.html#Declared-Highlighting">13.5 Declared Highlighting</a></li>
+  </ul></li>
+  <li><a id="toc-Rule-Lists" href="Rule-Lists.html#Rule-Lists">14 Rule Lists</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Rule-List-Buffers" href="Rule-Lists.html#Rule-List-Buffers">14.1 Rule List Buffers</a></li>
+    <li><a id="toc-Commands-of-the-Rule-Lists" href="Rule-Lists.html#Commands-of-the-Rule-Lists">14.2 Commands of the Rule Lists</a></li>
+  </ul></li>
+  <li><a id="toc-Saved-Views" href="Saved-Views.html#Saved-Views">15 Saved Views</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Saved-Views-in-Use" href="Saved-Views.html#Saved-Views-in-Use">15.1 Saved Views in Use</a></li>
+    <li><a id="toc-Declared-Views" href="Saved-Views.html#Declared-Views">15.2 Declared Views</a></li>
+  </ul></li>
+  <li><a id="toc-Counting-and-Aggregation" href="Counting-and-Aggregation.html#Counting-and-Aggregation">16 Counting and Aggregation</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Counting-Rows" href="Counting-and-Aggregation.html#Counting-Rows">16.1 Counting Rows</a></li>
+    <li><a id="toc-Aggregating-a-Column" href="Counting-and-Aggregation.html#Aggregating-a-Column">16.2 Aggregating a Column</a></li>
+    <li><a id="toc-Column-Summaries" href="Counting-and-Aggregation.html#Column-Summaries">16.3 Column Summaries</a></li>
+  </ul></li>
+  <li><a id="toc-Computed-Columns" href="Computed-Columns.html#Computed-Columns">17 Computed Columns</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Formulae" href="Computed-Columns.html#Formulae">17.1 Formulae</a></li>
+    <li><a id="toc-Evaluation-in-SQL-and-in-Emacs-Lisp" href="Computed-Columns.html#Evaluation-in-SQL-and-in-Emacs-Lisp">17.2 Evaluation in SQL and in Emacs Lisp</a></li>
+    <li><a id="toc-Filters-on-Computed-Columns" href="Computed-Columns.html#Filters-on-Computed-Columns">17.3 Filters on Computed Columns</a></li>
+    <li><a id="toc-Operators" href="Computed-Columns.html#Operators">17.4 Operators</a></li>
+    <li><a id="toc-Durations-and-Date-Arithmetic" href="Computed-Columns.html#Durations-and-Date-Arithmetic">17.5 Durations and Date Arithmetic</a></li>
+    <li><a id="toc-Formulae-Across-Foreign-Keys" href="Computed-Columns.html#Formulae-Across-Foreign-Keys">17.6 Formulae Across Foreign Keys</a></li>
+    <li><a id="toc-Group-Numbering" href="Computed-Columns.html#Group-Numbering">17.7 Group Numbering</a></li>
+    <li><a id="toc-Helper-Functions" href="Computed-Columns.html#Helper-Functions">17.8 Helper Functions</a></li>
+  </ul></li>
+  <li><a id="toc-Parent-and-Child-Tables" href="Parent-and-Child-Tables.html#Parent-and-Child-Tables">18 Parent and Child Tables</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Declaring-a-Foreign-Key" href="Parent-and-Child-Tables.html#Declaring-a-Foreign-Key">18.1 Declaring a Foreign Key</a></li>
+    <li><a id="toc-Referential-Actions" href="Parent-and-Child-Tables.html#Referential-Actions">18.2 Referential Actions</a></li>
+    <li><a id="toc-Composite-Foreign-Keys" href="Parent-and-Child-Tables.html#Composite-Foreign-Keys">18.3 Composite Foreign Keys</a></li>
+    <li><a id="toc-Scoped-Foreign-Keys" href="Parent-and-Child-Tables.html#Scoped-Foreign-Keys">18.4 Scoped Foreign Keys</a></li>
+    <li><a id="toc-Navigating-Between-Parents-and-Children" href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children">18.5 Navigating Between Parents and Children</a></li>
+    <li><a id="toc-Integrity" href="Parent-and-Child-Tables.html#Integrity">18.6 Integrity</a></li>
+  </ul></li>
+  <li><a id="toc-Joins" href="Joins.html#Joins">19 Joins</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Building-a-Join" href="Joins.html#Building-a-Join">19.1 Building a Join</a></li>
+    <li><a id="toc-Join-Specification" href="Joins.html#Join-Specification">19.2 Join Specification</a></li>
+  </ul></li>
+  <li><a id="toc-Pivots" href="Pivots.html#Pivots">20 Pivots</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Building-a-Pivot" href="Pivots.html#Building-a-Pivot">20.1 Building a Pivot</a></li>
+    <li><a id="toc-Pivot-Specification" href="Pivots.html#Pivot-Specification">20.2 Pivot Specification</a></li>
+    <li><a id="toc-Measures" href="Pivots.html#Measures">20.3 Measures</a></li>
+    <li><a id="toc-Periods-and-Bins" href="Pivots.html#Periods-and-Bins">20.4 Periods and Bins</a></li>
+    <li><a id="toc-Headings-and-Labels" href="Pivots.html#Headings-and-Labels">20.5 Headings and Labels</a></li>
+    <li><a id="toc-Join-and-Pivot-Properties" href="Pivots.html#Join-and-Pivot-Properties">20.6 Join and Pivot Properties</a></li>
+  </ul></li>
+  <li><a id="toc-Import-and-Export" href="Import-and-Export.html#Import-and-Export">21 Import and Export</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Importing-CSV_002fTSV-Files" href="Import-and-Export.html#Importing-CSV_002fTSV-Files">21.1 Importing CSV/TSV Files</a></li>
+    <li><a id="toc-Importing-Org-Tables" href="Import-and-Export.html#Importing-Org-Tables">21.2 Importing Org Tables</a></li>
+    <li><a id="toc-Exporting-Data" href="Import-and-Export.html#Exporting-Data">21.3 Exporting Data</a></li>
+  </ul></li>
+  <li><a id="toc-Duplicating-Data" href="Duplicating-Data.html#Duplicating-Data">22 Duplicating Data</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Structural-Duplicates" href="Duplicating-Data.html#Structural-Duplicates">22.1 Structural Duplicates</a></li>
+    <li><a id="toc-Data_002dOnly-Duplicates" href="Duplicating-Data.html#Data_002dOnly-Duplicates">22.2 Data-Only Duplicates</a></li>
+    <li><a id="toc-Numbering-of-Duplicates" href="Duplicating-Data.html#Numbering-of-Duplicates">22.3 Numbering of Duplicates</a></li>
+  </ul></li>
+  <li><a id="toc-Schema-Files" href="Schema-Files.html#Schema-Files">23 Schema Files</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Schema-File-Anatomy" href="Schema-Files.html#Schema-File-Anatomy">23.1 Schema File Anatomy</a></li>
+    <li><a id="toc-Schema-Properties" href="Schema-Files.html#Schema-Properties">23.2 Schema Properties</a></li>
+    <li><a id="toc-Column-Types" href="Schema-Files.html#Column-Types">23.3 Column Types</a></li>
+    <li><a id="toc-Column-Properties" href="Schema-Files.html#Column-Properties">23.4 Column Properties</a></li>
+    <li><a id="toc-Default-Values" href="Schema-Files.html#Default-Values">23.5 Default Values</a></li>
+    <li><a id="toc-Validation" href="Schema-Files.html#Validation">23.6 Validation</a></li>
+    <li><a id="toc-Completion-Sources" href="Schema-Files.html#Completion-Sources">23.7 Completion Sources</a></li>
+    <li><a id="toc-Autofill" href="Schema-Files.html#Autofill">23.8 Autofill</a></li>
+    <li><a id="toc-Several-Tables-in-One-Database" href="Schema-Files.html#Several-Tables-in-One-Database">23.9 Several Tables in One Database</a></li>
+    <li><a id="toc-Indices" href="Schema-Files.html#Indices">23.10 Indices</a></li>
+    <li><a id="toc-Editing-and-Reloading-a-Schema" href="Schema-Files.html#Editing-and-Reloading-a-Schema">23.11 Editing and Reloading a Schema</a></li>
+    <li><a id="toc-Rebuilding-Tables" href="Schema-Files.html#Rebuilding-Tables">23.12 Rebuilding Tables</a></li>
+  </ul></li>
+  <li><a id="toc-Menus-and-Key-Bindings" href="Menus-and-Key-Bindings.html#Menus-and-Key-Bindings">24 Menus and Key Bindings</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Menus" href="Menus-and-Key-Bindings.html#Menus">24.1 Menus</a></li>
+    <li><a id="toc-Command-Map" href="Menus-and-Key-Bindings.html#Command-Map">24.2 Command Map</a></li>
+    <li><a id="toc-Rebinding-Keys" href="Menus-and-Key-Bindings.html#Rebinding-Keys">24.3 Rebinding Keys</a></li>
+    <li><a id="toc-Hint-Lines" href="Menus-and-Key-Bindings.html#Hint-Lines">24.4 Hint Lines</a></li>
+  </ul></li>
+  <li><a id="toc-Customization" href="Customization.html#Customization">25 Customization</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-General-Options" href="Customization.html#General-Options">25.1 General Options</a></li>
+    <li><a id="toc-Display-Options" href="Customization.html#Display-Options">25.2 Display Options</a></li>
+    <li><a id="toc-Entry-Options" href="Customization.html#Entry-Options">25.3 Entry Options</a></li>
+    <li><a id="toc-Database-Options" href="Customization.html#Database-Options">25.4 Database Options</a></li>
+    <li><a id="toc-Registry-Options" href="Customization.html#Registry-Options">25.5 Registry Options</a></li>
+    <li><a id="toc-Schema-Options" href="Customization.html#Schema-Options">25.6 Schema Options</a></li>
+    <li><a id="toc-Export-Options" href="Customization.html#Export-Options">25.7 Export Options</a></li>
+    <li><a id="toc-Undo-Options" href="Customization.html#Undo-Options">25.8 Undo Options</a></li>
+    <li><a id="toc-Menu-Options" href="Customization.html#Menu-Options">25.9 Menu Options</a></li>
+    <li><a id="toc-Mode-Line-Options" href="Customization.html#Mode-Line-Options">25.10 Mode Line Options</a></li>
+    <li><a id="toc-Faces-Palette-Options" href="Customization.html#Faces-Palette-Options">25.11 Faces Palette Options</a></li>
+    <li><a id="toc-Faces" href="Customization.html#Faces">25.12 Faces</a></li>
+    <li><a id="toc-Mode-Line" href="Customization.html#Mode-Line">25.13 Mode Line</a></li>
+  </ul></li>
+  <li><a id="toc-Backends-and-Synchronization" href="Backends-and-Synchronization.html#Backends-and-Synchronization">26 Backends and Synchronization</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-SQLite" href="Backends-and-Synchronization.html#SQLite">26.1 SQLite</a></li>
+    <li><a id="toc-PostgreSQL" href="Backends-and-Synchronization.html#PostgreSQL">26.2 PostgreSQL</a></li>
+    <li><a id="toc-Synchronizing-Between-Machines" href="Backends-and-Synchronization.html#Synchronizing-Between-Machines">26.3 Synchronizing Between Machines</a></li>
+  </ul></li>
+  <li><a id="toc-Troubleshooting" href="Troubleshooting.html#Troubleshooting">27 Troubleshooting</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Diagnostic-Commands" href="Troubleshooting.html#Diagnostic-Commands">27.1 Diagnostic Commands</a></li>
+    <li><a id="toc-Common-Problems" href="Troubleshooting.html#Common-Problems">27.2 Common Problems</a></li>
+  </ul></li>
+  <li><a id="toc-Extending-Tabularium" href="Extending-Tabularium.html#Extending-Tabularium">28 Extending Tabularium</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Interface-Stability" href="Extending-Tabularium.html#Interface-Stability">28.1 Interface Stability</a></li>
+    <li><a id="toc-Schemata" href="Extending-Tabularium.html#Schemata">28.2 Schemata</a></li>
+    <li><a id="toc-Schema-Files-and-the-Registry" href="Extending-Tabularium.html#Schema-Files-and-the-Registry">28.3 Schema Files and the Registry</a></li>
+    <li><a id="toc-Tables-and-Rows" href="Extending-Tabularium.html#Tables-and-Rows">28.4 Tables and Rows</a></li>
+    <li><a id="toc-Refusals" href="Extending-Tabularium.html#Refusals">28.5 Refusals</a></li>
+    <li><a id="toc-Foreign-Keys" href="Extending-Tabularium.html#Foreign-Keys">28.6 Foreign Keys</a></li>
+    <li><a id="toc-Hooks" href="Extending-Tabularium.html#Hooks">28.7 Hooks</a></li>
+    <li><a id="toc-Form-Values" href="Extending-Tabularium.html#Form-Values">28.8 Form Values</a></li>
+    <li><a id="toc-Form-Context" href="Extending-Tabularium.html#Form-Context">28.9 Form Context</a></li>
+    <li><a id="toc-Drawing-the-Form" href="Extending-Tabularium.html#Drawing-the-Form">28.10 Drawing the Form</a></li>
+    <li><a id="toc-Header-Functions" href="Extending-Tabularium.html#Header-Functions">28.11 Header Functions</a></li>
+    <li><a id="toc-Navigable-Lines" href="Extending-Tabularium.html#Navigable-Lines">28.12 Navigable Lines</a></li>
+    <li><a id="toc-Key-Hints" href="Extending-Tabularium.html#Key-Hints">28.13 Key Hints</a></li>
+    <li><a id="toc-Details-Buffers" href="Extending-Tabularium.html#Details-Buffers">28.14 Details Buffers</a></li>
+    <li><a id="toc-Views-and-Formulae" href="Extending-Tabularium.html#Views-and-Formulae">28.15 Views and Formulae</a></li>
+  </ul></li>
+  <li><a id="toc-Key-Binding-Reference" href="Key-Binding-Reference.html#Key-Binding-Reference">Appendix A Key Binding Reference</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Command-Map-Keys" href="Key-Binding-Reference.html#Command-Map-Keys">A.1 Command Map Keys</a></li>
+    <li><a id="toc-Registry-Buffer-Keys" href="Key-Binding-Reference.html#Registry-Buffer-Keys">A.2 Registry Buffer Keys</a></li>
+    <li><a id="toc-View-Buffer-Keys" href="Key-Binding-Reference.html#View-Buffer-Keys">A.3 View Buffer Keys</a></li>
+    <li><a id="toc-Form-Buffer-Keys" href="Key-Binding-Reference.html#Form-Buffer-Keys">A.4 Form Buffer Keys</a></li>
+    <li><a id="toc-Long-Text-Buffer-Keys" href="Key-Binding-Reference.html#Long-Text-Buffer-Keys">A.5 Long Text Buffer Keys</a></li>
+    <li><a id="toc-Kill-Ring-Buffer-Keys" href="Key-Binding-Reference.html#Kill-Ring-Buffer-Keys">A.6 Kill Ring Buffer Keys</a></li>
+    <li><a id="toc-Filter-Rule-List-Buffer-Keys" href="Key-Binding-Reference.html#Filter-Rule-List-Buffer-Keys">A.7 Filter Rule List Buffer Keys</a></li>
+    <li><a id="toc-Sort-Rule-List-Buffer-Keys" href="Key-Binding-Reference.html#Sort-Rule-List-Buffer-Keys">A.8 Sort Rule List Buffer Keys</a></li>
+    <li><a id="toc-Highlight-Rule-List-Buffer-Keys" href="Key-Binding-Reference.html#Highlight-Rule-List-Buffer-Keys">A.9 Highlight Rule List Buffer Keys</a></li>
+    <li><a id="toc-Column-Summary-Buffer-Keys" href="Key-Binding-Reference.html#Column-Summary-Buffer-Keys">A.10 Column Summary Buffer Keys</a></li>
+    <li><a id="toc-Details-Buffer-Keys" href="Key-Binding-Reference.html#Details-Buffer-Keys">A.11 Details Buffer Keys</a></li>
+    <li><a id="toc-Schema-Draft-Buffer-Keys" href="Key-Binding-Reference.html#Schema-Draft-Buffer-Keys">A.12 Schema Draft Buffer Keys</a></li>
+    <li><a id="toc-Table-Order-Buffer-Keys" href="Key-Binding-Reference.html#Table-Order-Buffer-Keys">A.13 Table Order Buffer Keys</a></li>
+  </ul></li>
+  <li><a id="toc-Mode-Reference" href="Mode-Reference.html">Appendix B Mode Reference</a></li>
+  <li><a id="toc-Hook-Reference" href="Hook-Reference.html">Appendix C Hook Reference</a></li>
+  <li><a id="toc-Concept-Index" href="Concept-Index.html" rel="index">Concept Index</a></li>
+  <li><a id="toc-Command-and-Function-Index" href="Command-and-Function-Index.html" rel="index">Command and Function Index</a></li>
+  <li><a id="toc-Variable-Index" href="Variable-Index.html" rel="index">Variable Index</a></li>
+  <li><a id="toc-Key-Index" href="Key-Index.html" rel="index">Key Index</a></li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+
+
+
+<section class="pr-copying" aria-label="Copying">
+<p>This manual is for Tabularium, version 0.8.0.</p>
+<p>Copyright © 2026 Paul H. McClelland.</p>
+<p>This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.</p>
+<p>This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The GNU General Public License contains further details.</p>
+</section>
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<span></span>
+<a class="pr-pager-next" href="Introduction.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">1</span><span class="pr-title">Introduction</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

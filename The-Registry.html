@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>The Registry (Tabularium User Manual)</title>
+
+<meta name="description" content="The Registry (Tabularium User Manual)">
+<meta name="keywords" content="The Registry (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables" rel="next" title="Creating Databases and Tables">
+<link href="Fundamental-Concepts.html#Fundamental-Concepts" rel="prev" title="Fundamental Concepts">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/The-Registry.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="The Registry (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/The-Registry.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="The-Registry.html" aria-current="page"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a>
+<ul class="pr-toc-sections">
+<li><a href="The-Registry.html#Registry-Buffer"><span class="pr-num">5.1</span><span class="pr-title">Registry Buffer</span></a></li>
+<li><a href="The-Registry.html#Opening-and-Closing-Databases"><span class="pr-num">5.2</span><span class="pr-title">Opening and Closing Databases</span></a></li>
+<li><a href="The-Registry.html#Registering-an-Existing-Database"><span class="pr-num">5.3</span><span class="pr-title">Registering an Existing Database</span></a></li>
+<li><a href="The-Registry.html#Database-Maintenance"><span class="pr-num">5.4</span><span class="pr-title">Database Maintenance</span></a></li>
+<li><a href="The-Registry.html#Marks-in-the-Registry"><span class="pr-num">5.5</span><span class="pr-title">Marks in the Registry</span></a></li>
+<li><a href="The-Registry.html#Registry-File"><span class="pr-num">5.6</span><span class="pr-title">Registry File</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="The-Registry">
+<h2 class="chapter" id="The-Registry-1"><span><span class="pr-hnum">5</span> The Registry<a class="copiable-link" href="#The-Registry-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-registry-1"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry"></a>
+
+<p>The registry lists every database known to the package and is the usual launching point for a session.  This chapter describes its buffer, the opening and closing of databases, and the operations that the registry performs on whole databases.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Registry-Buffer">Registry Buffer</a></li>
+<li><a href="#Opening-and-Closing-Databases">Opening and Closing Databases</a></li>
+<li><a href="#Registering-an-Existing-Database">Registering an Existing Database</a></li>
+<li><a href="#Database-Maintenance">Database Maintenance</a></li>
+<li><a href="#Marks-in-the-Registry">Marks in the Registry</a></li>
+<li><a href="#Registry-File">Registry File</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Registry-Buffer">
+<h3 class="section" id="Registry-Buffer-1"><span><span class="pr-hnum">5.1</span> Registry Buffer<a class="copiable-link" href="#Registry-Buffer-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-registry-buffer"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dnext_002ddatabase"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dprevious_002ddatabase"></a>
+
+<p>The command <code class="code">tabularium-registry</code> (default key sequence <kbd class="kbd">r</kbd> in the view buffer and in the command map) displays the registry buffer, <samp class="samp">*Tabularium Registry*</samp>.  Each line of the buffer describes one database: its label, its backend, whether its schema file is present, and the location of its file.  The first column of a line is an indicator: <samp class="samp">*</samp> marks a database that has been marked, and <samp class="samp">+</samp> the database that is open; when both apply, <samp class="samp">*</samp> is shown.  Opening a database moves it to the top of the listing and leaves point on it.
+</p>
+<a class="anchor" id="fig_003aregistry"></a><div class="float" id="figregistry">
+<img class="image" src="img/screenshots/registry.png" style="width: 98.4%" alt="The registry buffer">
+<div class="caption"><p><strong class="strong">Figure 5.1: </strong>The registry, listing the two example databases, of which Operations Log is open.</p></div></div>
+<p>The buffer is navigated with the following commands.  The hint lines at its foot name the principal keys as they are currently bound.
+</p>
+<div class="float" id="tab_003aregistry_002dnavigation">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-next-database</code></td><td><kbd class="kbd">n</kbd>, <kbd class="kbd">TAB</kbd></td><td>Move to the next database, wrapping at the end</td></tr>
+<tr><td><code class="code">tabularium-registry-previous-database</code></td><td><kbd class="kbd">p</kbd>, <kbd class="kbd">S-TAB</kbd></td><td>Move to the previous database, wrapping at the start</td></tr>
+<tr><td><code class="code">tabularium-registry</code></td><td><kbd class="kbd">g</kbd>, <kbd class="kbd">=</kbd></td><td>Refresh the listing</td></tr>
+<tr><td><code class="code">quit-window</code></td><td><kbd class="kbd">q</kbd></td><td>Quit the window</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 5.1: </strong>Movement in the registry buffer.  Registry buffer key bindings listed.</p></div></div>
+<hr>
+</div>
+<div class="section-level-extent" id="Opening-and-Closing-Databases">
+<h3 class="section" id="Opening-and-Closing-Databases-1"><span><span class="pr-hnum">5.2</span> Opening and Closing Databases<a class="copiable-link" href="#Opening-and-Closing-Databases-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-opening-a-database"></a>
+<a class="index-entry-id" id="index-closing-a-database"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dopen"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dopen_002dand_002dview"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dclose"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dclose_002dall"></a>
+<a class="index-entry-id" id="index-tabularium_002dview"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dswitch"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dopen_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dopen_002dand_002dview_002dat_002dpoint"></a>
+
+<p>A database is opened from the registry, or by name from any buffer, with the following commands.  When another database is already open, it is closed first.
+</p>
+<div class="float" id="tab_003aopening_002dclosing">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-open-and-view-at-point</code></td><td><kbd class="kbd">RET</kbd>, <kbd class="kbd">O</kbd>, <kbd class="kbd">v</kbd></td><td>Open the database at point and display its default table</td></tr>
+<tr><td><code class="code">tabularium-registry-open-at-point</code></td><td><kbd class="kbd">o</kbd></td><td>Open the database at point without displaying a view</td></tr>
+<tr><td><code class="code">tabularium-database-open-and-view</code></td><td><kbd class="kbd">O</kbd><sup class="sup">†</sup></td><td>Open a database chosen by name and display its default table</td></tr>
+<tr><td><code class="code">tabularium-database-open</code></td><td><kbd class="kbd">o</kbd><sup class="sup">†</sup></td><td>Open a database chosen by name</td></tr>
+<tr><td><code class="code">tabularium-view</code></td><td><kbd class="kbd">v</kbd><sup class="sup">†</sup></td><td>Display the view of the open table</td></tr>
+<tr><td><code class="code">tabularium-database-switch</code></td><td><kbd class="kbd">. w</kbd><sup class="sup">§</sup></td><td>Open another database, chosen among those of the registry</td></tr>
+<tr><td><code class="code">tabularium-database-close</code></td><td><kbd class="kbd">x</kbd></td><td>Close the open database</td></tr>
+<tr><td><code class="code">tabularium-database-close-all</code></td><td><kbd class="kbd">X</kbd><sup class="sup">†</sup></td><td>Close every open database</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 5.2: </strong>Opening and closing databases.  Registry buffer key bindings listed, except those marked <sup class="sup">†</sup> (the command map) or <sup class="sup">§</sup> (the view buffer).</p></div></div>
+<p>A database opens on its default table: the first table named by <code class="code">tabularium-define-table-order</code>, or the table recorded for it in <code class="code">tabularium-default-table</code>, or else the first table declared in its schema file.
+</p>
+<p>Closing a database releases its connection, discards the view buffers of its tables, and forgets the schemata of the database until it is opened again.  <code class="code">tabularium-database-close</code> and <code class="code">tabularium-database-close-all</code> are also offered by the main menu.  A database whose view is displayed counts as open, since a view reconnects to its database when it is refreshed.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Registering-an-Existing-Database">
+<h3 class="section" id="Registering-an-Existing-Database-1"><span><span class="pr-hnum">5.3</span> Registering an Existing Database<a class="copiable-link" href="#Registering-an-Existing-Database-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-registering-a-database"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002dregister"></a>
+
+<p>A database file that the registry does not list, such as one copied from another machine or created by another program, is introduced with <code class="code">tabularium-database-register</code> (default key sequence <kbd class="kbd">R</kbd> in the registry buffer and in the command map).  When the file has a schema file beside it, the schema file is used.  When it has none, the command offers five courses:
+</p>
+<dl class="table">
+<dt><samp class="samp">Auto-generate</samp></dt>
+<dd><p>Infers the columns from the existing tables of the database
+</p></dd>
+<dt><samp class="samp">Locate</samp></dt>
+<dd><p>Uses a schema file found elsewhere
+</p></dd>
+<dt><samp class="samp">Wizard</samp></dt>
+<dd><p>Reads the columns by the creation wizard
+</p></dd>
+<dt><samp class="samp">Manual</samp></dt>
+<dd><p>Opens a schema draft in which the definition may be written
+</p></dd>
+<dt><samp class="samp">Skip</samp></dt>
+<dd><p>Abandons the registration
+</p></dd>
+</dl>
+
+<p>The option <code class="code">tabularium-registry-auto-register-on-open</code>, when non-<code class="code">nil</code> (default), registers any database that is opened by other means.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Database-Maintenance">
+<h3 class="section" id="Database-Maintenance-1"><span><span class="pr-hnum">5.4</span> Database Maintenance<a class="copiable-link" href="#Database-Maintenance-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-renaming-a-database"></a>
+<a class="index-entry-id" id="index-relocating-a-database"></a>
+<a class="index-entry-id" id="index-expunging-a-database"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002drename_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002drelocate_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002ddelete_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dexpunge_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dexport_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dedit_002dschema_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002ddescribe_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002ddired_002dat_002dpoint"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002drename"></a>
+<a class="index-entry-id" id="index-tabularium_002ddatabase_002drelabel"></a>
+
+<p>The following commands operate on a single database: the database at point or, in the view buffer, the open database.
+</p>
+<div class="float" id="tab_003adatabase_002dmaintenance">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-rename-at-point</code></td><td><kbd class="kbd">$</kbd></td><td>Rename the database, with its files</td></tr>
+<tr><td><code class="code">tabularium-database-rename</code></td><td><kbd class="kbd">$</kbd><sup class="sup">†</sup></td><td>Rename the open database, with its files</td></tr>
+<tr><td><code class="code">tabularium-database-relabel</code></td><td><kbd class="kbd">. $</kbd><sup class="sup">§</sup></td><td>Set the label of the open database</td></tr>
+<tr><td><code class="code">tabularium-registry-relocate-at-point</code></td><td><kbd class="kbd">!</kbd></td><td>Point the entry at a file that has been moved by other means</td></tr>
+<tr><td><code class="code">tabularium-registry-edit-schema-at-point</code></td><td><kbd class="kbd">.</kbd></td><td>Visit the schema file of the database</td></tr>
+<tr><td><code class="code">tabularium-registry-describe-at-point</code></td><td><kbd class="kbd">?</kbd></td><td>Describe the database, as <code class="code">tabularium-database-describe</code> does</td></tr>
+<tr><td><code class="code">tabularium-registry-dired-at-point</code></td><td><kbd class="kbd">/</kbd></td><td>Visit the directory of the database in Dired</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 5.3: </strong>Maintenance of a single database.  Registry buffer key bindings listed, except those marked <sup class="sup">†</sup> (the command map) or <sup class="sup">§</sup> (the view buffer).</p></div></div>
+<p>The following commands of the registry buffer act on the marked databases when any are marked, and otherwise on the database at point.
+</p>
+<div class="float" id="tab_003adatabase_002dmaintenance_002dmarked">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-duplicate-at-point</code></td><td><kbd class="kbd">+</kbd></td><td>Copy the structure, and on request the rows, as a new database</td></tr>
+<tr><td><code class="code">tabularium-registry-duplicate-data-at-point</code></td><td><kbd class="kbd">_</kbd></td><td>Copy the data alone, as text tables of a new database</td></tr>
+<tr><td><code class="code">tabularium-registry-delete-at-point</code></td><td><kbd class="kbd">D</kbd></td><td>Remove the database from the registry, leaving its files</td></tr>
+<tr><td><code class="code">tabularium-registry-expunge-at-point</code></td><td><kbd class="kbd">X</kbd></td><td>Remove the database from the registry and delete its files</td></tr>
+<tr><td><code class="code">tabularium-registry-export-at-point</code></td><td><kbd class="kbd">e</kbd></td><td>Export every table of the database</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 5.4: </strong>Maintenance of the marked databases.  Registry buffer key bindings listed.</p></div></div>
+<p>The expunge command deletes the database file, its write-ahead log files, and its schema file, after confirmation.  It cannot be undone.  The duplicates made by <code class="code">tabularium-registry-duplicate-at-point</code> and <code class="code">tabularium-registry-duplicate-data-at-point</code> are described with the others (<em class="emph">see</em> <a class="ref" href="Duplicating-Data.html#Duplicating-Data">22 Duplicating Data</a>).  The description given by <code class="code">tabularium-registry-describe-at-point</code> is described with the diagnostic commands (<em class="emph">see</em> <a class="ref" href="Troubleshooting.html#Diagnostic-Commands">27.1 Diagnostic Commands</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Marks-in-the-Registry">
+<h3 class="section" id="Marks-in-the-Registry-1"><span><span class="pr-hnum">5.5</span> Marks in the Registry<a class="copiable-link" href="#Marks-in-the-Registry-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-marks_002c-registry"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dmark"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dunmark"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dunmark_002dall"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dtoggle_002dmarks"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002daction"></a>
+
+<p>Databases are marked in the manner of Dired.
+</p>
+<div class="float" id="tab_003aregistry_002dmarks">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-registry-mark</code></td><td><kbd class="kbd">m</kbd></td><td>Mark the database at point and move to the next</td></tr>
+<tr><td><code class="code">tabularium-registry-unmark</code></td><td><kbd class="kbd">u</kbd></td><td>Unmark the database at point and move to the next</td></tr>
+<tr><td><code class="code">tabularium-registry-unmark-all</code></td><td><kbd class="kbd">U</kbd></td><td>Remove every mark</td></tr>
+<tr><td><code class="code">tabularium-registry-toggle-marks</code></td><td><kbd class="kbd">*</kbd></td><td>Exchange marked and unmarked databases</td></tr>
+<tr><td><code class="code">tabularium-registry-action</code></td><td><kbd class="kbd">A</kbd></td><td>Offer the operations that apply to the marked databases</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 5.5: </strong>Marks in the registry buffer.  Registry buffer key bindings listed.</p></div></div>
+<p>The operations offered by <code class="code">tabularium-registry-action</code> are renaming, duplication, deletion from the registry, and expunging.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Registry-File">
+<h3 class="section" id="Registry-File-1"><span><span class="pr-hnum">5.6</span> Registry File<a class="copiable-link" href="#Registry-File-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-registry-file"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dfile"></a>
+<a class="index-entry-id" id="index-tabularium_002dregistry_002dmax_002drecent"></a>
+
+<p>The registry is stored in the file named by <code class="code">tabularium-registry-file</code>, or, when the option is <code class="code">nil</code>, kept for the session alone; an Emacs in batch mode does not write the file.  Its default location is the subdirectory <samp class="samp">var/tabularium/</samp> of <code class="code">user-emacs-directory</code>, or the corresponding directory of the package <code class="code">no-littering</code> when that package is in use.  The option <code class="code">tabularium-registry-max-recent</code> bounds the number of databases the registry retains.
+</p>
+<p>The label of each database is recorded in the registry and in <code class="code">tabularium-database-labels</code> (an association list from database files to labels), which <code class="code">tabularium-database-relabel</code> (default key sequence <kbd class="kbd">. $</kbd> in the view buffer) maintains.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Fundamental-Concepts.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></span></a>
+<a class="pr-pager-next" href="Creating-Databases-and-Tables.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

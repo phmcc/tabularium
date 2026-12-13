@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Menus and Key Bindings (Tabularium User Manual)</title>
+
+<meta name="description" content="Menus and Key Bindings (Tabularium User Manual)">
+<meta name="keywords" content="Menus and Key Bindings (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Customization.html#Customization" rel="next" title="Customization">
+<link href="Schema-Files.html#Schema-Files" rel="prev" title="Schema Files">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+div.example {margin-left: 3.2em}
+kbd.kbd {font-style: oblique}
+span:hover a.copiable-link {visibility: visible}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Menus-and-Key-Bindings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Menus and Key Bindings (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Menus-and-Key-Bindings.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-chapter">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter pr-current"><a href="Menus-and-Key-Bindings.html" aria-current="page"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a>
+<ul class="pr-toc-sections">
+<li><a href="Menus-and-Key-Bindings.html#Menus"><span class="pr-num">24.1</span><span class="pr-title">Menus</span></a></li>
+<li><a href="Menus-and-Key-Bindings.html#Command-Map"><span class="pr-num">24.2</span><span class="pr-title">Command Map</span></a></li>
+<li><a href="Menus-and-Key-Bindings.html#Rebinding-Keys"><span class="pr-num">24.3</span><span class="pr-title">Rebinding Keys</span></a></li>
+<li><a href="Menus-and-Key-Bindings.html#Hint-Lines"><span class="pr-num">24.4</span><span class="pr-title">Hint Lines</span></a></li>
+</ul></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index"><a href="Command-and-Function-Index.html"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="chapter-level-extent" id="Menus-and-Key-Bindings">
+<h2 class="chapter" id="Menus-and-Key-Bindings-1"><span><span class="pr-hnum">24</span> Menus and Key Bindings<a class="copiable-link" href="#Menus-and-Key-Bindings-1"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-menus"></a>
+<a class="index-entry-id" id="index-key-bindings"></a>
+
+<p>Every interactive command of the package is reachable by <kbd class="kbd">M-x</kbd>, by the keys of its mode, by an optional menu, and, for the commands that begin a session, by a prefix keymap that may be bound globally.  This chapter describes the menus, the global keymap, the rebinding of keys, and the hint lines that name keys in the buffers of the package.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Menus">Menus</a></li>
+<li><a href="#Command-Map">Command Map</a></li>
+<li><a href="#Rebinding-Keys">Rebinding Keys</a></li>
+<li><a href="#Hint-Lines">Hint Lines</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Menus">
+<h3 class="section" id="Menus-1"><span><span class="pr-hnum">24.1</span> Menus<a class="copiable-link" href="#Menus-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-hydra"></a>
+<a class="index-entry-id" id="index-transient"></a>
+<a class="index-entry-id" id="index-tabularium_002dmenu"></a>
+<a class="index-entry-id" id="index-tabularium_002dview_002dmenu"></a>
+<a class="index-entry-id" id="index-tabularium_002dmenu_002dsystem"></a>
+
+<p>The module <code class="code">tabularium-menu</code> defines menus with <code class="code">transient</code> and with <code class="code">hydra</code>, and it is loaded only when required by the user.  The option <code class="code">tabularium-menu-system</code> selects the menus in use: <code class="code">none</code> uses bare keymaps, and <code class="code">transient</code> and <code class="code">hydra</code> the menus of that system.  The option is <code class="code">none</code> until the module is loaded; requiring the module makes it <code class="code">transient</code>, which needs nothing installed, unless it was set before.  To use the hydra menus, it is set to <code class="code">hydra</code> after the module is required, and <code class="code">hydra</code> must be installed.  The command <code class="code">tabularium-menu</code> opens the main menu, and <code class="code">tabularium-view-menu</code> (default key sequence <kbd class="kbd">SPC</kbd> in the view buffer) the menu of the view buffer.  Each submenu of that menu follows a prefix of the keys of the view buffer, with the same keys, and <kbd class="kbd">q</kbd> in a submenu returns to the menu above it.  The larger submenus of <code class="code">transient</code> are shown below the tables of the keys that they hold, in the chapters of their commands.
+</p>
+<p>With no menu in use, the key <kbd class="kbd">SPC</kbd> in the view buffer is the prefix of <code class="code">tabularium-view-command-map</code>, a keymap holding every key of the view buffer.  The sequence <kbd class="kbd">SPC f f</kbd> therefore filters as <kbd class="kbd">f f</kbd> does, and a package such as <code class="code">which-key</code> lists the keys of the view buffer after <kbd class="kbd">SPC</kbd>.  With a menu in use, <kbd class="kbd">SPC</kbd> opens the menu of the view buffer.  Which of the two <kbd class="kbd">SPC</kbd> is, is decided each time the key is read, so that the option may be set by <code class="code">setq</code> or by Customize at any time.
+</p>
+<a class="anchor" id="fig_003amenu_002dtransient"></a><div class="float" id="figmenu_002dtransient">
+<img class="image" src="img/screenshots/menu-transient.png" style="width: 98.4%" alt="The transient menu of the view">
+<div class="caption"><p><strong class="strong">Figure 24.1: </strong>The menu of the view buffer, drawn by <code class="code">transient</code>.</p></div></div>
+<a class="anchor" id="fig_003amenu_002dhydra"></a><div class="float" id="figmenu_002dhydra">
+<img class="image" src="img/screenshots/menu-hydra.png" style="width: 98.4%" alt="The hydra menu of the view">
+<div class="caption"><p><strong class="strong">Figure 24.2: </strong>The same menu, drawn by <code class="code">hydra</code>.</p></div></div>
+<a class="index-entry-id" id="index-tabularium_002dmenu_002dbinding"></a>
+<p>The main menu is reached in the same manner through the binding <code class="code">tabularium-menu-binding</code>, which a key may be bound to:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(keymap-global-set <span class="pr-s">&quot;C-c t&quot;</span> tabularium-menu-binding)
+</pre></div>
+
+<p>The key so bound opens the main menu when one is in use, and it is otherwise the prefix of <code class="code">tabularium-command-map</code>, whose keys <code class="code">which-key</code> then lists.  The commands <code class="code">tabularium-menu</code> and <code class="code">tabularium-view-menu</code>, invoked by name with no menu in use, make their keymap active for the next key.  When <code class="code">which-key</code> is on, they ask it to list the keys of that keymap.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Command-Map">
+<h3 class="section" id="Command-Map-1"><span><span class="pr-hnum">24.2</span> Command Map<a class="copiable-link" href="#Command-Map-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-command-map"></a>
+<a class="index-entry-id" id="index-tabularium_002dcommand_002dmap"></a>
+
+<p>The keymap <code class="code">tabularium-command-map</code> gathers the commands that begin or govern a session, for use without the menus.  It is autoloaded, and it may be bound to any prefix key:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(keymap-global-set <span class="pr-s">&quot;C-c t&quot;</span> tabularium-command-map)
+</pre></div>
+
+<div class="float" id="tab_003acommand_002dmap">
+<div class="pr-table"><table class="multitable">
+<thead><tr><th>Command</th><th>Key binding</th><th>Effect</th></tr></thead>
+<tbody><tr><td><code class="code">tabularium-database-open</code></td><td><kbd class="kbd">o</kbd></td><td>Open a database chosen by name</td></tr>
+<tr><td><code class="code">tabularium-database-open-and-view</code></td><td><kbd class="kbd">O</kbd></td><td>Open a database chosen by name and display its default table</td></tr>
+<tr><td><code class="code">tabularium-view</code></td><td><kbd class="kbd">v</kbd></td><td>Display the view of the open table</td></tr>
+<tr><td><code class="code">tabularium-database-close</code></td><td><kbd class="kbd">x</kbd></td><td>Close the open database</td></tr>
+<tr><td><code class="code">tabularium-database-close-all</code></td><td><kbd class="kbd">X</kbd></td><td>Close every open database</td></tr>
+<tr><td><code class="code">tabularium-registry</code></td><td><kbd class="kbd">r</kbd></td><td>Display the registry</td></tr>
+<tr><td><code class="code">tabularium-database-rename</code></td><td><kbd class="kbd">$</kbd></td><td>Rename the open database, with its files</td></tr>
+<tr><td><code class="code">tabularium-database-register</code></td><td><kbd class="kbd">R</kbd></td><td>Register an existing database</td></tr>
+<tr><td><code class="code">tabularium-database-describe</code></td><td><kbd class="kbd">?</kbd></td><td>Describe a database</td></tr>
+<tr><td><code class="code">tabularium-schema-reload</code></td><td><kbd class="kbd">=</kbd></td><td>Load the schema file of the open database again</td></tr>
+<tr><td><code class="code">tabularium-entry-form</code></td><td><kbd class="kbd">N</kbd></td><td>Enter a new row in a form</td></tr>
+<tr><td><code class="code">tabularium-entry-prompt</code></td><td><kbd class="kbd">P</kbd></td><td>Enter a new row by prompts</td></tr>
+<tr><td><code class="code">tabularium-entry-quick</code></td><td><kbd class="kbd">Q</kbd></td><td>Enter a new row by prompts for its quick-entry columns</td></tr>
+<tr><td><code class="code">tabularium-row-find</code></td><td><kbd class="kbd">/</kbd></td><td>Find a row of the open table by fuzzy completion</td></tr>
+<tr><td><code class="code">tabularium-row-find-latest</code></td><td><kbd class="kbd">l</kbd></td><td>Find the most recent row whose column matches a pattern</td></tr>
+<tr><td><code class="code">tabularium-manual</code></td><td><kbd class="kbd">m</kbd></td><td>Open this manual in Info</td></tr>
+</tbody>
+</table></div>
+<div class="caption"><p><strong class="strong">Table 24.1: </strong>Commands of the command map.  Command map key bindings listed.</p></div></div>
+<p>The map has six sub-prefixes, each itself a keymap that may be bound separately: <kbd class="kbd">e</kbd>, <code class="code">tabularium-export-command-map</code>, for export; <kbd class="kbd">i</kbd>, <code class="code">tabularium-import-command-map</code>, for import; <kbd class="kbd">.</kbd>, <code class="code">tabularium-schema-command-map</code>, for the schema; <kbd class="kbd">#</kbd>, <code class="code">tabularium-count-command-map</code>, for counts; <kbd class="kbd">%</kbd>, <code class="code">tabularium-aggregate-command-map</code>, for aggregates; and <kbd class="kbd">C</kbd>, <code class="code">tabularium-create-command-map</code>, for the creation of databases (<em class="emph">see</em> <a class="ref" href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables">6 Creating Databases and Tables</a>).  The first five bind the keys of the prefix of the same letter in the view buffer.  The import map binds as well the three commands that import an Org table, <kbd class="kbd">i o</kbd>, <kbd class="kbd">i |</kbd>, and <kbd class="kbd">i O</kbd>, which the view buffer lacks (<em class="emph">see</em> <a class="ref" href="Import-and-Export.html#Importing-Org-Tables">21.2 Importing Org Tables</a>).  The main menu has the same keys.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Rebinding-Keys">
+<h3 class="section" id="Rebinding-Keys-1"><span><span class="pr-hnum">24.3</span> Rebinding Keys<a class="copiable-link" href="#Rebinding-Keys-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-rebinding-keys"></a>
+
+<p>Every key of the package resides in a named keymap.  These are <code class="code">tabularium-view-mode-map</code>, <code class="code">tabularium-form-mode-map</code>, <code class="code">tabularium-registry-mode-map</code>, the maps of the rule list buffers, the kill ring buffer, and the details buffers, <code class="code">tabularium-long-keys-mode-map</code> and <code class="code">tabularium-table-order-mode-map</code> for the long text buffer and the table order buffer, and the command maps.  Any binding may be changed with <code class="code">keymap-set</code> or <code class="code">define-key</code>, or with the <code class="code">:bind</code> keyword of <code class="code">use-package</code> (<em class="emph">see</em> <a class="ref" href="Installation.html#Installation-with-a-Package-Manager">2.3 Installation with a Package Manager</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Hint-Lines">
+<h3 class="section" id="Hint-Lines-1"><span><span class="pr-hnum">24.4</span> Hint Lines<a class="copiable-link" href="#Hint-Lines-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-hint-lines"></a>
+
+<p>The buffers of the package end with hint lines that name their principal keys.  The hint lines read the keys from the keymaps when they are drawn.  A command rebound to a new key is therefore hinted under that key, a command left unbound disappears from its hint, and a key bound by the user to a command of the package is named beside the key that the package binds.
+</p>
+</div>
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Schema-Files.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></span></a>
+<a class="pr-pager-next" href="Customization.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-num">25</span><span class="pr-title">Customization</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>

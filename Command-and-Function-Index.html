@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+<!-- Created by GNU Texinfo 7.3, https://www.gnu.org/software/texinfo/ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- This manual is for Tabularium, version 0.8.0.
+
+Copyright (C) 2026 Paul H. McClelland.
+
+This manual is free documentation: it may be redistributed and modified under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at the option of the recipient) any later version.
+
+This manual is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  The GNU General Public License contains further details.
+ -->
+<title>Command and Function Index (Tabularium User Manual)</title>
+
+<meta name="description" content="Command and Function Index (Tabularium User Manual)">
+<meta name="keywords" content="Command and Function Index (Tabularium User Manual)">
+<meta name="resource-type" content="document">
+<meta name="distribution" content="global">
+<meta name="Generator" content="makeinfo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="index.html" rel="start" title="Top">
+<link href="Key-Index.html" rel="index" title="Key Index">
+<link href="index.html#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="index.html" rel="up" title="Top">
+<link href="Variable-Index.html" rel="next" title="Variable Index">
+<link href="Concept-Index.html" rel="prev" title="Concept Index">
+<style type="text/css">
+a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
+a.summary-letter-printindex {text-decoration: none}
+span:hover a.copiable-link {visibility: visible}
+td.printindex-index-entry {vertical-align: top; padding-left: 1.5em}
+td.printindex-index-section {vertical-align: top; padding-left: 1em}
+th.index-letter-header-printindex {text-align: left}
+</style>
+
+
+<link rel="preload" href="assets/fonts/libertinus-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/porticus.css">
+<style>:root{--pr-accent:#0f6e70;--pr-accent-dark:#4fb5b2;}</style>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="canonical" href="https://phmcc.codefloe.page/tabularium/Command-and-Function-Index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tabularium User Manual">
+<meta property="og:title" content="Command and Function Index (Tabularium User Manual)">
+<meta property="og:url" content="https://phmcc.codefloe.page/tabularium/Command-and-Function-Index.html">
+<meta property="og:description" content="Structured data management in Emacs with SQL">
+<meta property="og:image" content="https://phmcc.codefloe.page/tabularium/img/logo/tabularium-social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="assets/prelum.js" defer></script>
+</head>
+
+<body lang="en" class="pr-page pr-page-index">
+<a class="pr-skip" href="#pr-content">Skip to the text</a>
+<input type="checkbox" id="pr-nav-toggle" class="pr-nav-toggle" aria-hidden="true" tabindex="-1">
+<header class="pr-topbar">
+<label class="pr-menu" for="pr-nav-toggle" title="Contents"><span></span><span class="pr-menu-label">Contents</span></label>
+<a class="pr-topbar-name" href="index.html">tabularium</a>
+</header>
+<nav class="pr-sidebar" id="pr-sidebar" aria-label="Manual">
+<div class="pr-brand">
+<a class="pr-brand-link" href="index.html"><img class="pr-brand-mark" src="img/logo/tabularium-mark-dark.svg" alt=""><span class="pr-brand-name">tabularium</span></a>
+<p class="pr-brand-sub">User Manual · 0.8.0</p>
+</div>
+<div class="pr-search" hidden>
+<input class="pr-search-input" id="pr-search-input" type="search" placeholder="Search the indices" aria-label="Search the indices" autocomplete="off" spellcheck="false">
+<ul class="pr-search-results" id="pr-search-results" role="listbox"></ul>
+</div>
+<ul class="pr-toc">
+<li class="pr-toc-chapter"><a href="Introduction.html"><span class="pr-num">1</span><span class="pr-title">Introduction</span></a></li>
+<li class="pr-toc-chapter"><a href="Installation.html"><span class="pr-num">2</span><span class="pr-title">Installation</span></a></li>
+<li class="pr-toc-chapter"><a href="Tutorial.html"><span class="pr-num">3</span><span class="pr-title">Tutorial</span></a></li>
+<li class="pr-toc-chapter"><a href="Fundamental-Concepts.html"><span class="pr-num">4</span><span class="pr-title">Fundamental Concepts</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Registry.html"><span class="pr-num">5</span><span class="pr-title">The Registry</span></a></li>
+<li class="pr-toc-chapter"><a href="Creating-Databases-and-Tables.html"><span class="pr-num">6</span><span class="pr-title">Creating Databases and Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="The-Table-View.html"><span class="pr-num">7</span><span class="pr-title">The Table View</span></a></li>
+<li class="pr-toc-chapter"><a href="Rows.html"><span class="pr-num">8</span><span class="pr-title">Rows</span></a></li>
+<li class="pr-toc-chapter"><a href="Columns.html"><span class="pr-num">9</span><span class="pr-title">Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Undo-and-the-Kill-Ring.html"><span class="pr-num">10</span><span class="pr-title">Undo and the Kill Ring</span></a></li>
+<li class="pr-toc-chapter"><a href="Filling-and-Replacing.html"><span class="pr-num">11</span><span class="pr-title">Filling and Replacing</span></a></li>
+<li class="pr-toc-chapter"><a href="Sorting-and-Filtering.html"><span class="pr-num">12</span><span class="pr-title">Sorting and Filtering</span></a></li>
+<li class="pr-toc-chapter"><a href="Highlighting.html"><span class="pr-num">13</span><span class="pr-title">Highlighting</span></a></li>
+<li class="pr-toc-chapter"><a href="Rule-Lists.html"><span class="pr-num">14</span><span class="pr-title">Rule Lists</span></a></li>
+<li class="pr-toc-chapter"><a href="Saved-Views.html"><span class="pr-num">15</span><span class="pr-title">Saved Views</span></a></li>
+<li class="pr-toc-chapter"><a href="Counting-and-Aggregation.html"><span class="pr-num">16</span><span class="pr-title">Counting and Aggregation</span></a></li>
+<li class="pr-toc-chapter"><a href="Computed-Columns.html"><span class="pr-num">17</span><span class="pr-title">Computed Columns</span></a></li>
+<li class="pr-toc-chapter"><a href="Parent-and-Child-Tables.html"><span class="pr-num">18</span><span class="pr-title">Parent and Child Tables</span></a></li>
+<li class="pr-toc-chapter"><a href="Joins.html"><span class="pr-num">19</span><span class="pr-title">Joins</span></a></li>
+<li class="pr-toc-chapter"><a href="Pivots.html"><span class="pr-num">20</span><span class="pr-title">Pivots</span></a></li>
+<li class="pr-toc-chapter"><a href="Import-and-Export.html"><span class="pr-num">21</span><span class="pr-title">Import and Export</span></a></li>
+<li class="pr-toc-chapter"><a href="Duplicating-Data.html"><span class="pr-num">22</span><span class="pr-title">Duplicating Data</span></a></li>
+<li class="pr-toc-chapter"><a href="Schema-Files.html"><span class="pr-num">23</span><span class="pr-title">Schema Files</span></a></li>
+<li class="pr-toc-chapter"><a href="Menus-and-Key-Bindings.html"><span class="pr-num">24</span><span class="pr-title">Menus and Key Bindings</span></a></li>
+<li class="pr-toc-chapter"><a href="Customization.html"><span class="pr-num">25</span><span class="pr-title">Customization</span></a></li>
+<li class="pr-toc-chapter"><a href="Backends-and-Synchronization.html"><span class="pr-num">26</span><span class="pr-title">Backends and Synchronization</span></a></li>
+<li class="pr-toc-chapter"><a href="Troubleshooting.html"><span class="pr-num">27</span><span class="pr-title">Troubleshooting</span></a></li>
+<li class="pr-toc-chapter"><a href="Extending-Tabularium.html"><span class="pr-num">28</span><span class="pr-title">Extending Tabularium</span></a></li>
+<li class="pr-toc-appendix"><a href="Key-Binding-Reference.html"><span class="pr-num">A</span><span class="pr-title">Key Binding Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Mode-Reference.html"><span class="pr-num">B</span><span class="pr-title">Mode Reference</span></a></li>
+<li class="pr-toc-appendix"><a href="Hook-Reference.html"><span class="pr-num">C</span><span class="pr-title">Hook Reference</span></a></li>
+</ul>
+<p class="pr-toc-caption">Indices</p>
+<ul class="pr-toc">
+<li class="pr-toc-index"><a href="Concept-Index.html"><span class="pr-title">Concept Index</span></a></li>
+<li class="pr-toc-index pr-current"><a href="Command-and-Function-Index.html" aria-current="page"><span class="pr-title">Command and Function Index</span></a></li>
+<li class="pr-toc-index"><a href="Variable-Index.html"><span class="pr-title">Variable Index</span></a></li>
+<li class="pr-toc-index"><a href="Key-Index.html"><span class="pr-title">Key Index</span></a></li>
+</ul>
+<p class="pr-sidebar-links"><a href="https://codefloe.com/phmcc/tabularium">Source on CodeFloe</a><br><a href="https://github.com/phmcc/tabularium">Mirror on GitHub</a></p>
+</nav>
+<main class="pr-main" id="pr-content" tabindex="-1">
+<article class="pr-article">
+
+<div class="unnumbered-level-extent" id="Command-and-Function-Index">
+<h2 class="unnumbered" id="Command-and-Function-Index-1"><span>Command and Function Index<a class="copiable-link" href="#Command-and-Function-Index-1"> &para;</a></span></h2>
+
+<div class="printindex fn-printindex">
+<table class="index-letters-header-printindex fn-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-A"><b>A</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-C"><b>C</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-D"><b>D</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-E"><b>E</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-F"><b>F</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-G"><b>G</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-H"><b>H</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-I"><b>I</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-J"><b>J</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-K"><b>K</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-L"><b>L</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-M"><b>M</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-O"><b>O</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-P"><b>P</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-R"><b>R</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-S"><b>S</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-T"><b>T</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-U"><b>U</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-V"><b>V</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-W"><b>W</b></a>
+ &nbsp; 
+</td></tr></table>
+<table class="index-entries-printindex fn-entries-printindex">
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-A">A</th></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002daggregate_002dcolumn_002dsummary"><code>tabularium-aggregate-column-summary</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Column-Summaries">Column Summaries</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002daggregate_002dmean_002dsd"><code>tabularium-aggregate-mean-sd</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Aggregating-a-Column">Aggregating a Column</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002daggregate_002dmedian_002diqr"><code>tabularium-aggregate-median-iqr</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Aggregating-a-Column">Aggregating a Column</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002daggregate_002dsum"><code>tabularium-aggregate-sum</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Aggregating-a-Column">Aggregating a Column</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-C">C</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dcall_002dwith_002dtable"><code>tabularium-call-with-table</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dclose_002ddatabase"><code>tabularium-close-database</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dcolumn_002dcomputed_002dp"><code>tabularium-column-computed-p</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dcolumn_002dfk"><code>tabularium-column-fk</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Foreign-Keys">Foreign Keys</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Troubleshooting.html#index-tabularium_002dcompletion_002dclear_002dcache"><code>tabularium-completion-clear-cache</code></a></td><td class="printindex-index-section"><a href="Troubleshooting.html#Diagnostic-Commands">Diagnostic Commands</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Troubleshooting.html#index-tabularium_002dcompletion_002ddebug"><code>tabularium-completion-debug</code></a></td><td class="printindex-index-section"><a href="Troubleshooting.html#Diagnostic-Commands">Diagnostic Commands</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Computed-Columns.html#index-tabularium_002dcompute"><code>tabularium-compute</code></a></td><td class="printindex-index-section"><a href="Computed-Columns.html#Computed-Columns">Computed Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dcompute_002doperator_002dp"><code>tabularium-compute-operator-p</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Views-and-Formulae">Views and Formulae</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dconnection"><code>tabularium-connection</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002dcount_002dsubstring"><code>tabularium-count-substring</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Counting-Rows">Counting Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002dcount_002dtally"><code>tabularium-count-tally</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Counting-Rows">Counting Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002dcount_002dvisible_002dsubstring"><code>tabularium-count-visible-substring</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Counting-Rows">Counting Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dcurrent_002dtable"><code>tabularium-current-table</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Customization.html#index-tabularium_002dcustomize"><code>tabularium-customize</code></a></td><td class="printindex-index-section"><a href="Customization.html#Customization">Customization</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-D">D</th></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002dclose"><code>tabularium-database-close</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002dclose_002dall"><code>tabularium-database-close-all</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Tutorial.html#index-tabularium_002ddatabase_002dcreate"><code>tabularium-database-create</code></a></td><td class="printindex-index-section"><a href="Tutorial.html#Creating-a-New-Database">Creating a New Database</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002ddatabase_002dcreate-1"><code>tabularium-database-create</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables">Creating Databases and Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002ddatabase_002dcreate_002dfrom_002dheader"><code>tabularium-database-create-from-header</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables">Creating Databases and Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002ddatabase_002dcreate_002dfrom_002dschema_002dfile"><code>tabularium-database-create-from-schema-file</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables">Creating Databases and Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002ddatabase_002dcreate_002dshorthand"><code>tabularium-database-create-shorthand</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Creating-Databases-and-Tables">Creating Databases and Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Troubleshooting.html#index-tabularium_002ddatabase_002ddescribe"><code>tabularium-database-describe</code></a></td><td class="printindex-index-section"><a href="Troubleshooting.html#Diagnostic-Commands">Diagnostic Commands</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002dopen"><code>tabularium-database-open</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002dopen_002dand_002dview"><code>tabularium-database-open-and-view</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002dregister"><code>tabularium-database-register</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Registering-an-Existing-Database">Registering an Existing Database</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002drelabel"><code>tabularium-database-relabel</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002drename"><code>tabularium-database-rename</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002ddatabase_002dswitch"><code>tabularium-database-switch</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddatabase_002dtables"><code>tabularium-database-tables</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddb_002dexecute"><code>tabularium-db-execute</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddb_002dquery"><code>tabularium-db-query</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddb_002dquery_002dscalar"><code>tabularium-db-query-scalar</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddb_002dquery_002dsingle"><code>tabularium-db-query-single</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddb_002dwith_002dtransaction"><code>tabularium-db-with-transaction</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002ddefine_002dschema"><code>tabularium-define-schema</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Schema-File-Anatomy">Schema File Anatomy</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002ddefine_002dtable_002dorder"><code>tabularium-define-table-order</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Several-Tables-in-One-Database">Several Tables in One Database</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddelete_002drows"><code>tabularium-delete-rows</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dbegin"><code>tabularium-details-begin</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002ddisplay"><code>tabularium-details-display</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dend"><code>tabularium-details-end</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dfield"><code>tabularium-details-field</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dfit"><code>tabularium-details-fit</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dfooter"><code>tabularium-details-footer</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dmode"><code>tabularium-details-mode</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002ddetails_002dmode-1"><code>tabularium-details-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002drefresh"><code>tabularium-details-refresh</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dsection"><code>tabularium-details-section</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dset_002drenderer"><code>tabularium-details-set-renderer</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002ddetails_002dwrap"><code>tabularium-details-wrap</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Details-Buffers">Details Buffers</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-E">E</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002densure_002dschema_002dloaded"><code>tabularium-ensure-schema-loaded</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002densure_002dwritable"><code>tabularium-ensure-writable</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Tutorial.html#index-tabularium_002dentry_002dform"><code>tabularium-entry-form</code></a></td><td class="printindex-index-section"><a href="Tutorial.html#Entering-Rows">Entering Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dentry_002dform-1"><code>tabularium-entry-form</code></a></td><td class="printindex-index-section"><a href="Rows.html#Methods-of-Entry">Methods of Entry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dentry_002dprompt"><code>tabularium-entry-prompt</code></a></td><td class="printindex-index-section"><a href="Rows.html#Methods-of-Entry">Methods of Entry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dentry_002dquick"><code>tabularium-entry-quick</code></a></td><td class="printindex-index-section"><a href="Rows.html#Methods-of-Entry">Methods of Entry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002derror_002dcondition"><code>tabularium-error-condition</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Refusals">Refusals</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002derror_002dget"><code>tabularium-error-get</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Refusals">Refusals</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Installation.html#index-tabularium_002dexamples_002dbuild"><code>tabularium-examples-build</code></a></td><td class="printindex-index-section"><a href="Installation.html#Example-Databases">Example Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Installation.html#index-tabularium_002dexamples_002dclose"><code>tabularium-examples-close</code></a></td><td class="printindex-index-section"><a href="Installation.html#Example-Databases">Example Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Installation.html#index-tabularium_002dexamples_002dopen"><code>tabularium-examples-open</code></a></td><td class="printindex-index-section"><a href="Installation.html#Example-Databases">Example Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dexport"><code>tabularium-export</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Exporting-Data">Exporting Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dexport_002dvisible"><code>tabularium-export-visible</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Exporting-Data">Exporting Data</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-F">F</th></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dfilter_002dmode"><code>tabularium-filter-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dfk_002ddisplay_002dtext"><code>tabularium-fk-display-text</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Foreign-Keys">Foreign Keys</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dfk_002dparent"><code>tabularium-fk-parent</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Foreign-Keys">Foreign Keys</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dfk_002dtarget"><code>tabularium-fk-target</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Foreign-Keys">Foreign Keys</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dall_002dnav_002dpositions"><code>tabularium-form-all-nav-positions</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Drawing-the-Form">Drawing the Form</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dbuffer"><code>tabularium-form-buffer</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dform_002dcancel"><code>tabularium-form-cancel</code></a></td><td class="printindex-index-section"><a href="Rows.html#The-Form-Buffer">The Form Buffer</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dchange_002dvalue"><code>tabularium-form-change-value</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dform_002dedit_002dfield"><code>tabularium-form-edit-field</code></a></td><td class="printindex-index-section"><a href="Rows.html#The-Form-Buffer">The Form Buffer</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dedited_002dp"><code>tabularium-form-edited-p</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Drawing-the-Form">Drawing the Form</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dfield_002doverlay"><code>tabularium-form-field-overlay</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Drawing-the-Form">Drawing the Form</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dfields"><code>tabularium-form-fields</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Drawing-the-Form">Drawing the Form</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dform_002dmode"><code>tabularium-form-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dform_002dnext_002dfield"><code>tabularium-form-next-field</code></a></td><td class="printindex-index-section"><a href="Rows.html#The-Form-Buffer">The Form Buffer</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dopen"><code>tabularium-form-open</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002doriginal_002dvalue"><code>tabularium-form-original-value</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002drender"><code>tabularium-form-render</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Drawing-the-Form">Drawing the Form</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dset_002dfields"><code>tabularium-form-set-fields</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Drawing-the-Form">Drawing the Form</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dset_002dinitial_002dvalue"><code>tabularium-form-set-initial-value</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dset_002dreturn_002dbuffer"><code>tabularium-form-set-return-buffer</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Context">Form Context</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dset_002dvalue"><code>tabularium-form-set-value</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dform_002dsubmit"><code>tabularium-form-submit</code></a></td><td class="printindex-index-section"><a href="Rows.html#The-Form-Buffer">The Form Buffer</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dvalue"><code>tabularium-form-value</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dform_002dvalues"><code>tabularium-form-values</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Form-Values">Form Values</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-G">G</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dget_002drow"><code>tabularium-get-row</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dget_002dschema"><code>tabularium-get-schema</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-H">H</th></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dhighlight_002dexpunge"><code>tabularium-highlight-expunge</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Managing-Highlight-Rules">Managing Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dhighlight_002dmode"><code>tabularium-highlight-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dhighlight_002dsave"><code>tabularium-highlight-save</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Managing-Highlight-Rules">Managing Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dhighlight_002dsave_002dall"><code>tabularium-highlight-save-all</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Managing-Highlight-Rules">Managing Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dhint_002dline"><code>tabularium-hint-line</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Key-Hints">Key Hints</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-I">I</th></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport"><code>tabularium-import</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-CSV_002fTSV-Files">Importing CSV/TSV Files</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dactive"><code>tabularium-import-active</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-CSV_002fTSV-Files">Importing CSV/TSV Files</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dappend"><code>tabularium-import-append</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-CSV_002fTSV-Files">Importing CSV/TSV Files</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dnew"><code>tabularium-import-new</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-CSV_002fTSV-Files">Importing CSV/TSV Files</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dorg"><code>tabularium-import-org</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-Org-Tables">Importing Org Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dorg_002dselect_002dtable"><code>tabularium-import-org-select-table</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-Org-Tables">Importing Org Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dorg_002dtable_002dat_002dpoint"><code>tabularium-import-org-table-at-point</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-Org-Tables">Importing Org Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Import-and-Export.html#index-tabularium_002dimport_002dpreview_002dschema"><code>tabularium-import-preview-schema</code></a></td><td class="printindex-index-section"><a href="Import-and-Export.html#Importing-CSV_002fTSV-Files">Importing CSV/TSV Files</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dinsert_002drow"><code>tabularium-insert-row</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dinvalidate_002dcaches"><code>tabularium-invalidate-caches</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-J">J</th></tr>
+<tr><td class="printindex-index-entry"><a href="Joins.html#index-tabularium_002djoin_002dnew"><code>tabularium-join-new</code></a></td><td class="printindex-index-section"><a href="Joins.html#Joins">Joins</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-K">K</th></tr>
+<tr><td class="printindex-index-entry"><a href="Undo-and-the-Kill-Ring.html#index-tabularium_002dkill_002dring_002dclear"><code>tabularium-kill-ring-clear</code></a></td><td class="printindex-index-section"><a href="Undo-and-the-Kill-Ring.html#Kill-Ring">Kill Ring</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dkill_002dring_002dmode"><code>tabularium-kill-ring-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Undo-and-the-Kill-Ring.html#index-tabularium_002dkill_002dring_002dpaste_002dselected"><code>tabularium-kill-ring-paste-selected</code></a></td><td class="printindex-index-section"><a href="Undo-and-the-Kill-Ring.html#Kill-Ring">Kill Ring</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Undo-and-the-Kill-Ring.html#index-tabularium_002dkill_002dring_002dview"><code>tabularium-kill-ring-view</code></a></td><td class="printindex-index-section"><a href="Undo-and-the-Kill-Ring.html#Kill-Ring">Kill Ring</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-L">L</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dload_002dschema_002dfile"><code>tabularium-load-schema-file</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dlong_002dcancel"><code>tabularium-long-cancel</code></a></td><td class="printindex-index-section"><a href="Rows.html#Editing-Long-Text">Editing Long Text</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dlong_002dedit_002dmode"><code>tabularium-long-edit-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dlong_002dkeys_002dmode"><code>tabularium-long-keys-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dlong_002dsave"><code>tabularium-long-save</code></a></td><td class="printindex-index-section"><a href="Rows.html#Editing-Long-Text">Editing Long Text</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-M">M</th></tr>
+<tr><td class="printindex-index-entry"><a href="Installation.html#index-tabularium_002dmanual"><code>tabularium-manual</code></a></td><td class="printindex-index-section"><a href="Installation.html#Reading-This-Manual-in-Emacs">Reading This Manual in Emacs</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Menus-and-Key-Bindings.html#index-tabularium_002dmenu"><code>tabularium-menu</code></a></td><td class="printindex-index-section"><a href="Menus-and-Key-Bindings.html#Menus">Menus</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Menus-and-Key-Bindings.html#index-tabularium_002dmenu_002dbinding"><code>tabularium-menu-binding</code></a></td><td class="printindex-index-section"><a href="Menus-and-Key-Bindings.html#Menus">Menus</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Customization.html#index-tabularium_002dmodeline_002dmode"><code>tabularium-modeline-mode</code></a></td><td class="printindex-index-section"><a href="Customization.html#Mode-Line">Mode Line</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dmodeline_002dmode-1"><code>tabularium-modeline-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-O">O</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dopen_002dtable"><code>tabularium-open-table</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-P">P</th></tr>
+<tr><td class="printindex-index-entry"><a href="Pivots.html#index-tabularium_002dpivot_002dnew"><code>tabularium-pivot-new</code></a></td><td class="printindex-index-section"><a href="Pivots.html#Pivots">Pivots</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-R">R</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002drecord_002dhint_002dkeymap"><code>tabularium-record-hint-keymap</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Key-Hints">Key Hints</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry"><code>tabularium-registry</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#The-Registry">The Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002daction"><code>tabularium-registry-action</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Marks-in-the-Registry">Marks in the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dregistry_002dadd_002ddatabase"><code>tabularium-registry-add-database</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002ddelete_002dat_002dpoint"><code>tabularium-registry-delete-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002ddescribe_002dat_002dpoint"><code>tabularium-registry-describe-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002ddired_002dat_002dpoint"><code>tabularium-registry-dired-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Duplicating-Data.html#index-tabularium_002dregistry_002dduplicate_002dat_002dpoint"><code>tabularium-registry-duplicate-at-point</code></a></td><td class="printindex-index-section"><a href="Duplicating-Data.html#Structural-Duplicates">Structural Duplicates</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Duplicating-Data.html#index-tabularium_002dregistry_002dduplicate_002ddata_002dat_002dpoint"><code>tabularium-registry-duplicate-data-at-point</code></a></td><td class="printindex-index-section"><a href="Duplicating-Data.html#Data_002dOnly-Duplicates">Data-Only Duplicates</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dedit_002dschema_002dat_002dpoint"><code>tabularium-registry-edit-schema-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dexport_002dat_002dpoint"><code>tabularium-registry-export-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dexpunge_002dat_002dpoint"><code>tabularium-registry-expunge-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dmark"><code>tabularium-registry-mark</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Marks-in-the-Registry">Marks in the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dregistry_002dmode"><code>tabularium-registry-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dnext_002ddatabase"><code>tabularium-registry-next-database</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Registry-Buffer">Registry Buffer</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dopen_002dand_002dview_002dat_002dpoint"><code>tabularium-registry-open-and-view-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dopen_002dat_002dpoint"><code>tabularium-registry-open-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dprevious_002ddatabase"><code>tabularium-registry-previous-database</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Registry-Buffer">Registry Buffer</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002drelocate_002dat_002dpoint"><code>tabularium-registry-relocate-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002drename_002dat_002dpoint"><code>tabularium-registry-rename-at-point</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Database-Maintenance">Database Maintenance</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dtoggle_002dmarks"><code>tabularium-registry-toggle-marks</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Marks-in-the-Registry">Marks in the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dunmark"><code>tabularium-registry-unmark</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Marks-in-the-Registry">Marks in the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dregistry_002dunmark_002dall"><code>tabularium-registry-unmark-all</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Marks-in-the-Registry">Marks in the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dreplace_002dquery"><code>tabularium-replace-query</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Replacing-Values">Replacing Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dreplace_002dsubstring"><code>tabularium-replace-substring</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Replacing-Values">Replacing Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002drow_002dfind"><code>tabularium-row-find</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Navigation">Navigation</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002drow_002dfind_002dlatest"><code>tabularium-row-find-latest</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Navigation">Navigation</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002drow_002did_002dat_002dpoint"><code>tabularium-row-id-at-point</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Views-and-Formulae">Views and Formulae</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-S">S</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dsave_002dschema_002dfile"><code>tabularium-save-schema-file</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dschema_002dcapture_002dabort"><code>tabularium-schema-capture-abort</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Editing-and-Reloading-a-Schema">Editing and Reloading a Schema</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dschema_002dcapture_002dfinish"><code>tabularium-schema-capture-finish</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Editing-and-Reloading-a-Schema">Editing and Reloading a Schema</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dschema_002dcapture_002dmode"><code>tabularium-schema-capture-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002dcolumn"><code>tabularium-schema-column</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002dcolumns"><code>tabularium-schema-columns</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002ddatabase"><code>tabularium-schema-database</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dschema_002dedit"><code>tabularium-schema-edit</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Editing-and-Reloading-a-Schema">Editing and Reloading a Schema</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002dfile"><code>tabularium-schema-file</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002dfile_002dloaded_002dp"><code>tabularium-schema-file-loaded-p</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002dkey"><code>tabularium-schema-key</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dschema_002dreload"><code>tabularium-schema-reload</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Editing-and-Reloading-a-Schema">Editing and Reloading a Schema</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dschema_002dtable"><code>tabularium-schema-table</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schemata">Schemata</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dschema_002dview"><code>tabularium-schema-view</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Editing-and-Reloading-a-Schema">Editing and Reloading a Schema</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dselect_002drows"><code>tabularium-select-rows</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dset_002ddatabase_002dlabel"><code>tabularium-set-database-label</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dsort_002dmode"><code>tabularium-sort-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dsummary_002dmode"><code>tabularium-summary-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Counting-and-Aggregation.html#index-tabularium_002dsummary_002dvalues"><code>tabularium-summary-values</code></a></td><td class="printindex-index-section"><a href="Counting-and-Aggregation.html#Column-Summaries">Column Summaries</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-T">T</th></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dtable_002dcheck"><code>tabularium-table-check</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Rebuilding-Tables">Rebuilding Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Troubleshooting.html#index-tabularium_002dtable_002dcheck-1"><code>tabularium-table-check</code></a></td><td class="printindex-index-section"><a href="Troubleshooting.html#Diagnostic-Commands">Diagnostic Commands</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Parent-and-Child-Tables.html#index-tabularium_002dtable_002dcheck_002dintegrity"><code>tabularium-table-check-integrity</code></a></td><td class="printindex-index-section"><a href="Parent-and-Child-Tables.html#Integrity">Integrity</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002dtable_002ddelete"><code>tabularium-table-delete</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Relabeling-and-Deleting-Tables">Relabeling and Deleting Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002ddescribe"><code>tabularium-table-describe</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Computed-Columns.html#index-tabularium_002dtable_002ddescribe_002dsql"><code>tabularium-table-describe-sql</code></a></td><td class="printindex-index-section"><a href="Computed-Columns.html#Evaluation-in-SQL-and-in-Emacs-Lisp">Evaluation in SQL and in Emacs Lisp</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Duplicating-Data.html#index-tabularium_002dtable_002dduplicate"><code>tabularium-table-duplicate</code></a></td><td class="printindex-index-section"><a href="Duplicating-Data.html#Structural-Duplicates">Structural Duplicates</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Duplicating-Data.html#index-tabularium_002dtable_002dduplicate_002ddata"><code>tabularium-table-duplicate-data</code></a></td><td class="printindex-index-section"><a href="Duplicating-Data.html#Data_002dOnly-Duplicates">Data-Only Duplicates</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dfirst"><code>tabularium-table-first</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dfollow_002dkey_002dnext"><code>tabularium-table-follow-key-next</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dfollow_002dkey_002dprevious"><code>tabularium-table-follow-key-previous</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dlast"><code>tabularium-table-last</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dlist"><code>tabularium-table-list</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002dtable_002dnew"><code>tabularium-table-new</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Creating-Tables-in-a-Database">Creating Tables in a Database</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dnext"><code>tabularium-table-next</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dtable_002dorder_002dfor"><code>tabularium-table-order-for</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Schema-Files-and-the-Registry">Schema Files and the Registry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dtable_002dorder_002dmode"><code>tabularium-table-order-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dprevious"><code>tabularium-table-previous</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dtable_002drebuild"><code>tabularium-table-rebuild</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Rebuilding-Tables">Rebuilding Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Undo-and-the-Kill-Ring.html#index-tabularium_002dtable_002dredo"><code>tabularium-table-redo</code></a></td><td class="printindex-index-section"><a href="Undo-and-the-Kill-Ring.html#Undo-and-Redo">Undo and Redo</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Creating-Databases-and-Tables.html#index-tabularium_002dtable_002drelabel"><code>tabularium-table-relabel</code></a></td><td class="printindex-index-section"><a href="Creating-Databases-and-Tables.html#Relabeling-and-Deleting-Tables">Relabeling and Deleting Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dtable_002dreorder"><code>tabularium-table-reorder</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Several-Tables-in-One-Database">Several Tables in One Database</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Schema-Files.html#index-tabularium_002dtable_002dreorder_002dapply"><code>tabularium-table-reorder-apply</code></a></td><td class="printindex-index-section"><a href="Schema-Files.html#Several-Tables-in-One-Database">Several Tables in One Database</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Parent-and-Child-Tables.html#index-tabularium_002dtable_002drepair_002dorphans"><code>tabularium-table-repair-orphans</code></a></td><td class="printindex-index-section"><a href="Parent-and-Child-Tables.html#Integrity">Integrity</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dset_002dfollow_002dkey"><code>tabularium-table-set-follow-key</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dtable_002dswitch"><code>tabularium-table-switch</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Switching-Between-Tables">Switching Between Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Fundamental-Concepts.html#index-tabularium_002dtable_002dtoggle_002dread_002donly"><code>tabularium-table-toggle-read-only</code></a></td><td class="printindex-index-section"><a href="Fundamental-Concepts.html#Read_002dOnly-Tables">Read-Only Tables</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Undo-and-the-Kill-Ring.html#index-tabularium_002dtable_002dundo"><code>tabularium-table-undo</code></a></td><td class="printindex-index-section"><a href="Undo-and-the-Kill-Ring.html#Undo-and-Redo">Undo and Redo</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Undo-and-the-Kill-Ring.html#index-tabularium_002dtable_002dundo_002dhistory"><code>tabularium-table-undo-history</code></a></td><td class="printindex-index-section"><a href="Undo-and-the-Kill-Ring.html#Undo-and-Redo">Undo and Redo</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Troubleshooting.html#index-tabularium_002dtable_002dundo_002dhistory-1"><code>tabularium-table-undo-history</code></a></td><td class="printindex-index-section"><a href="Troubleshooting.html#Diagnostic-Commands">Diagnostic Commands</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-U">U</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dupdate_002drow"><code>tabularium-update-row</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-V">V</th></tr>
+<tr><td class="printindex-index-entry"><a href="The-Registry.html#index-tabularium_002dview"><code>tabularium-view</code></a></td><td class="printindex-index-section"><a href="The-Registry.html#Opening-and-Closing-Databases">Opening and Closing Databases</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview-1"><code>tabularium-view</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#The-Table-View">The Table View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002daction"><code>tabularium-view-action</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Marking-Rows">Marking Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dcell_002djump_002ddown"><code>tabularium-view-cell-jump-down</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Navigation">Navigation</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Parent-and-Child-Tables.html#index-tabularium_002dview_002dchildren"><code>tabularium-view-children</code></a></td><td class="printindex-index-section"><a href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children">Navigating Between Parents and Children</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Saved-Views.html#index-tabularium_002dview_002dclear"><code>tabularium-view-clear</code></a></td><td class="printindex-index-section"><a href="Saved-Views.html#Saved-Views-in-Use">Saved Views in Use</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dadd"><code>tabularium-view-column-add</code></a></td><td class="printindex-index-section"><a href="Columns.html#Adding-and-Inserting-Columns">Adding and Inserting Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dcopy"><code>tabularium-view-column-copy</code></a></td><td class="printindex-index-section"><a href="Columns.html#Copying-Columns">Copying Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dcut"><code>tabularium-view-column-cut</code></a></td><td class="printindex-index-section"><a href="Columns.html#Copying-Columns">Copying Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002ddecimals"><code>tabularium-view-column-decimals</code></a></td><td class="printindex-index-section"><a href="Columns.html#Editing-Column-Definitions">Editing Column Definitions</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002ddelete"><code>tabularium-view-column-delete</code></a></td><td class="printindex-index-section"><a href="Columns.html#Deleting-Columns">Deleting Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dduplicate"><code>tabularium-view-column-duplicate</code></a></td><td class="printindex-index-section"><a href="Columns.html#Copying-Columns">Copying Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dduplicate_002ddata"><code>tabularium-view-column-duplicate-data</code></a></td><td class="printindex-index-section"><a href="Columns.html#Copying-Columns">Copying Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dedit"><code>tabularium-view-column-edit</code></a></td><td class="printindex-index-section"><a href="Columns.html#Editing-Column-Definitions">Editing Column Definitions</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dformula"><code>tabularium-view-column-formula</code></a></td><td class="printindex-index-section"><a href="Columns.html#Editing-Column-Definitions">Editing Column Definitions</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dinsert"><code>tabularium-view-column-insert</code></a></td><td class="printindex-index-section"><a href="Columns.html#Adding-and-Inserting-Columns">Adding and Inserting Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dmove"><code>tabularium-view-column-move</code></a></td><td class="printindex-index-section"><a href="Columns.html#Rearranging-Columns">Rearranging Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dpaste"><code>tabularium-view-column-paste</code></a></td><td class="printindex-index-section"><a href="Columns.html#Copying-Columns">Copying Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dpaste_002dappend"><code>tabularium-view-column-paste-append</code></a></td><td class="printindex-index-section"><a href="Columns.html#Copying-Columns">Copying Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002drelabel"><code>tabularium-view-column-relabel</code></a></td><td class="printindex-index-section"><a href="Columns.html#Editing-Column-Definitions">Editing Column Definitions</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002drelabel_002dat_002dpoint"><code>tabularium-view-column-relabel-at-point</code></a></td><td class="printindex-index-section"><a href="Columns.html#Editing-Column-Definitions">Editing Column Definitions</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002drename"><code>tabularium-view-column-rename</code></a></td><td class="printindex-index-section"><a href="Columns.html#Editing-Column-Definitions">Editing Column Definitions</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dcolumn_002dswap"><code>tabularium-view-column-swap</code></a></td><td class="printindex-index-section"><a href="Columns.html#Rearranging-Columns">Rearranging Columns</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002dcopy"><code>tabularium-view-copy</code></a></td><td class="printindex-index-section"><a href="Rows.html#Row-Operations-in-the-View">Row Operations in the View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002dcut"><code>tabularium-view-cut</code></a></td><td class="printindex-index-section"><a href="Rows.html#Row-Operations-in-the-View">Row Operations in the View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Saved-Views.html#index-tabularium_002dview_002ddefault"><code>tabularium-view-default</code></a></td><td class="printindex-index-section"><a href="Saved-Views.html#Saved-Views-in-Use">Saved Views in Use</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002ddelete"><code>tabularium-view-delete</code></a></td><td class="printindex-index-section"><a href="Rows.html#Row-Operations-in-the-View">Row Operations in the View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002dduplicate"><code>tabularium-view-duplicate</code></a></td><td class="printindex-index-section"><a href="Rows.html#Row-Operations-in-the-View">Row Operations in the View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002dedit"><code>tabularium-view-edit</code></a></td><td class="printindex-index-section"><a href="Rows.html#Methods-of-Entry">Methods of Entry</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Saved-Views.html#index-tabularium_002dview_002dexpunge"><code>tabularium-view-expunge</code></a></td><td class="printindex-index-section"><a href="Saved-Views.html#Saved-Views-in-Use">Saved Views in Use</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002dbackward"><code>tabularium-view-fill-backward</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002dclear"><code>tabularium-view-fill-clear</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002ddelete"><code>tabularium-view-fill-delete</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002ddown"><code>tabularium-view-fill-down</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002dforward"><code>tabularium-view-fill-forward</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002dreplace"><code>tabularium-view-fill-replace</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002dseries"><code>tabularium-view-fill-series</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dfill_002dup"><code>tabularium-view-fill-up</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Filling-Values">Filling Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dfilter_002dadd"><code>tabularium-view-filter-add</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Filter-Rules">Filter Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dfilter_002dat_002dpoint"><code>tabularium-view-filter-at-point</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Filter-Rules">Filter Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dfilter_002dremove"><code>tabularium-view-filter-remove</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Filter-Rules">Filter Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dforward_002dcell"><code>tabularium-view-forward-cell</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Navigation">Navigation</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dfreeze"><code>tabularium-view-freeze</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Frozen-Rows">Frozen Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dgoto_002dcolumn"><code>tabularium-view-goto-column</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Navigation">Navigation</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dhide_002dcolumns"><code>tabularium-view-hide-columns</code></a></td><td class="printindex-index-section"><a href="Columns.html#Column-Visibility">Column Visibility</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dadd"><code>tabularium-view-highlight-add</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Highlight-Rules">Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dbuffer"><code>tabularium-view-highlight-buffer</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Managing-Highlight-Rules">Managing Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dexpunge"><code>tabularium-view-highlight-expunge</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Saving-Highlight-Rules">Saving Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dnumeric"><code>tabularium-view-highlight-numeric</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Highlight-Rules">Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dremove"><code>tabularium-view-highlight-remove</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Managing-Highlight-Rules">Managing Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002drows"><code>tabularium-view-highlight-rows</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Highlight-Rules">Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dsave"><code>tabularium-view-highlight-save</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Saving-Highlight-Rules">Saving Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Highlighting.html#index-tabularium_002dview_002dhighlight_002dsave_002dall"><code>tabularium-view-highlight-save-all</code></a></td><td class="printindex-index-section"><a href="Highlighting.html#Saving-Highlight-Rules">Saving Highlight Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002dinsert"><code>tabularium-view-insert</code></a></td><td class="printindex-index-section"><a href="Rows.html#Row-Operations-in-the-View">Row Operations in the View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dinsert-1"><code>tabularium-view-insert</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Hand-Order">Hand Order</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Saved-Views.html#index-tabularium_002dview_002dload"><code>tabularium-view-load</code></a></td><td class="printindex-index-section"><a href="Saved-Views.html#Saved-Views-in-Use">Saved Views in Use</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dmark"><code>tabularium-view-mark</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Marking-Rows">Marking Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Menus-and-Key-Bindings.html#index-tabularium_002dview_002dmenu"><code>tabularium-view-menu</code></a></td><td class="printindex-index-section"><a href="Menus-and-Key-Bindings.html#Menus">Menus</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Mode-Reference.html#index-tabularium_002dview_002dmode-1"><code>tabularium-view-mode</code></a></td><td class="printindex-index-section"><a href="Mode-Reference.html">Mode Reference</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dmove"><code>tabularium-view-move</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Hand-Order">Hand Order</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dopen_002dform"><code>tabularium-view-open-form</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Rows-in-Detail">Rows in Detail</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Parent-and-Child-Tables.html#index-tabularium_002dview_002dparent"><code>tabularium-view-parent</code></a></td><td class="printindex-index-section"><a href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children">Navigating Between Parents and Children</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Parent-and-Child-Tables.html#index-tabularium_002dview_002dparents_002dof_002dshown"><code>tabularium-view-parents-of-shown</code></a></td><td class="printindex-index-section"><a href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children">Navigating Between Parents and Children</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Rows.html#index-tabularium_002dview_002dpaste"><code>tabularium-view-paste</code></a></td><td class="printindex-index-section"><a href="Rows.html#Row-Operations-in-the-View">Row Operations in the View</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002drefresh"><code>tabularium-view-refresh</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#View-Layout">View Layout</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Saved-Views.html#index-tabularium_002dview_002dsave"><code>tabularium-view-save</code></a></td><td class="printindex-index-section"><a href="Saved-Views.html#Saved-Views-in-Use">Saved Views in Use</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dselect_002dcolumns"><code>tabularium-view-select-columns</code></a></td><td class="printindex-index-section"><a href="Columns.html#Column-Visibility">Column Visibility</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dshow_002dcolumns"><code>tabularium-view-show-columns</code></a></td><td class="printindex-index-section"><a href="Columns.html#Column-Visibility">Column Visibility</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dshow_002dmore"><code>tabularium-view-show-more</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Paging-Through-Rows">Paging Through Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dshow_002drange"><code>tabularium-view-show-range</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Paging-Through-Rows">Paging Through Rows</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dsort_002dadd"><code>tabularium-view-sort-add</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Sort-Rules">Sort Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dsort_002dbuffer"><code>tabularium-view-sort-buffer</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Sort-Rules">Sort Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dsort_002dreverse"><code>tabularium-view-sort-reverse</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Sort-Rules">Sort Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dswap"><code>tabularium-view-swap</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Hand-Order">Hand Order</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dtoggle_002dauxiliary_002dcolumns"><code>tabularium-view-toggle-auxiliary-columns</code></a></td><td class="printindex-index-section"><a href="Columns.html#Column-Visibility">Column Visibility</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Filling-and-Replacing.html#index-tabularium_002dview_002dtoggle_002dcase_002dsensitive"><code>tabularium-view-toggle-case-sensitive</code></a></td><td class="printindex-index-section"><a href="Filling-and-Replacing.html#Replacing-Values">Replacing Values</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Columns.html#index-tabularium_002dview_002dtoggle_002dcolumn"><code>tabularium-view-toggle-column</code></a></td><td class="printindex-index-section"><a href="Columns.html#Column-Visibility">Column Visibility</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dtoggle_002dkey_002dhighlight"><code>tabularium-view-toggle-key-highlight</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Display-Settings">Display Settings</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="The-Table-View.html#index-tabularium_002dview_002dtoggle_002dstripes"><code>tabularium-view-toggle-stripes</code></a></td><td class="printindex-index-section"><a href="The-Table-View.html#Display-Settings">Display Settings</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Sorting-and-Filtering.html#index-tabularium_002dview_002dwiden"><code>tabularium-view-widen</code></a></td><td class="printindex-index-section"><a href="Sorting-and-Filtering.html#Filter-Rules">Filter Rules</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="Parent-and-Child-Tables.html#index-tabularium_002dview_002dwiden-1"><code>tabularium-view-widen</code></a></td><td class="printindex-index-section"><a href="Parent-and-Child-Tables.html#Navigating-Between-Parents-and-Children">Navigating Between Parents and Children</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex fn-letter-header-printindex" colspan="2" id="Command-and-Function-Index_fn_letter-W">W</th></tr>
+<tr><td class="printindex-index-entry"><a href="Extending-Tabularium.html#index-tabularium_002dwith_002dtable"><code>tabularium-with-table</code></a></td><td class="printindex-index-section"><a href="Extending-Tabularium.html#Tables-and-Rows">Tables and Rows</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+</table>
+<table class="index-letters-footer-printindex fn-letters-footer-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-A"><b>A</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-C"><b>C</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-D"><b>D</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-E"><b>E</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-F"><b>F</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-G"><b>G</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-H"><b>H</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-I"><b>I</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-J"><b>J</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-K"><b>K</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-L"><b>L</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-M"><b>M</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-O"><b>O</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-P"><b>P</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-R"><b>R</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-S"><b>S</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-T"><b>T</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-U"><b>U</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-V"><b>V</b></a>
+ &nbsp; 
+<a class="summary-letter-printindex" href="#Command-and-Function-Index_fn_letter-W"><b>W</b></a>
+ &nbsp; 
+</td></tr></table>
+</div>
+
+</div>
+<hr>
+
+
+
+</article>
+<nav class="pr-pager" aria-label="Chapters">
+<a class="pr-pager-previous" href="Concept-Index.html" rel="prev"><span class="pr-pager-dir">Previous</span><span class="pr-pager-title"><span class="pr-title">Concept Index</span></span></a>
+<a class="pr-pager-next" href="Variable-Index.html" rel="next"><span class="pr-pager-dir">Next</span><span class="pr-pager-title"><span class="pr-title">Variable Index</span></span></a>
+</nav>
+<footer class="pr-footer">
+<img class="pr-colophon" src="img/logo/tabularium-colophon.svg" alt="">
+<p>Copyright © 2026 Paul H. McClelland</p>
+<p class="pr-generator">Built with GNU Texinfo 7.3 and <a href="https://codefloe.com/phmcc/prelum">Prelum</a>.</p>
+</footer>
+</main>
+</body>
+</html>
