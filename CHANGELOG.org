@@ -4,6 +4,47 @@
 
 All notable changes to ~tabularium~ are documented in this file.
 
+* v0.8.0 (2026-12-13)
+
+** Added
+
+- A manual, built as Info, HTML, and a website; ~tabularium-manual~ opens it
+- Example databases, Household Expenses and an Operations Log: ~tabularium-examples-open~, ~tabularium-examples-close~, and ~tabularium-examples-build~
+- A public interface for other packages, ~tabularium-api~: ~tabularium-with-table~, ~tabularium-select-rows~, ~tabularium-insert-row~, ~tabularium-update-row~, ~tabularium-delete-rows~, ~tabularium-close-database~, ~tabularium-set-database-label~, and ~tabularium-form-post-submit-functions~
+- Error conditions for what Tabularium refuses, under ~tabularium-error~, read with ~tabularium-error-get~ and ~tabularium-error-condition~
+- Column and schema properties: =:scope=, =:ordinal=, =:order-column=, =:order-within=, =:display-column=, =:autofill=, =:aux=, =:index=, =:indices=, and =:default-sort= as a list
+- Formula helpers ~sequence~, ~letter~, and ~children~ with =:list=; ~parent~ and ~children~ over SQL-computed columns
+- ~tabularium-view-default~, ~tabularium-view-parents-of-shown~, ~tabularium-view-toggle-auxiliary-columns~, ~tabularium-form-toggle-auxiliary-fields~, ~tabularium-database-close-all~, ~tabularium-kill-ring-refresh~, and ~tabularium-table-undo-history~
+- A warning for unknown column properties
+
+** Changed
+
+- Commands, options, and faces renamed to one lexicon, object first (/e.g./, ~tabularium-database-create~, ~tabularium-database-open~, ~tabularium-table-undo~, ~tabularium-row-find~), with /form/ for /entry/, /foreign key/ for /link/, /label/ for display names, and faces without =-face=
+- Keys are never reused: integer keys are =AUTOINCREMENT=, and moving rows needs an order column
+- The package is split into modules under =lisp/=; menus, mode line, PostgreSQL, and examples load on request
+- Transient and hydra menus made to match, with =q= backing out one level
+- Keybindings reassigned across the view, form, registry, and command maps
+- Values checked alike in forms, prompts, and ~tabularium-insert-row~ / ~tabularium-update-row~
+- Messages, prompts, rule descriptions, and the mode line name tables and columns by their labels
+- SQLite uses a rollback journal by default; ~tabularium-db-sqlite-wal-mode~ restores WAL
+
+** Removed
+
+- ~tabularium-reindex~, ~tabularium-auto-reindex~, the ~tabularium-sync-~ commands, ~tabularium-import-csv~, ~tabularium-import-tsv~, ~tabularium-fn-date-add~, ~tabularium-fn-date-diff~, and ~tabularium-fn-datetime-now~
+
+** Fixed
+
+- Tables and columns named for SQL keywords
+- Schema edits (renamed, added, or edited columns and tables) leaving stale references or losing properties
+- Undo for prompted entry, quick entry, and rows referred to since
+- Text keys, scoped and multi-column foreign keys, and optional unique columns
+- Date arithmetic across daylight-saving changes, and the SQL forms of ~today~, ~days-add~, and ~age~
+- Counting with regexps on SQLite and the visible counts of typed columns
+- Filters, sorts, and exports over columns computed in Emacs Lisp
+- Import of Org tables, headerless files, and existing schema files; export of every table
+- Registry writes, marks, and databases whose tables share names
+- Menu bindings, labels, and submenu exits in transient and hydra
+
 * v0.7.1 (2026-10-02)
 
 ** Added
@@ -38,7 +79,7 @@ All notable changes to ~tabularium~ are documented in this file.
 - Measures ~:count~, ~:sum~, ~:mean~, ~:median~, ~:mode~, ~:min~, and ~:max~; the median and mode, which SQLite lacks, come from window columns
 - =t ?= describes a table, join, or pivot with its SQL, and =t o= checks for orphans
 - ~:decimals~ fixes the places a number column shows, from the schema, the wizard, the shorthand, or =| .=
-- ~tabularium-reload-schema~ loads a database's schema file again and opens it
+- ~tabularium-schema-reload~ with a prefix argument, or with no database open, loads a database's schema file again and opens it, as the way back into a database whose schema file failed to load
 - ~tabularium-column-gap~, ~tabularium-popup-width~, and ~tabularium-pivot-total-label~
 
 ** Changed
@@ -73,7 +114,7 @@ All notable changes to ~tabularium~ are documented in this file.
 
 - ~(children TABLE :sum COLUMN)~, with ~:min~ and ~:max~, aggregates a column of the rows pointing at this one, over a link of one column or several: a case's worst Clavien grade, or the nodes its procedures retrieved.  A computed column, or a sum of anything but numbers, is refused with the reason
 - A row added in a detail view (=l=) starts with its link to the parent filled in; the prompted and quick entries no longer ask for it
-- ~tabularium-define-table-order~ sets the order a database's tables are offered in by naming them, reading the database from those schemas rather than from a path written again
+- ~tabularium-define-table-order~ sets the order a database's tables are offered in by naming them, reading the database from those schemata rather than from a path written again
 - =samples/v063/=: a case log whose complications link to one another, and the composite sample with an aggregate column
 
 ** Changed
@@ -115,7 +156,7 @@ All notable changes to ~tabularium~ are documented in this file.
 
 ** Fixed
 
-- Formulas over links: ~lookup-joined~ was never registered and put the current table where the result column belonged, ~(children TABLE)~ counted against ~rowid~, and ~(parent COLUMN)~ took the first link rather than the one declaring the column
+- Formulae over links: ~lookup-joined~ was never registered and put the current table where the result column belonged, ~(children TABLE)~ counted against ~rowid~, and ~(parent COLUMN)~ took the first link rather than the one declaring the column
 - Undo restores a row with its original ~rowid~ rather than as a new row sorted to the top, an insert records the row it actually made, and an undo that cannot be applied stays in the history.  Undo suspends foreign keys while it works, so an orphan deleted by =t O= can be brought back
 - An import file one column short no longer shifts every value one place left.  File prompts refuse directories, and a schema-first import opens each prompt where the last file was found
 - The entry form saves an edited primary key, a new row appears without a refresh, and a column without ~:label~ falls back to its id rather than failing the view
@@ -172,7 +213,7 @@ All notable changes to ~tabularium~ are documented in this file.
 - ~:fk~ declares a foreign key, emitted as ~REFERENCES~ at ~CREATE TABLE~.  Deletion follows the declared referential action---~restrict~ refuses and names the table holding the children, ~cascade~ says how many will go and snapshots them so undo restores the lot
 - The =t= prefix moves between tables: =t t= switches, =t n= and =t p= step, =t l= lists them with their links, =t `= reorders, =t '= follows the key at point into the next table, =t ?= checks referential integrity, and =t == reports tables with no schema and schemata with no table
 - =l= opens the child rows of the row at point, filtered to it; =L= returns to the row left.  The rule is marked ~← PARENT~ in the rules list and removable like any other; =C-c l= clears it outright
-- Formulas reach across tables: ~(parent COLUMN)~ and ~(children TABLE)~ are rewritten into the lookups the ~:fk~ already describes, and ~(lookup-in TABLE KEY VALUE RESULT)~ names a table explicitly---XLOOKUP with the sheet given, where ~lookup~ searches only its own
+- Formulae reach across tables: ~(parent COLUMN)~ and ~(children TABLE)~ are rewritten into the lookups the ~:fk~ already describes, and ~(lookup-in TABLE KEY VALUE RESULT)~ names a table explicitly---XLOOKUP with the sheet given, where ~lookup~ searches only its own
 - A schema may name a view.  Views and tables marked ~:read-only~ refuse every writing command with a message rather than a SQLite error; =v R= toggles the property and the mode line reads =Tabularium[RO]=
 - One import command on =i i=, asking where the data is going and then what is arriving.  =i N= and =i A= answer the first question in the key; =i a= appends to the open table
 - A data import offers five ways to settle the schema---Auto-generate, Locate, Wizard, Shorthand, Manual---and a schema import offers to fill the tables it declared.  Two halves of one feature, asked from whichever end arrived at
@@ -205,7 +246,7 @@ All notable changes to ~tabularium~ are documented in this file.
 
 ** Added
 
-- Column formulas: ~tabularium-compute~ writes a computed column as an ordinary Lisp form, compiling to SQL where it can and to the existing post-fetch path where it cannot
+- Column formulae: ~tabularium-compute~ writes a computed column as an ordinary Lisp form, compiling to SQL where it can and to the existing post-fetch path where it cannot
 - The column wizard asks for a formula directly: answering =y= to "Computed?" prompts for it, checks it against the operator table, and writes the complete ~:computed (tabularium-compute ...)~ into the schema file.  It used to leave a commented stub to fill in by hand
 - ~org~ joins TSV and CSV as an export format, written pre-aligned and with pipes escaped as ~\vert{}~
 - =e c= copies the current view to the clipboard rather than a file, in any of the three formats.  With rows marked it copies those; with a prefix argument, every visible row
@@ -228,7 +269,7 @@ All notable changes to ~tabularium~ are documented in this file.
 - Registry rows with a long path and a =(missing)= tag ran past the frame
 - Almost every computed column rendered as =<<ERROR>>=.  The guard that catches a formula naming a deleted column scanned *inside* string literals, so =bulk= in ~THEN 'bulk'~ read as an unknown column---and with it every formula producing text, every date function, and every aggregate.  It now reads only the parts outside string literals, and knows its own generated identifiers
 - A compiled formula was parenthesized twice: ~((qty * price)) AS total~
-- A formula written in a schema file was never compiled.  `tabularium-define-schema' is a function, so its columns arrive quoted and the `tabularium-compute' macro inside them never runs---the literal form reached the query, which emitted =NULL= for the column.  Formulas are now compiled where they are read, so the quoted and expanded spellings behave alike
+- A formula written in a schema file was never compiled.  `tabularium-define-schema' is a function, so its columns arrive quoted and the `tabularium-compute' macro inside them never runs---the literal form reached the query, which emitted =NULL= for the column.  Formulae are now compiled where they are read, so the quoted and expanded spellings behave alike
 - A computed column added through the wizard also had a real column added to the table, and that column of nulls shadowed the formula
 - Rewriting a schema after an edit printed each column on one line, so a formula added through the wizard came out unreadable.  Both writers now render columns the same way, with `:computed' last and on its own line
 - Importing an org file with several tables took the first one in silence when reached through =i i=; both entry points now offer the choice, and both reach unnamed tables

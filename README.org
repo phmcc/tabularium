@@ -1,910 +1,124 @@
-#+TITLE: tabularium
 #+AUTHOR: Paul H. McClelland
+#+LANGUAGE: en
 #+OPTIONS: toc:nil num:nil
 
-*Structured data management in Emacs using SQL*
+#+HTML: <p align="center">
+#+HTML:   <picture>
+#+HTML:     <source media="(prefers-color-scheme: dark)" srcset="doc/img/logo/tabularium-hero-dark.svg">
+#+HTML:     <img src="doc/img/logo/tabularium-hero-light.svg" alt="Tabularium" width="480">
+#+HTML:   </picture>
+#+HTML: </p>
 
-~tabularium~ provides a scalable data entry and management system within Emacs, using SQLite as its primary backend.  It is designed to be an accessible user interface for datasets with thousands of rows and dozens of columns, in which standard Emacs tools begin to exhibit performance limitations.
+*Tabularium* is a system for the entry, inspection, and management of structured data within GNU Emacs.  Its data reside in SQL databases, and its interface consists of ordinary Emacs buffers: a tabular view of each table, a form for each row, and a registry of every known database.  It is intended for datasets of thousands to hundreds of thousands of rows, such as research registries, case logs, inventories, ledgers, and other databases in which structure is known in advance or is worth explicit declaration.
 
-* Design and Scope
-
-~tabularium~ creates a data management ecosystem within Emacs centered around paired database/schema files, tracked via a central registry.  Databases are stored within standard SQL database files, and corresponding schema files provide the structure of these databases in Elisp.  Interaction with the database is handled via built-in Emacs tools, including ~tabulated-list-mode~ for row/column display, ~forms-mode~ for data viewing/row, and ~sqlite.el~ for the database backend.  The result is something close in spirit to Microsoft Access or LibreOffice Base, but fully integrated into Emacs—leveraging Emacs's standard completion frameworks, keyboard-driven navigation, and version control support.  Several useful elements from common spreadsheet software such as Microsoft Excel and LibreOffice Calc are also implemented for ease-of-use.  An EIEIO-based backend abstraction layer adds optional support for PostgreSQL (via ~emacsql-pg~) and leaves room for future extension to other database systems.
-
-This package was developed out of a need to more adeptly handle large datasets within Emacs.  Emacs's built-in tools such as ~org-table~ and ~csv-mode~ handle human-readable tables and flat files well, but neither scales gracefully to thousands of rows with rich schemata, column-level completion, or computed columns.  Conversely, packages like ~emacsql~ provide raw database access but lack a data management interface, and ~esqlite~ offers SQLite bindings without a user-facing layer.  ~tabularium~ is designed to occupy the space between these tools and full external database applications.
+#+HTML: <p align="center">
+#+HTML:   <img src="doc/img/screenshots/overview.png" alt="Tabularium filling the screen: the cases of an operations log, filtered, sorted, and colored by five highlight rules, with a frozen row and three marked rows; beside them, the form of one case and the list of the highlight rules" width="100%">
+#+HTML: </p>
 
 * Features
 
-- *SQL-backed storage* — SQLite by default, with an extensible backend architecture
-- *Schema-driven data structure* — column types, defaults, choices, validation, and computed columns
-- *Multiple row modes* — form-based (with per-column completion), minibuffer prompts, and quick entry for high-volume workflows
-- *Rich querying* — filter, search, count, and aggregate across any column type; fuzzy find via ~completing-read~
-- *Spreadsheet operations* — undo/redo, copy/paste, dired-style marking, multi-column sort, freeze rows, fill, query-replace, column clipboard, and reindexing
-- *Completion system* — historical (frequency-ranked), recent, vocabulary (file or inline), related (contextual co-occurrence), filtered (~SQL WHERE~), custom function, and union sources
-- *Saved views* — named presets for filter, sort, and column configuration
-- *Import/export* — CSV, TSV, and org-table import; CSV/TSV export (RFC 4180-compliant)
-- *Hydra and Transient menus* — discoverable command interface
-- *Version control-friendly* — plain-text schemata and TSV export suit version control and file synchronization
+- *Schema-driven tables:* Typed columns, defaults, choices, validation, keys, and foreign keys between tables, declared in a plain Emacs Lisp schema file beside each database
+- *Multiple data entry methods:* Per-row form-based entry, sequential prompts, and quick entry of chosen columns, each with completion drawn from previous values, vocabularies, or related columns
+- *Spreadsheet-like functionality:* Sorting on several columns, progressive filters, conditional highlighting, frozen rows, marks, fills, find-and-replace, undo and redo, and a kill ring for rows and columns
+- *Computed columns:* A formula language that compiles to SQL where it can, with operators for arithmetic, text, dates, and durations
+- *Relational databases:* Uni- and bidirectional foreign keys between tables to allow for tracking of related data, as well as auto-population of values within derived columns
+- *Joins and pivot tables:* Derived tables built interactively and computed by SQL views
+- *Import and export:* Compatibility between databases and CSV, TSV, and Org tables, either as source data or destination files
+- *Menus:* Optional hydra and transient menus, and a prefix keymap for use without them
+- *Extensible API:* A documented interface through which another package declares and opens databases of its own, reads and writes their rows, and extends the form of a row, with a stated policy for the stability of every public name
 
-Default keybindings for all modes are documented in [[file:KEYBINDINGS.org][KEYBINDINGS.org]].
+See the [[https://phmcc.codefloe.page/tabularium/][full documentation]] for details.
 
 * Installation
 
-~tabularium~ is not yet available in any Emacs package repository.
+Tabularium requires GNU Emacs 29.1 or later, built with SQLite support.  It is developed at [[https://codefloe.com/phmcc/tabularium][CodeFloe]], and mirrored on [[https://github.com/phmcc/tabularium][GitHub]].  While not yet available on MELPA or NonGNU ELPA, it may be installed directly from its repository with ~package-vc~, which is part of Emacs:
 
-** With ~elpaca~ or ~straight~
+#+BEGIN_SRC emacs-lisp
+(package-vc-install
+ '(tabularium :url "https://codefloe.com/phmcc/tabularium"
+              :lisp-dir "lisp"
+              :doc "doc/tabularium.texi"))
+(require 'tabularium-menu)
+#+END_SRC
 
-Install directly from the online repository using ~elpaca~ or ~straight~:
+or with ~straight~:
 
-#+begin_src emacs-lisp
+#+BEGIN_SRC emacs-lisp
 (use-package tabularium
-  :ensure (:host codeberg :repo "phmcc/tabularium")
+  :straight (:host nil :repo "https://codefloe.com/phmcc/tabularium.git"
+             :files (:defaults "examples"))
   :config
   (require 'tabularium-menu))
-#+end_src
+#+END_SRC
 
-** Manual
+or with ~elpaca~:
 
-Alternatively, clone the repository and put the package in the Emacs load path:
+#+BEGIN_SRC emacs-lisp
+(use-package tabularium
+  :ensure (:repo "https://codefloe.com/phmcc/tabularium.git"
+           :files (:defaults "examples"))
+  :config
+  (require 'tabularium-menu))
+#+END_SRC
 
-#+begin_src emacs-lisp
-(add-to-list 'load-path "~/path/to/tabularium")
-(require 'tabularium)
-(require 'tabularium-menu)
-#+end_src
+Alternatively, a local clone of the repository may be used instead by placing its =lisp/= directory on ~load-path~ and requiring ~tabularium~.  The optional modules ~tabularium-menu~ (menus, which require ~hydra~ or ~transient~), ~tabularium-modeline~ (a mode-line indicator), ~tabularium-db-postgresql~ (a PostgreSQL backend, which requires ~emacsql-pg~), and ~tabularium-examples~ (the example databases) are not loaded with the package; each is loaded when required by the user, or, for the indicator and the examples, by one of its commands.
 
 * Quick Start
 
-** 1. Create a database
+Tabularium provides tools both to import existing data and to create databases from scratch.  As a guide, two example databases are distributed with the package, allowing the user to examine the package's facilities before any committing any personal work.
 
-#+begin_example
-M-x tabularium-create-database RET expenses RET ~/Documents/expenses.db RET
-#+end_example
+** Database creation
 
-This creates two paired files: =expenses.db= (the SQLite database) and =expenses.schema.el= (the schema definition).  An interactive wizard prompts for column definitions.
+The command ~tabularium-database-create~ creates a database of one's own, asking for its name, its file, and its columns.  The columns may be given one at a time by a wizard, or on one line via the package shorthand:
 
-Three alternate creation paths are available for non-interactive workflows:
+#+BEGIN_EXAMPLE
+date:date:req, category:choice:Food|Transport|Other, amount:number:req:dec=2
+#+END_EXAMPLE
 
-- ~tabularium-create-database-quick~ takes a one-line spec string of the form =id:type:flag id:type:flag…= (types: ~text~, ~integer~, ~number~, ~date~, ~time~, ~datetime~, ~choice~, ~boolean~; flags: ~required~/~req~, ~primary~/~pri~, ~long~, or a ~|~-separated list of choices).
-- ~tabularium-create-database-from-header~ creates a text-only schema from a pasted tab/pipe/comma-separated header row.
-- ~tabularium-create-database-from-schema-file~ uses an existing =.schema.el= as a template for a new database, like \"Save As\" for schemata.  Prompts for a new name and new database file, then writes a fresh schema mirroring every table, join, and pivot of the source, with their columns, links, saved views, highlight rules, default sort, backend choice, and table order, but pointing at the new database file (which starts empty).  The first table takes the new name; the others keep theirs, suffixed where the source still holds them, and every reference to them is renamed to match.
+The command ~tabularium-view~ then displays the table.  In view mode, =N= opens a form for a new row, =E= edits the row at point, =s s= sorts by the column at point, =f f= filters on the value at point, =e e= exports, and =SPC= opens a keymap or menu for internal functions.  The command ~tabularium-registry~ lists every known database.
 
-All four variants are also accessible from the menu under =C= (sub-keys =C=, =Q=, =H=, =S=).
+** Built-in examples
 
-** 2. Edit the schema (optional)
+The command ~tabularium-examples-open~ sets the user's own databases and registry aside and shows a registry of the two built-in example databases, building them on first use in =~/tabularium-examples/=:
 
-The wizard produces a working schema, but the generated =.schema.el= file can be refined further—for instance, to add completion sources, views, or quick-row columns.  See "Schema Files" below for the full specification.
+- *Household Expenses:* A single table of expenses, the subject of the first session of the manual, with a computed column, a saved view, and conditional highlighting
+- *Operations Log:* A fictitious surgical case log in six related tables, with foreign keys, formulae across them, hand order, autofill, a join, and a pivot table
 
-** 3. Open and use
+The command ~tabularium-examples-close~ closes the examples and restores one's own registry.  The examples require the directory =examples/= of the repository, which an installation with ~package-vc~ includes, and the ~straight~ and ~elpaca~ recipes above name in their ~:files~.
 
-#+begin_example
-M-x tabularium-open RET expenses RET
-M-x tabularium-view RET
-#+end_example
+** Keybindings
 
-From the view buffer, rows can be created, edited, sorted, filtered, marked, and exported.  Form-based row provides per-column completion; quick entry prompts only for selected columns.
+The commands of the package are most readily reached through a key (/e.g./, =C-c t=) bound to ~tabularium-command-map~, which may be set directly in the init file:
 
-* View Mode (~tabularium-view-mode~)
-
-View mode is the primary interface for browsing and manipulating rows.  It derives from ~tabulated-list-mode~ and displays rows in a columnar table.
-
-Every prompt that chooses a column or a table offers each as its label followed by its name in brackets, as =Approach [approach]= or =[P] Cases by Surgeon × Approach [pivot_cases_surgeon_id_x_approach]=: the label is what a header or a list shows, and the name what the schema and the SQL use.  Either part matches as typed, and a name or label typed out whole is accepted for its candidate; the answer is the name.  Specials such as =<<ALL>>= and =<<POINT>>= are offered as before.
-
-Every prompt's choices follow one standard.  A sentinel, a choice that stands in for something other than itself (=<<ALL>>= for every row, =<<POINT>>= for the column at point, =<<DONE>>= for the end of a list), is bracketed and drawn in ~tabularium-sentinel-face~, so it stands out among a table's columns, tables, and values and cannot be taken for one of the same spelling.  An action or a way of proceeding (=Wizard=, =Shorthand=, =Delete=) is Capitalized, as a menu item is.  A value the command takes (a type, a period, a measure, a comparison) is lowercase, spelled as the schema or spec spells it, so =year= is what =:by year= means and =count= what =(:count)= does.  In a prompt that takes several answers, a comma inside a label is shown as a low comma (=‚=), since the comma separates answers.
-
-** Navigation
-
-| Command                              | Description                                          |
-|--------------------------------------+------------------------------------------------------|
-| ~tabularium-view-forward-cell~       | Move forward to the next cell                        |
-| ~tabularium-view-backward-cell~      | Move backward to the previous cell                   |
-| ~tabularium-view-first-row~          | Jump to the first row, preserving column position    |
-| ~tabularium-view-last-row~           | Jump to the last row, preserving column position     |
-| ~tabularium-view-beginning-of-line~  | Move to the first column of the current row          |
-| ~tabularium-view-end-of-line~        | Move to the end of the current row                   |
-| ~tabularium-view-cell-jump-down~     | Jump to next row where the column value changes      |
-| ~tabularium-view-cell-jump-up~       | Jump to previous row where the column value changes  |
-| ~tabularium-view-cell-jump-forward~  | Jump right to the next column with a different value |
-| ~tabularium-view-cell-jump-backward~ | Jump left to the next column with a different value  |
-| ~tabularium-view-goto-column~        | Go to a column by name (with completion)             |
-| ~tabularium-view-goto-row~           | Go to a row by number                                |
-| ~tabularium-view-goto-id~            | Go to a row by ID                                    |
-| ~tabularium-view-row~                | View the full row at point                           |
-| ~tabularium-find~                    | Fuzzy-find a row using ~completing-read~             |
-
-Cell-jump commands accept a prefix argument to jump across multiple value transitions.
-
-** Row creation and modification
-
-| Command                        | Description                                        |
-|--------------------------------+----------------------------------------------------|
-| ~tabularium-new-row~           | Open a form for creating a new row                 |
-| ~tabularium-prompt-entry~      | Create a new row via sequential minibuffer prompts |
-| ~tabularium-quick-entry~       | Streamlined row using only quick-row columns       |
-| ~tabularium-view-edit~         | Edit row at point                                  |
-| ~tabularium-view-insert~       | Insert a new row, shifting subsequent rows         |
-| ~tabularium-view-delete~       | Delete row at point or all marked rows             |
-| ~tabularium-view-duplicate~    | Duplicate row at point or all marked rows          |
-| ~tabularium-view-copy~         | Copy row (or marked rows) to the kill ring         |
-| ~tabularium-view-cut~          | Cut row (or marked rows) to the kill ring          |
-| ~tabularium-view-paste~        | Paste at point — rows, or a column at point        |
-| ~tabularium-view-paste-append~ | Paste at end — rows, or a column at the end        |
-| ~tabularium-view-move~         | Move row (or marked rows) to a new position        |
-| ~tabularium-view-swap~         | Swap positions of two rows                         |
-| ~tabularium-reindex~           | Renumber all row IDs sequentially                  |
-
-Swapping, moving, and reindexing renumber keys, so each refuses a read-only table, and one whose key other tables link to or a join pairs rows on: those rows hold the numbers, and would follow them to other parents.
-
-** Marking
-
-| Command                         | Description                                           |
-|---------------------------------+-------------------------------------------------------|
-| ~tabularium-view-mark~          | Mark row at point or rows in the active region        |
-| ~tabularium-view-unmark~        | Unmark row at point or rows in the active region      |
-| ~tabularium-view-unmark-all~    | Unmark all rows                                       |
-| ~tabularium-view-toggle-marks~  | Toggle marks on all visible rows                      |
-| ~tabularium-view-mark-matching~ | Mark rows by substring match                          |
-| ~tabularium-view-mark-exact~    | Mark rows by exact match                              |
-| ~tabularium-view-mark-regexp~   | Mark rows by regexp match                             |
-| ~tabularium-view-mark-pattern~  | Mark rows by SQL LIKE pattern (=%= and =_= wildcards) |
-| ~tabularium-view-count-marked~  | Count marked rows                                     |
-| ~tabularium-view-action~        | Action menu on marked rows, or the row at point       |
-
-** Fill and replace
-
-| Command                                | Description                                                                     |
-|----------------------------------------+---------------------------------------------------------------------------------|
-| ~tabularium-view-fill-forward~         | Fill forward (context): propagate the value at point into the blank run below   |
-| ~tabularium-view-fill-backward~        | Fill backward (context): propagate the value at point into the blank run above  |
-| ~tabularium-view-fill-down~            | Prompted fill downward: choose column and value                                 |
-| ~tabularium-view-fill-up~              | Prompted fill upward: choose column and value                                   |
-| ~tabularium-view-fill-down-to-point~   | Fill down to point: propagate the nearest value above into blanks down to point |
-| ~tabularium-view-fill-up-to-point~     | Fill up to point: propagate the nearest value below into blanks up to point     |
-| ~tabularium-view-fill-series~          | Fill a numeric or date series downward                                          |
-| ~tabularium-view-fill-series-up~       | Fill a numeric or date series upward                                            |
-| ~tabularium-view-fill-delete~          | Delete run downward: clear consecutive same-value cells from point              |
-| ~tabularium-view-fill-delete-up~       | Delete run upward: clear consecutive same-value cells from point                |
-| ~tabularium-view-fill-replace~         | Replace run downward: set consecutive same-value cells to a prompted value      |
-| ~tabularium-view-fill-replace-up~      | Replace run upward: set consecutive same-value cells to a prompted value        |
-| ~tabularium-view-fill-clear~           | Clear through row: blank the current column from point through a target         |
-| ~tabularium-view-fill-clear-to-point~  | Clear up to row: blank the current column up to (not including) point           |
-| ~tabularium-replace-substring~         | Replace substring across selected columns                                       |
-| ~tabularium-replace-exact~             | Replace exact value across selected columns                                     |
-| ~tabularium-replace-pattern~           | Replace values matching a glob pattern across selected columns                  |
-| ~tabularium-replace-regexp~            | Replace by regexp across selected columns                                       |
-| ~tabularium-replace-query~             | Interactive query-replace with visual feedback                                  |
-| ~tabularium-toggle-case-sensitive~     | Toggle case sensitivity for replace and mark operations                         |
-| ~tabularium-replace-visible-substring~ | Replace substring in visible rows only                                          |
-| ~tabularium-replace-visible-exact~     | Replace exact value in visible rows only                                        |
-| ~tabularium-replace-visible-regexp~    | Replace by regexp in visible rows only                                          |
-| ~tabularium-replace-visible-query~     | Interactive query-replace in visible rows only                                  |
-
-*Literal text versus patterns.*  The ~*-substring~ and ~*-exact~ commands, and the substring marks and filters, treat the search term as literal text: a =%= or =_= in the term matches that character.  Only the ~*-pattern~ commands expose SQL wildcards (=%= matches any run of characters, =_= any single one), and only the ~*-regexp~ commands take an Emacs regexp.  ~tabularium-toggle-case-sensitive~ governs all of them; case-sensitive matching uses SQL =GLOB=, whose wildcards are =*= and =?= instead.
-
-** Sorting, filtering, and views
-
-| Command                                   | Description                                                     |
-|-------------------------------------------+-----------------------------------------------------------------|
-| ~tabularium-view-sort-reverse~            | Sort by the column at point (toggles direction; index fallback) |
-| ~tabularium-view-sort-index~              | Sort by the index (primary-key) column (toggles direction)      |
-| ~tabularium-view-sort-add~                | Add a sort rule (column + direction)                            |
-| ~tabularium-view-sort-cycle~              | Cycle a sort rule's direction (asc ↔ desc)                      |
-| ~tabularium-view-sort-remove~             | Remove a sort rule, or all (=<<ALL>>= sentinel)                 |
-| ~tabularium-view-sort-remove-all~         | Remove every sort rule                                          |
-| ~tabularium-view-sort-buffer~             | Open the interactive Sort Rules List buffer                     |
-| ~tabularium-view-filter-add~              | Add a filter rule — prompts for the filter type                 |
-| ~tabularium-view-filter-at-point~         | Filter on the value of the cell at point (exact)                |
-| ~tabularium-view-filter-substring~        | Substring filter rule over one or more columns                  |
-| ~tabularium-view-filter-exact~            | Exact-match filter rule (matches whole cell value)              |
-| ~tabularium-view-filter-numeric~          | Numeric comparison filter (>, >=, <, <=, =, !=)                 |
-| ~tabularium-view-filter-buffer~           | Open the interactive Filter Rules List buffer                   |
-| ~tabularium-view-filter-cycle-connective~ | Cycle a rule's logical connective (AND/OR/AND NOT/OR NOT)       |
-| ~tabularium-view-filter-remove~           | Remove a filter rule, or all (=<<ALL>>= sentinel)               |
-| ~tabularium-view-filter-remove-all~       | Remove every filter rule                                        |
-| ~tabularium-select-view~                  | Select and apply a saved view from the schema                   |
-| ~tabularium-view-save~                    | Save the current visible state as a numbered or named view      |
-| ~tabularium-view-clear~                   | Clear all filters, sort rules, and column visibility            |
-
-Sorting, filtering, and highlighting share one *rules* paradigm.  For sorting, ~tabularium-view-sort-add~ (~s a~) adds a column as a sort key, ~tabularium-view-sort-reverse~ (~s s~) makes the column at point the sole sort key — descending first, toggling on repeat, the keyboard equivalent of a header click and falling back to the index column when point is not on a sortable column — ~tabularium-view-sort-index~ (~s `~) does the same for the index column, ~tabularium-view-sort-cycle~ (~s c~) toggles one key's direction, and ~tabularium-view-sort-remove~ (~s x~) drops one key or all of them, while ~tabularium-view-sort-remove-all~ (~s X~) drops every key at once.  Sorting is keyboard-driven (there is no header-click sorting); a saved view is the way to persist a sort.  ~tabularium-view-sort-buffer~ (~s l~) opens the *Sort Rules List* buffer, an interactive list of every key in priority order with its direction, where keys can be inserted at point (~I~) or added at the end (~A~), marked, removed (~x~, or ~X~ for all), re-entered, have their direction cycled (~c~), navigated with ~TAB~/~S-TAB~, and be reordered with ~M-p~/~M-n~ (or ~M-<up>~/~M-<down>~).
-
-~tabularium-view-filter-add~ (bound ~f a~) is a single entry point that prompts for the filter type — substring, exact, numeric, or datetime — and runs the matching command, parallel to the ~h a~ highlight dispatcher; the substring filter is also directly available as ~f s~ and the datetime filter as ~f t~, with ~f u~ and ~f d~ keeping rows whose value is unique or duplicated.  ~tabularium-view-filter-datetime~ covers date, time, and datetime columns in one command (ISO strings order chronologically as text) with ~before~, ~after~, ~exact~, and ~range~ comparisons.  Filter and highlight share one rule-type vocabulary under matching keys — ~s~ substring, ~e~ exact, ~r~ regexp, ~n~ numeric, ~t~ datetime — so the same letter means the same thing under either prefix.  Regexp filtering needs a backend with a regexp operator: PostgreSQL matches with ~~~ / ~~*~, while the built-in SQLite backend reports that it has none (SQLite parses the operator but ships no implementation, and Emacs cannot register one), so there use the regexp *highlight* rule, which matches in Emacs.  Duplicates stays highlight-only.  Filter rules carry a scope.  A row rule keeps rows whose column satisfies a test; a column rule — ~tabularium-view-filter-column~ (~f |~) — keeps columns in which some cell does, so ~any value~ hides columns that are empty in the current view.  Both live in one stack and combine with the same connectives, and rule listings mark scope with brackets: ~[price] > 20~ selects rows, ~{*} > 20~ selects columns.  A column rule is judged over every row by default, or over a single row index or a range (~5-9~), and may be scoped to particular columns rather than every one — so a rule can hide only ~{notes,tags}~ and leave the rest untouched — with the two axes shown together as ~[5-9]{notes,tags}~; over every row and column it reads simply ~{*}~.  These restrictions belong to the ~f a~ dispatcher, which prompts for both for full control; the direct keys, ~f |~ among them, skip them for speed and act over every row and column.  Choosing columns by what they are *called* is a separate operation: ~tabularium-view-select-columns~ (~| /~) keeps the columns whose name or label matches a pattern and hides the rest, with a prefix argument to invert.  ~tabularium-view-filter-at-point~ (~f f~) is a shortcut that filters on the value of the cell at point.  Filter rules are progressive: the first call sets a base, and each subsequent call prompts for a logical connective (AND, OR, AND NOT, OR NOT) so the stack reads as a boolean expression.  The modeline shows it compactly — ~(genre = Fiction) ∧ (price > 20)~ — eliding the middle when more than three rules are active.  ~tabularium-view-filter-buffer~ (bound ~f l~) opens the *Filter Rules List* buffer: an interactive list of every rule numbered in evaluation order, with the connective in its own ~Op~ column.  From it, ~I~ inserts a rule at point and ~A~ adds one at the end, ~m~/~u~/~U~/~t~ mark and unmark rules, ~x~ removes the marked ones (~X~ removes every rule), ~c~ cycles the connective of the rule at point, ~RET~ modifies a rule, and ~M-p~/~M-n~ (or ~M-<up>~/~M-<down>~) move a rule up or down (keeping each line's connective), while ~TAB~/~S-TAB~ navigate — a roomier counterpart to the single-line modeline summary, parallel to the Sort and Highlight Rules List buffers.
-
-** Column operations
-
-| Command                                 | Description                                                 |
-|-----------------------------------------+-------------------------------------------------------------|
-| ~tabularium-view-column-add~            | Add a new column at the end (full schema wizard prompts)    |
-| ~tabularium-view-column-delete~         | Delete one or more columns                                  |
-| ~tabularium-view-column-edit~           | Edit column properties through the full wizard (pre-filled) |
-| ~tabularium-view-column-insert~         | Insert a new column at a chosen position (full wizard)      |
-| ~tabularium-view-column-duplicate~      | Copy a column's definition, and its values if wanted        |
-| ~tabularium-view-column-duplicate-data~ | Copy a column's values alone, into a text column            |
-| ~tabularium-view-column-move~           | Move columns to follow a chosen column                      |
-| ~tabularium-view-column-swap~           | Swap two columns                                            |
-| ~tabularium-view-column-copy~           | Copy columns to the column kill ring                        |
-| ~tabularium-view-column-cut~            | Cut columns (copy then delete)                              |
-| ~tabularium-view-column-paste~          | Paste columns before a chosen column (defaults to point)    |
-| ~tabularium-view-column-paste-append~   | Append columns at the end                                   |
-| ~tabularium-view-toggle-column~         | Toggle visibility of a column                               |
-| ~tabularium-view-hide-columns~          | Hide multiple columns                                       |
-| ~tabularium-view-show-columns~          | Show selected hidden columns (inverse of hide)              |
-| ~tabularium-view-show-only-columns~     | Show only selected columns, hiding all others               |
-| ~tabularium-view-show-all-columns~      | Show all columns                                            |
-| ~tabularium-view-reorder-columns~       | Interactively reorder columns                               |
-| ~tabularium-view-reset-column-order~    | Reset to schema-defined order                               |
-| ~tabularium-view-move-column-left~      | Move the current column one position left (undoable)        |
-| ~tabularium-view-move-column-right~     | Move the current column one position right (undoable)       |
-
-** Math and statistics
-
-| Command                                   | Description                           |
-|-------------------------------------------+---------------------------------------|
-| ~tabularium-aggregate-sum~                | Sum of a numeric column               |
-| ~tabularium-aggregate-visible-sum~        | Sum of visible rows only              |
-| ~tabularium-aggregate-min-max~            | Minimum and maximum values            |
-| ~tabularium-aggregate-mean-sd~            | Mean ± standard deviation             |
-| ~tabularium-aggregate-median-iqr~         | Median [Q1, Q3] (interquartile range) |
-| ~tabularium-aggregate-column-summary~     | Comprehensive column statistics       |
-| ~tabularium-aggregate-visible-min-max~    | Min/max of visible rows only          |
-| ~tabularium-aggregate-visible-mean-sd~    | Mean ± SD of visible rows only        |
-| ~tabularium-aggregate-visible-median-iqr~ | Median [Q1–Q3] of visible rows only   |
-
-** View expansion
-
-| Command                            | Description                                           |
-|------------------------------------+-------------------------------------------------------|
-| ~tabularium-view-show-more~        | Show more rows (one additional page)                  |
-| ~tabularium-view-show-all~         | Show all rows (remove page limit)                     |
-| ~tabularium-view-show-all-in-view~ | Show all rows passing the active filter (keep filter) |
-| ~tabularium-view-show-range~       | Show rows within an ID range                          |
-| ~tabularium-view-reset-limit~      | Reset to default page size                            |
-
-** Freeze, undo/redo, and other
-
-| Command                        | Description                                   |
-|--------------------------------+-----------------------------------------------|
-| ~tabularium-view-freeze~       | Freeze marked rows, or the row at point       |
-| ~tabularium-view-unfreeze~     | Unfreeze marked rows, or the row at point     |
-| ~tabularium-view-unfreeze-all~ | Unfreeze all frozen rows                      |
-| ~tabularium-undo~              | Undo the last database operation              |
-| ~tabularium-redo~              | Redo the last undone operation                |
-| ~tabularium-kill-ring-view~    | View contents of the kill ring                |
-| ~tabularium-view-refresh~      | Refresh the view buffer and reload the schema |
-| ~tabularium-view-menu~         | Open the hydra or transient menu              |
-
-Frozen rows always render at the top of the view, regardless of filter or sort.  A small dot (=∙=) marker in the leftmost indicator column distinguishes them from the regular rows beneath.
-
-*Undo scope.* Each table keeps its own undo history, so undoing in one table never reverses work done in another.  The exception is a delete that reaches other tables through a link.  Deleting a row also removes (~cascade~) or unlinks (~set-null~) the rows that point at it, and theirs in turn, as far as the links go.  That delete is a single operation in every table it touched: it is recorded in each of their histories, and undoing or redoing it from any one of them restores or removes the rows in all of them together.  Cutting a row with =X= is recorded the same way.  A new action in any of those tables ends the redo in all of them, since the others can no longer assume the state it would redo from.
-
-** Schema access (from view mode)
-
-| Command                    | Description                                   |
-|----------------------------+-----------------------------------------------|
-| ~tabularium-schema-edit~   | Edit the schema file for the current database |
-| ~tabularium-schema-view~   | Display the schema in a read-only buffer      |
-| ~tabularium-schema-reload~ | Reload the schema after external edits        |
-| ~tabularium-schema-switch~ | Switch to a different database                |
-
-* Entry Mode (~tabularium-entry-mode~)
-
-Entry mode provides a form-based interface for creating and editing individual rows.  Each column is displayed on its own line with its prompt label, and completion is available where configured in the schema.
-
-Three entry methods are available:
-
-- *Form entry* — opens a dedicated buffer with all columns laid out vertically; best for complex schemas and careful data entry.
-- *Prompt entry* — prompts for each column sequentially in the minibuffer; suitable for quick keyboard-driven entry.
-- *Quick entry* — prompts only for columns listed in ~:quick-entry-fields~; ideal for high-volume entry with consistent defaults.
-
-The ~tabularium-entry-method~ variable controls the default method; a prefix argument before any entry command invokes the alternative.
-
-The form opens in =*Tabularium Form Entry*=, titled by the table's label.  Its labels take the width of the longest, up to ~tabularium-entry-label-max-width~; a longer label, and a value that runs past the box, is cut short with an ellipsis.
-
-** Commands
-
-| Command                        | Description                                        |
-|--------------------------------+----------------------------------------------------|
-| ~tabularium-entry-next-field~  | Move to the next column                            |
-| ~tabularium-entry-prev-field~  | Move to the previous column                        |
-| ~tabularium-entry-edit-field~  | Edit column at point with completion, then advance |
-| ~tabularium-entry-set-default~ | Set current column to its default value            |
-| ~tabularium-entry-reset-field~ | Reset current column to empty                      |
-| ~tabularium-entry-submit~      | Submit the form and save the row                   |
-| ~tabularium-entry-cancel~      | Cancel the form without saving                     |
-| ~tabularium-entry-new~         | Save current row and open a new blank form         |
-| ~tabularium-entry-insert~      | Insert a new row at the current row's position     |
-| ~tabularium-entry-duplicate~   | Save current row and open a duplicate for editing  |
-| ~tabularium-entry-delete~      | Delete the current row being edited                |
-| ~tabularium-entry-next-entry~  | Save current row and move to the next one          |
-| ~tabularium-entry-prev-entry~  | Save current row and move to the previous one      |
-| ~tabularium-entry-goto-view~   | Save and switch to the view buffer                 |
-| ~tabularium-entry-goto-entry~  | Center the view on this row without saving         |
-
-* Registry Mode (~tabularium-registry-mode~)
-
-The registry tracks all known databases.  ~M-x tabularium-registry~ displays a listing with each database's name, schema status, and file path.  From this buffer, databases can be opened, viewed, created, registered, renamed, deleted (registry row only), or expunged (registry row + files).  Rows can be marked dired-style (~m~/~u~/~U~/~t~) so the action keys operate on a set; the mark column shows ~*~ on a marked row and ~+~ on the database that is currently open (~*~ wins if both apply).  Opening a database re-sorts the listing with that database at the top and leaves point on it.
-
-The registry persists across sessions in =registry.eld= (stored under ~user-emacs-directory~ or ~no-littering-var-directory~ if available).
-
-* Schema Files
-
-Each database is paired with a =.schema.el= file that defines its structure.  This file is an ordinary Elisp file evaluated at database load time.
-
-** Anatomy
-
-#+begin_src emacs-lisp
-(tabularium-define-schema "expenses"
-  :file "~/Documents/expenses.db"
-  :columns
-  '((:id row_id :type integer :label "ID" :pk t :width 5)
-    (:id date :type text :label "Date" :default today :width 12)
-    (:id category :type choice :label "Category" :width 12
-     :choice ("Food" "Transport" "Utilities" "Entertainment" "Other"))
-    (:id amount :type number :label "Amount" :width 10)
-    (:id description :type text :label "Description" :width 30
-     :complete historical))
-  :quick-entry-columns '(date category amount description)
-  :default-sort 'asc
-  :views
-  '((:name "Recent"
-     :filter (:column date :op ">=" :value "2024-01-01")
-     :sort ((date . desc)))
-    (:name "High Value"
-     :filter (:column amount :op ">" :value "100")
-     :columns (date category amount)
-     :default t)))
-#+end_src
-
-** Several tables
-
-A schema file may define more than one schema on the same =:file=, each a table of that database.  Naming them sets the order they are offered in:
-
-#+begin_src emacs-lisp
-(tabularium-define-table-order "cases" "procedures" "catalog")
-#+end_src
-
-That is the order =t t= offers and =t n= steps through, and the first name is the table the database opens on.  A table left unnamed keeps its declared place, after those that are named.  The call goes below the schemas it names, since the database is read from them rather than written again.
-
-** Copying databases, tables, and columns
-
-Duplication copies the scaffold first, then asks whether the data comes along.  =+= in the registry copies a database's tables, joins, and pivots under new names, then asks whether their rows follow; =t += copies a table and asks the same; =c += copies a column's definition, asks where the copy goes, and asks whether its values come too.  A copy is named as its original is, its key numbered on (=cases_2=) and its label numbered as Emacs numbers a buffer whose name is taken (=Cases<2>=).
-
-=_= copies the data alone, as text.  =_= in the registry makes a new database with a table for every table, join, and pivot of the original; =t _= makes a table of one, and =c _= a column.  Every value is copied as the table shows it, computed ones included, into text columns with no links, formulas, types, or constraints, and each table copied has a key of its own.
-
-** Joins and pivots
-
-A join or a pivot is a schema with a spec in place of rows of its own.  Each is compiled to a SQLite view, checked against its spec whenever the database connects, and read like any other table: sorting, filtering, highlighting, counting, and export all apply.  Both are read-only.  The spec is edited in the schema file (=. .=), and =t D= deletes the view without touching the rows it reads.  The column header marks which is which, amber for a join and blue for a pivot, and =t ?= describes either, as it describes any table.
-
-A join sets tables side by side.  =t J= builds one from the tables of the database, and writes a spec of this shape, each later entry naming its own column and the base's with ~:on~:
-
-#+begin_src emacs-lisp
-(tabularium-define-schema "join_l_cases_patients"
-  :file "~/data/caselog.db"
-  :label "[J] Cases ⋈ Patients"
-  :read-only t
-  :join '((:table "cases" :columns (case_id op_date procedure))
-          (:table "patients" :columns (name mrn)
-           :on (patient_id patient_id) :join-type left)))
-#+end_src
-
-A pivot folds one table, or a join, into groups.  =t P= builds one:
-
-#+begin_src emacs-lisp
-(tabularium-define-schema "pivot_cases_surgeon_id_op_date_year_x_approach"
-  :file "~/data/caselog.db"
-  :label "[P] Cases by Surgeon, Date (year) × Approach"
-  :read-only t
-  :pivot '(:source "cases"
-           :rows (surgeon_id (op_date :by year))
-           :across approach
-           :values ("Open" "Laparoscopic" "Robotic")
-           :measures ((:count) (:sum ebl) (:mean los))
-           :totals t))
-#+end_src
-
-| Key         | Meaning                                                                                                                                                       |
-|-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ~:source~   | The table or join grouped, in the same database                                                                                                               |
-| ~:rows~     | The columns rows are grouped by, each a column or ~(COLUMN :by X)~: a period for a date (~year~, ~quarter~, ~month~, ~week~, ~day~), a bin width for a number |
-| ~:across~   | Optional.  The column whose values become columns, grouped as a row field may be                                                                              |
-| ~:values~   | The values of ~:across~ given columns, each a value or ~(VALUE . LABEL)~, with ~nil~ for a blank.  A ~choice~ column defaults to its choices                  |
-| ~:measures~ | What each cell holds: ~(:count)~, ~(:count COLUMN)~, or ~(:sum COLUMN)~ with ~:mean~, ~:median~, ~:mode~, ~:min~, and ~:max~.  A count of rows by default     |
-| ~:totals~   | With ~:across~, a column per measure over every value, listed or not                                                                                          |
-
-The name =t P= offers says what the pivot groups by and what it measures, as =[P] Cases by Date (year) × Procedure: n, Σ EBL=, so two pivots of one table differ by name; a name or key already in use in the database takes the numbered suffix, as does a join's.
-
-The values of ~:across~ are written into the spec rather than read from the data, so a value first entered later does not reshape a pivot whose columns saved views, highlights, and hidden columns refer to.  Such a value is counted in the total column, and =t ?= names it.  ~tabularium-pivot-max-values~ bounds how many values may be given columns.
-
-Groups and measures may use computed columns whose formulas compile to SQL, links included, so ~(parent division)~ on the cases groups them by their surgeon's division.  A column computed in Emacs Lisp cannot be grouped or aggregated in SQL, and is refused.  A row field that is a link shows the parent's ~:display~ columns beside the key.  A sum over no rows is 0, and a mean, median, mode, least, or greatest of none is empty; ~tabularium-pivot-decimals~ sets the places a mean or median is rounded to and shown with.  A pivot's headings write its measures as its name does, short: =Open: n=, =Open: Σ EBL=, =Open: mean LOS=, and the total column as ~tabularium-pivot-total-label~ gives it, =T= by default.  SQLite has neither a median nor a mode, so each is read from window functions: a median averages the middle one or two of a group's values in order, and a mode is the most frequent value that is not empty, of several equally frequent the one that sorts first.  A mode may be taken of a column of any type.
-
-A spec is checked before its view is built, and a mistake is named in its own terms, where SQLite would accept the view and fail when it is read.  A table a join or pivot reads cannot be deleted, nor can a column it reads be deleted or renamed; the join or pivot is named, to be edited or deleted first.  A change of rows in the source, a cascade included, appears in the pivot when it is next refreshed, since the view is computed when read.
-
-** Column types
-
-| Type       | Description                                          |
-|------------+------------------------------------------------------|
-| ~text~     | Free-form text                                       |
-| ~integer~  | Whole numbers (auto-increment if primary)            |
-| ~number~   | Decimal numbers                                      |
-| ~date~     | Date values (YYYY-MM-DD)                             |
-| ~time~     | Time-of-day values (HH:MM or HH:MM:SS)               |
-| ~datetime~ | Timestamp values (YYYY-MM-DD HH:MM[:SS] or with `T') |
-| ~choice~   | Constrained selection from ~:choice~                 |
-| ~boolean~  | Constrained yes/no pair                              |
-
-** Column properties
-
-| Property        | Type         | Description                                                                 |
-|-----------------+--------------+-----------------------------------------------------------------------------|
-| ~:id~           | symbol       | Column identifier (required)                                                |
-| ~:type~         | symbol       | One of the types listed above                                               |
-| ~:label~        | string       | Display label                                                               |
-| ~:pk~           | boolean      | Marks the row-ID column — exactly one column per schema (see below)         |
-| ~:required~     | boolean      | Column cannot be left empty                                                 |
-| ~:width~        | integer      | Column width in view mode                                                   |
-| ~:decimals~     | integer      | Decimal places a number column is shown with; the stored value is unchanged |
-| ~:default~      | any          | Default value (~today~, ~now~, a function, or a literal)                    |
-| ~:choice~       | list         | Valid options for ~choice~ type                                             |
-| ~:boolean-pair~ | list         | Canonical (true false) pair for ~boolean~ type                              |
-| ~:computed~     | string/plist | SQL expression or Elisp function                                            |
-| ~:complete~     | symbol/plist | Completion source (see below)                                               |
-| ~:long~         | boolean      | Open dedicated editing buffer for multi-paragraph text                      |
-| ~:pattern~      | string       | Regexp the entered value must match                                         |
-| ~:pattern-help~ | string       | Error message shown on ~:pattern~ mismatch (otherwise generated)            |
-| ~:validate~     | function     | =(lambda (value) ...)= returning nil if valid, or an error string           |
-
-The ~:default~ value ~now~ is interpreted relative to the column type: ~time~ columns receive the current time per ~tabularium-time-format~; ~date~ columns receive today's date per ~tabularium-date-format~; ~datetime~ columns and any other type receive the current timestamp per ~tabularium-datetime-format~.
-
-*Row ID.* Exactly one column per schema carries ~:pk t~ — it holds each row's *row ID*, the integer that uniquely identifies the row and that move, sort, mark, undo/redo, and export all use to refer to rows.  When the creation wizard or importer adds this column automatically it names it ~row_id~ with the label ~ID~; you may instead mark any column of your own ~:pk t~.  "Row ID" is the value/concept; "column id" or "column id" (the ~:id~ keyword every column carries) is a separate thing — every column has a ~:id~, but only the primary column's value is a row ID.
-
-Storage of date / time / datetime values: SQLite columns are TEXT in ISO 8601 form (lexically sortable); PostgreSQL columns use the native DATE, TIME, and TIMESTAMP types respectively.  Datetime input accepts either a space (~2026-05-18 14:30:00~) or a T (~2026-05-18T14:30:00~) between the date and time portion; output is always emitted with a space.
-
-Validation runs in this order on every prompted edit: type check → ~:pattern~ → ~:validate~.  The first failure short-circuits and the message is shown inline; the prompt re-loops with the rejected value as the initial input so the user can correct it.  Empty input always passes validation so a column can be cleared.  Pattern matching is always case-sensitive; write the regexp's character classes accordingly (=[A-Za-z]+= rather than =[A-Z]+= when both cases should match).
-
-** Completion sources
-
-The ~:complete~ property configures intelligent completion during data entry.
-
-| Type         | Syntax                                            | Description                                                 |
-|--------------+---------------------------------------------------+-------------------------------------------------------------|
-| ~historical~ | ~:complete historical~                            | Frequency-ranked past rows                                  |
-| ~recent~     | ~:complete recent~                                | Recency-ranked past rows                                    |
-| ~vocabulary~ | ~:complete (:type vocabulary :source "file.txt")~ | External file (one value per line) or inline ~:values~ list |
-| ~related~    | ~:complete (:type related :column surgeon)~       | Values co-occurring with another column's current value     |
-| ~filtered~   | ~:complete (:type filtered :where "active = 1")~  | Historical values filtered by ~SQL WHERE~                   |
-| ~function~   | ~:complete (:type function :fn my-fn)~            | Custom Elisp function receiving column name and context     |
-| ~union~      | ~:complete (:type union :sources (...))~          | Combine multiple sources; duplicates removed                |
-
-All types accept an optional ~:limit N~ to cap the candidate count.  Related completion supports ~:autofill t~ to pre-fill with the most frequent co-occurring value.
-
-A shorthand syntax is also available: ~(:complete (vocabulary "~/codes.txt"))~, ~(:complete (related columnX))~, etc.
-
-** Saved views
-
-Views are defined in the ~:views~ property of the schema as a list of plists.  Each view may specify ~:name~, ~:filter~ (with ~:column~, ~:op~, ~:value~), ~:sort~ (list of =(column . direction)= pairs), ~:columns~ (list of visible columns), and ~:default t~ (applied on open).
-
-** Highlighting (conditional formatting)
-
-Tabularium can highlight matching rows or cells in view mode.  There are two ways to set highlights up: interactively from the view buffer, and declaratively in the schema file.
-
-*** Interactive highlighting
-
-The ~h~ prefix in view mode applies highlight rules to the current table, additively — each new rule stacks on top of the previous ones.  When several rules match the same cell their faces *stack*: the palette is grouped into three independent categories — a background color, a foreground color, and a style attribute — and each face sets only its own attribute, so a cell can carry one of each at once and a later rule never wipes out an earlier one.  The faces are named for their category: ~tabularium-highlight-bg-*~, ~tabularium-highlight-fg-*~, and ~tabularium-highlight-style-*~.  Each rule command prompts for the columns it should target.
-
-| Key   | Command                                | Effect                                                   |
-|-------+----------------------------------------+----------------------------------------------------------|
-| ~h h~ | ~tabularium-view-highlight-rows~       | quick-highlight marked rows (or the row at point)        |
-| ~h \~ | ~tabularium-view-highlight-column~     | quick-highlight the column at point                      |
-| ~h c~ | ~tabularium-view-highlight-columns~    | quick-highlight chosen columns                           |
-| ~h a~ | ~tabularium-view-highlight-new~        | new rule — prompts for the rule type                     |
-| ~h n~ | ~tabularium-view-highlight-numeric~    | cells matching a comparison (~>~ ~<~ ~>=~ ~<=~ ~=~ ~!=~) |
-| ~h d~ | ~tabularium-view-highlight-duplicates~ | cells whose value is duplicated in a column              |
-| ~h r~ | ~tabularium-view-highlight-regexp~     | cells whose text matches a regexp                        |
-| ~h l~ | ~tabularium-view-highlight-buffer~     | opens the Highlight Rules List buffer                    |
-| ~h x~ | ~tabularium-view-highlight-remove~     | removes rules (all, unsaved, or one)                     |
-| ~h X~ | ~tabularium-view-highlight-expunge~    | expunges saved rules from the schema                     |
-| ~h .~ | ~tabularium-view-highlight-save~       | saves one runtime rule into the schema file              |
-| ~h >~ | ~tabularium-view-highlight-save-all~   | saves the whole view's highlight state                   |
-
-For quick on-the-fly work, three commands need only a face: ~h h~ tints the marked rows (or the row at point), ~h \~ tints the column under point, and ~h |~ tints columns chosen from the selector.  Each adds a real rule to the list, so it can be removed, reordered, modified, or saved like any other.  ~h a~ is the full dispatcher: it prompts for the rule type and runs the matching command.  As with the filter dispatcher, it can scope a rule — a column rule to particular columns (tinting only those), a row or value rule to particular rows.  The typed rule commands (~h s~, ~h e~, ~h r~, ~h n~, ~h t~, ~h d~) each prompt for the target columns with a comma-separated ~completing-read-multiple~ selector — the ~<<ALL>>~ sentinel, or an empty answer, targets every visible column — and echo the chosen columns back in a ~[...]~ hint.  This is the same column-selection paradigm the filter and mark commands use: pick one column, several, or all.  Each command then prompts for a face, chosen from ~tabularium-highlight-faces~ — a customizable palette whose default rows are grouped ~bg:~, ~fg:~, and ~style:~, with the same ten WCAG-AAA hues offered for both color categories.
-
-The ~h n~ numeric command offers only columns where a comparison is meaningful — integer, number, date, time, and datetime.  Because ISO date/time strings order chronologically as text, the same comparison expresses "later than" / "earlier than" for date, time, and datetime columns without a separate command.
-
-All rules are numbered in evaluation order — saved rules first as the stable base, runtime rules layered on top — so the stacking hierarchy is visible.  ~h x~ removes rules: its prompt lists every rule — runtime and saved alike — and offers ~<<ALL>>~ (the default — remove every rule), ~<<UNSAVED>>~ (remove only the session's unsaved rules), and each individual rule.  Removing a saved rule only *hides* it in the current view — the schema is never mutated, so reopening the database brings every saved rule back.  ~h .~ persists one chosen runtime rule, ~h >~ persists the whole view state (runtime rules added, hidden rules dropped), and ~h X~ expunges every saved rule; these three are the only highlight commands that write the schema file.  Adding and removing rules is tracked by undo/redo.
-
-Highlight rules carry the same three scopes.  ~h a~ asks what to highlight — ~rows~, ~columns~, or ~values~ — before the rule type, so one test can tint a whole row when its column matches (~[health] = Struggling~), a whole column when any of its cells match (~{light}~, optionally judged over chosen rows), or only the cells that matched (~<location> ≈ /Bedroom/~).  Pressing ~RET~ on a rule in either list buffer re-enters that workflow from the top, scope prompt included.
-
-~h l~ opens the *Highlight Rules List* buffer, an interactive list of every rule numbered in evaluation order with "Saved?" and "Format" columns — the latter naming the rule's face (~bg: Red~, ~fg: Green~, ~style: Bold~) and rendered in that face, so it is clear at a glance which rule produces which formatting.  The same swatch appears in the rule selectors, such as the one ~h x~ uses.  From it, ~I~ inserts a rule at point and ~A~ adds one at the end, ~m~/~u~/~U~/~t~ mark and unmark rules, ~x~ removes the marked rules (or the one at point), ~RET~ modifies a rule, ~M-p~/~M-n~ move a rule within its group and ~TAB~/~S-TAB~ navigate, ~.~ saves the marked rules, ~>~ saves all, and ~X~ expunges — rule management in one place.  The buffer refreshes automatically as the rules change.
-
-Rules added interactively live only in the current session until ~h .~ or ~h >~ writes them into the schema's ~:highlight~ property, the same way ~v .~ persists a saved view.
-
-*** Declarative highlighting
-
-The ~:highlight~ schema property holds a list of rule plists, applied to every view of the database.  Each rule is a plist with ~:scope~ ~row~ or ~cell~ and a ~:face~ to apply.  Every rule that matches contributes its face; the faces stack in evaluation order (runtime rules ahead of schema rules), so later faces win any conflicting attribute.
-
-Row rules use ~:test~, a function receiving the row alist:
-
-#+begin_src elisp
-:highlight
-'((:scope row
-   :test (lambda (row) (equal (alist-get 'status row) "Overdue"))
-   :face error))
-#+end_src
-
-Cell rules use ~:column~ to name the target column.  They can match with a ~:test~ function (receiving the cell value and row alist), a ~:value~ literal-equality shorthand, or a ~:builtin~ keyword naming one of the built-in rule types (~compare~, ~duplicates~, ~regexp~, ~all~) — the same types the interactive ~h~ commands generate.  A row-scoped ~:builtin rows~ rule, carrying ~:row-ids~, matches a fixed set of rows by primary key — this is what the quick ~h h~ command produces:
-
-#+begin_src elisp
-:highlight
-'((:scope cell :column status :value "Open"    :face success)
-  (:scope cell :column status :value "Closed"  :face shadow)
-  (:scope cell :column amount :builtin compare
-   :op ">" :operand "10000" :face warning)
-  (:scope cell :column tags :builtin duplicates :face tabularium-highlight-bg-blue))
-#+end_src
-
-Cell rules can co-exist with row rules; cell faces are applied to the cell text, while row faces are applied via overlay.  Mark and freeze overlays sit on top of highlighting.
-
-** Schema modification
-
-Columns can be added, deleted, or edited interactively from view mode.  These operations update both the SQLite database and the schema file.  The schema file can also be edited directly and reloaded without restarting.
-
-** Computed-column formulas
-
-A computed column is written as a formula:
-
-#+begin_src emacs-lisp
-(:id total :label "Total" :type number
-     :computed (tabularium-compute (* qty price)))
-#+end_src
-
-The formula is an ordinary Lisp form.  A symbol in head position names an operator from the table below; any other bare symbol is a column, resolved against the row.  In the column wizard, answering =y= to "Computed?" prompts for the formula and supplies the ~tabularium-compute~ wrapper.
-
-Two backends, chosen automatically.  When every operator in a formula has a SQL form, the expression goes into the ~SELECT~ and the column filters and sorts in the database like a stored one.  When some operator does not, the column is computed in Emacs after the fetch: it still filters and sorts, but must be visible to do so and is bounded by ~tabularium-post-fetch-row-cap~.  ~M-x tabularium-describe-sql~ reports which a formula uses, and names the operator responsible when it falls back.
-
-*** Operators
-
-| Group       | Operators                                          |
-|-------------+----------------------------------------------------|
-| Arithmetic  | ~+~ ~-~ ~*~ ~/~ ~mod~ ~abs~ ~round~ ~max~ ~min~    |
-| Comparison  | ~=~ ~/=~ ~<~ ~>~ ~<=~ ~>=~                         |
-| Logic       | ~and~ ~or~ ~not~ ~if~ ~case~ ~coalesce~ ~empty-p~  |
-| Text        | ~concat~ ~length~ ~upper~ ~lower~ ~trim~ ~substr~  |
-| Dates/times | ~today~ ~now~ ~age~ ~days-between~ ~days-add~      |
-| Differences | ~datetime-diff~ ~datetime-add~ ~datetime-subtract~ |
-| Parts       | ~datetime-combine~ ~datetime-date~ ~datetime-time~ |
-| Aggregates  | ~sum-where~ ~count-where~ ~lookup~                 |
-
-~datetime-diff~, ~datetime-add~, and ~datetime-subtract~ take a date, a clock time, or a datetime in any combination — a column's type decides how its value is written, not what can be asked of it.  Durations are written as ~"2Y 3M 3d 14h 35m"~, where ~M~ is months and ~m~ is minutes.  With no unit argument ~datetime-diff~ returns a compound string in that same notation, so a difference can be fed straight back to ~datetime-add~; with one of ~years~, ~months~, ~weeks~, ~days~, ~hours~, ~minutes~, or ~seconds~ it returns that count as a whole number.
-
-Three departures from Emacs Lisp, each deliberate.  ~=~ is polymorphic — ~(= status "open")~ compares text — because the design rests on both backends agreeing and the most-used operator is the worst place for them to differ.  ~round~ rounds half away from zero, ~substr~ counts from 1, and arithmetic on a null yields null, all matching SQLite rather than Emacs for the same reason.
-
-The aggregates take an equality predicate only, and cover the whole table rather than the current view — a group total that moved as you filtered would be a surprise rather than a total.  Anything more complex is a SQL view.
-
-*** Links
-
-A formula can reach across a ~:fk~ without naming the join, since the link already says it.  ~(parent COLUMN)~ reads a column of the row this one points at, and ~(parent LINK COLUMN)~ says which link when the table has several.  ~(children TABLE)~ counts the rows of TABLE that point at this one; ~(children TABLE :sum COLUMN)~, ~:min~, and ~:max~ aggregate one of their columns instead:
-
-#+begin_src emacs-lisp
-(:id n_complications :type integer
-     :computed (tabularium-compute (children "complications")))
-(:id worst :type text
-     :computed (tabularium-compute (children "complications" :max grade)))
-(:id nodes :type integer
-     :computed (tabularium-compute (children "procedures" :sum nodes_removed)))
-#+end_src
-
-A link over several columns is followed on all of them.  The column aggregated must be stored in the child table rather than computed, and ~:sum~ takes a number.  A sum over no rows is 0, and the least or greatest of none is empty.  Text compares as text, which suits a Clavien-Dindo grade: its greatest is its worst.  The forms compile to ~count-in~, ~sum-in~, ~min-in~, and ~max-in~, which the lambda form can also call as ~tabularium-fn-*~ helpers.
-
-In the view, =l= opens the rows of a child table that point at the row at point, =L= goes back to the parent, and =w= widens to the whole table again.  A row added in such a detail view starts with its link filled in, since it belongs to the parent being shown.
-
-** Computed-column helpers
-
-Every operator also exists as a ~tabularium-fn-*~ function, so the older lambda form can do whatever a formula can:
-
-#+begin_src emacs-lisp
-(:id total :computed (lambda (row)
-                       (tabularium-fn-multiply (alist-get 'qty row)
-                                               (alist-get 'price row))))
-#+end_src
-
-Each helper is named for its operator, so knowing one is knowing the other.  The only exceptions are the operators that are punctuation, which cannot be function names: ~+~ is ~tabularium-fn-add~, ~-~ is ~tabularium-fn-subtract~, ~*~ is ~tabularium-fn-multiply~, ~/~ is ~tabularium-fn-divide~, ~mod~ is ~tabularium-fn-modulo~, ~=~ is ~tabularium-fn-equal~, ~/=~ is ~tabularium-fn-not-equal~, ~<~ ~>~ ~<=~ ~>=~ are ~-less~ ~-greater~ ~-at-most~ ~-at-least~, and ~and~ ~or~ ~not~ are ~-all~ ~-any~ ~-invert~.  A lambda is worth reaching for when a formula would be awkward — several columns combined conditionally, or a helper the language has no operator for.  A raw SQL string in ~:computed~ also still works.
-
-
-
-Columns defined with ~:computed~ derive their value from an SQL expression or an Elisp function evaluated against the row, conceptually similar to formulae in spreadsheet software.  Computed columns are not stored — they are evaluated on read.  Both kinds can be filtered, sorted, and highlighted.  A SQL-expression column is handled by the database, which substitutes the expression into the ~WHERE~ or ~ORDER BY~ clause.  An Elisp column has no SQL form, so its rows are fetched first and the filtering and sorting happen in Emacs; the page limit is therefore applied afterward and the intermediate fetch is bounded by ~tabularium-post-fetch-row-cap~, which reports an error rather than silently returning a truncated — and so wrong — answer.  Such a column must be visible for this, since its values exist only once computed for display.  An Elisp ~:computed~ expression receives the current row as an alist.  Helpers are grouped into four categories: conditional logic, same-row aggregation, date arithmetic, and cross-row lookup.
-
-*** Conditional logic
-
-| Helper                                               | Purpose                                                                        |
-|------------------------------------------------------+--------------------------------------------------------------------------------|
-| ~(tabularium-fn-if CONDITION THEN ELSE)~             | Inline conditional expression                                                  |
-| ~(tabularium-fn-case VALUE T1 R1 T2 R2 ... DEFAULT)~ | Match VALUE against tests, return the paired result; optional trailing default |
-
-*** Same-row aggregation
-
-| Helper                                                     | Purpose                                                              |
-|------------------------------------------------------------+----------------------------------------------------------------------|
-| ~(tabularium-fn-sum-columns ROW FIELD1 FIELD2 ...)~        | Sum numeric values of named columns in ROW (non-numeric counts as 0) |
-| ~(tabularium-fn-concat-columns ROW SEP FIELD1 FIELD2 ...)~ | Concatenate string values, skipping empty/missing columns            |
-
-*** Date, time, and datetime arithmetic
-
-The =fn-*= helpers below cover three logically distinct kinds of value: =date= (YYYY-MM-DD), =time= (HH:MM:SS, treated as a time of day), and =datetime= (a full timestamp).  Naming follows the type: =fn-date-*= for whole-day arithmetic, =fn-time-*= for time-of-day arithmetic (wraps modulo 24h), =fn-datetime-*= for cross-day-aware timestamp arithmetic.  All functions return nil on empty or unparseable input so chains stay safe.
-
-| Helper                                                    | Purpose                                                                               |
-|-----------------------------------------------------------+---------------------------------------------------------------------------------------|
-| ~(tabularium-fn-today)~                                   | Return today's date as ~YYYY-MM-DD~                                                   |
-| ~(tabularium-fn-time-now)~                                | Return the current time as ~HH:MM:SS~                                                 |
-| ~(tabularium-fn-datetime-now)~                            | Return the current timestamp as ~YYYY-MM-DD HH:MM:SS~                                 |
-| ~(tabularium-fn-date-add DATE DAYS)~                      | Add DAYS to DATE; DAYS may be negative                                                |
-| ~(tabularium-fn-date-diff DATE1 DATE2)~                   | Days between DATE1 and DATE2 (DATE2 − DATE1)                                          |
-| ~(tabularium-fn-time-add TIME SECONDS)~                   | Add SECONDS to TIME; result wraps modulo 24h                                          |
-| ~(tabularium-fn-time-diff START END)~                     | Seconds between two times-of-day (END − START); no day-wrap inference                 |
-| ~(tabularium-fn-datetime-add DATETIME SECONDS)~           | Add SECONDS to DATETIME, crossing day boundaries as needed                            |
-| ~(tabularium-fn-datetime-diff START END)~                 | Seconds between two datetimes (END − START); accepts T or space separators            |
-| ~(tabularium-fn-datetime-date DATETIME)~                  | Extract the ~YYYY-MM-DD~ portion of a datetime                                        |
-| ~(tabularium-fn-datetime-time DATETIME)~                  | Extract the ~HH:MM:SS~ portion of a datetime                                          |
-| ~(tabularium-fn-datetime-combine DATE TIME)~              | Combine a date and a time into a datetime                                             |
-| ~(tabularium-fn-duration-format SECONDS &optional STYLE)~ | Format a second-count as ~H:MM:SS~ (~colon~, default) or ~Hh Mm Ss~ (~units~); signed |
-| ~(tabularium-fn-age DATE &optional REFERENCE)~            | Whole years between DATE and REFERENCE (defaults to today)                            |
-
-*** Cross-row lookup and aggregation
-
-| Helper                                                          | Purpose                                                    |
-|-----------------------------------------------------------------+------------------------------------------------------------|
-| ~(tabularium-fn-lookup LOOKUP-FIELD LOOKUP-VALUE RETURN-FIELD)~ | First row's RETURN-FIELD where LOOKUP-FIELD = LOOKUP-VALUE |
-| ~(tabularium-fn-count-where FIELD VALUE)~                       | Number of rows where FIELD = VALUE                         |
-| ~(tabularium-fn-sum-where SUM-FIELD FILTER-FIELD VALUE)~        | Sum of SUM-FIELD across rows where FILTER-FIELD = VALUE    |
-
-The cross-row helpers query the open database directly.  They are safe to call from inside ~:computed~ lambdas because computed columns are evaluated only when the database is active.  All values are escaped via ~tabularium-db-sql-quote~ before interpolation, so user-supplied strings cannot break the SQL.
-
-* Extending Tabularium
-
-External packages can inject content and behavior into Tabularium through a small plugin API exposed by ~tabularium-entry-mode~.
-
-** Hooks
-
-| Hook                                        | When it fires                                                                                                                                                                                                                                                                                                                                                                         |
-|---------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ~tabularium-entry-pre-render-hook~          | Inside `tabularium-entry-render', before the buffer is laid out.  Use this to set buffer-local variables that the layout pass consults                                                                                                                                                                                                                                                |
-| ~tabularium-entry-render-hook~              | At the end of form buffer rendering, after the standard hint lines but before cursor positioning.  Use to inject content such as cross-table data or schema-specific hints                                                                                                                                                                                                            |
-| ~tabularium-entry-new-hook~                 | After a new entry buffer is initialized (~tabularium-entry-editing-id~ is nil) and before the first render.  Use to populate plugin-specific defaults via ~tabularium-entry--values~                                                                                                                                                                                                  |
-| ~tabularium-entry-pre-submit-hook~          | Just before the form is submitted, in both new and edit paths.  Use to update bookkeeping columns (e.g. a date-modified timestamp) before they are written to the database                                                                                                                                                                                                            |
-| ~tabularium-entry-required-field-functions~ | List of predicates called with =(FIELD-NAME VALUES)= during render and submit.  Returning non-nil marks FIELD-NAME as dynamically required for the current row's state — useful for type-specific required columns that cannot be expressed by a static `:required t'.  Marked columns display `+' (vs `*' for static `:required t'), and submission errors if such a column is empty |
-| ~tabularium-entry-field-changed-functions~  | Abnormal hook called with =(FIELD-NAME OLD-VALUE NEW-VALUE)= after each interactive column change (edit, clear, default, autofill).  Plugins may further mutate ~tabularium-entry--values~ in response (e.g., clearing dependent columns, eagerly computing derived values).  Mutations from this hook will themselves fire the hook, so guard against unbounded recursion            |
-
-** Header function
-
-A header function returns a string to be inserted between the title bar and the column list — useful for rendering a citation, summary, or other contextual content.  Two ways to install one:
-
-- *Schema-level*: set ~:header-function~ in the schema definition.  This is the cleanest path when the header applies to every row of that schema.
-- *Buffer-local*: set ~tabularium-entry-header-function~ to a function in a buffer.  When set, this overrides the schema-level value.
-
-In either case the function takes no arguments and should return a string (with optional newlines) or nil for no header.
-
-** Navigable text property
-
-The ~tabularium-navigable~ text property identifies lines (in addition to schema-column overlays) that should participate in column-by-column navigation.  Plugin-injected lines carrying this property are visited by the same navigation commands that move between schema columns.
-
-** Layout context
-
-During and after the render, plugin code may read these buffer-local variables for context:
-
-- ~tabularium-entry-schema-name~ — name of the schema for the current entry buffer (string)
-- ~tabularium-entry-editing-id~ — ID of the row being edited, or nil for a new (unsaved) row
-- ~tabularium-entry-first-field-line~ — line number of the first schema column in the form
-- ~tabularium-entry-footer-start~ — buffer position where the footer hint lines begin
-
-Plugins may also mutate ~tabularium-entry--values~ from within the new- and pre-submit-hooks to populate or update column values before render or save.
-
-** Helper functions
-
-- ~tabularium-entry-all-nav-positions~ returns a sorted list of navigable positions in the form, merging schema-column overlays and plugin-contributed navigable lines
-- ~tabularium-entry-render~ re-renders the form buffer; plugins should call this after mutating data they have injected via the render hook
-- ~tabularium-entry-edited-p~ returns non-nil if the form has unsaved changes
-
-* Import and Export
-
-** Import
-
-The importer automatically detects header rows, infers data types, sanitizes column names, identifies likely primary keys, and adds historical completion for repeated text values.
-
-There are two import modes.  ~tabularium-import~ always creates a *new* database from the file and registers it.  ~tabularium-import-append~ appends a file's rows to the database that is already open — columns are matched to schema columns by header name, trying column ids first and falling back to human-readable labels only if no id matches (matching is case-insensitive), and the primary-key column is never written, so the database assigns fresh IDs and appended rows cannot collide with existing ones.  In the menus and bare keymap the two live under an =i= prefix (=i i=, =i a=); =<= works as an alternative prefix (=< i=, =< a=).  Import precedes export in every menu.
-
-| Command                                | Description                                      |
-|----------------------------------------+--------------------------------------------------|
-| ~tabularium-import~                    | Import a file as a new database (TSV/CSV/Org)    |
-| ~tabularium-import-append~             | Append a file's rows to the open database        |
-| ~tabularium-import-org-table-at-point~ | Import the org-table at point                    |
-| ~tabularium-import-org-select-table~   | Select and import a named table from an org file |
-| ~tabularium-import-org~                | Import an org-table into a specified database    |
-| ~tabularium-import-csv~                | Import from a CSV file                           |
-| ~tabularium-import-tsv~                | Import from a TSV file                           |
-| ~tabularium-import-preview-schema~     | Preview the inferred schema before importing     |
-
-** Export
-
-| Command                          | Description                                                                   |
-|----------------------------------+-------------------------------------------------------------------------------|
-| ~tabularium-export~              | Export the marked rows, or the whole table if none marked                     |
-| ~tabularium-export-all~          | Export the whole table, always — every non-computed column                    |
-| ~tabularium-export-visible~      | Export the on-screen view — visible columns, filtered/sorted rows, view limit |
-| ~tabularium-export-to-clipboard~ | Copy the visible view to the clipboard as org, CSV, or TSV                    |
-| ~tabularium-export-range~        | Export an explicit selection of row IDs and columns                           |
-
-All four prompt for TSV or CSV.  In the menus and the bare keymap they live under an =e= prefix (=e e=, =e a=, =e v=, =e r=); =>= works as an alternative prefix (=> e=, => a=, => v=, => r=).
-
-TSV is recommended for version control, as it avoids the quoting ambiguities inherent to CSV with embedded commas.
-
-* Customization
-
-Run ~M-x tabularium-customize~ to browse all settings in the Customize UI.  Settings are organized into themed subgroups (~Schema~, ~Database~, ~Display~, ~Entry~, ~Export~, ~Registry~, ~Menu~, ~Undo~, ~Modeline~, ~Faces~) under the root ~Tabularium~ group.
-
-Every key Tabularium binds lives in a named keymap: ~tabularium-view-mode-map~, ~tabularium-entry-mode-map~, ~tabularium-registry-mode-map~, the maps of the rule-list, kill-ring, and details buffers, ~tabularium-long-keys-mode-map~ and ~tabularium-table-order-mode-map~ for the long-text and table-order buffers, and the command maps.  Any binding can be changed with ~keymap-set~ or ~define-key~.  The hint lines under lists, forms, and drafts read their keys from these maps when drawn, so a command bound to a new key is hinted under that key, and one left unbound drops out of its hint.
-
-| Variable                                    | Default                      | Description                                                                                                                              |
-|---------------------------------------------+------------------------------+------------------------------------------------------------------------------------------------------------------------------------------|
-| ~tabularium-entry-method~                   | ~form~                       | Default row method (~form~ or ~minibuffer~)                                                                                              |
-| ~tabularium-entry-display~                  | ~side~                       | Row form display (~buffer~ or ~side~)                                                                                                    |
-| ~tabularium-long-column-mode~               | ~text-mode~                  | Major mode for editing ~:long~ columns                                                                                                   |
-| ~tabularium-long-column-display~            | ~side~                       | Long-column window position (~bottom~ or ~side~)                                                                                         |
-| ~tabularium-export-format~                  | ~tsv~                        | Default export format (~tsv~ or ~csv~)                                                                                                   |
-| ~tabularium-view-page-size~                 | ~500~                        | Number of rows displayed per page                                                                                                        |
-| ~tabularium-column-gap~                     | ~2~                          | Spaces between the columns of a view                                                                                                     |
-| ~tabularium-popup-width~                    | ~nil~                        | Columns of text given to a window opened beside a view; ~nil~ keeps Emacs's own sizing, and 80 fits every details, list, and form buffer |
-| ~tabularium-view-sort-ascending~            | ~nil~                        | Default sort direction                                                                                                                   |
-| ~tabularium-date-format~                    | ~%Y-%m-%d~                   | Format for ~date~ columns and ~today~ defaults                                                                                           |
-| ~tabularium-time-format~                    | ~%H:%M:%S~                   | Format for ~time~ columns and ~now~ defaults                                                                                             |
-| ~tabularium-datetime-format~                | ~%Y-%m-%d %H:%M:%S~          | Format for ~datetime~ columns and ~now~ defaults                                                                                         |
-| ~tabularium-undo-limit~                     | ~100~                        | Maximum undo operations per table                                                                                                        |
-| ~tabularium-schema-file-suffix~             | ~.schema.el~                 | Suffix for schema files                                                                                                                  |
-| ~tabularium-registry-file~                  | =(varies)=                   | Path to the registry file                                                                                                                |
-| =$=                                         | ~tabularium-rename-database~ |                                                                                                                                          |
-| ~tabularium-auto-reindex~                   | ~nil~                        | Reindex automatically on delete                                                                                                          |
-| ~tabularium-case-sensitive~                 | ~t~                          | Case-sensitive marking and replacement                                                                                                   |
-| ~tabularium-entry-show-type-hints~          | ~nil~                        | Show an inline column-type marker in forms                                                                                               |
-| ~tabularium-entry-label-max-width~          | ~32~                         | Widest a form's labels run before they are cut short                                                                                     |
-| ~tabularium-kill-ring-max~                  | ~10~                         | Maximum batches kept in the kill ring                                                                                                    |
-| ~tabularium-cache-ttl~                      | ~300~                        | Completion cache lifetime, in seconds                                                                                                    |
-| ~tabularium-registry-auto-register-on-open~ | ~t~                          | Register databases automatically on open                                                                                                 |
-| ~tabularium-menu-system~                    | ~auto~                       | Menu system (~auto~, ~hydra~, or ~transient~)                                                                                            |
-
-Two options change where data lives and are best set before a database is created:
-
-| Variable                | Default  | Description                                      |
-|-------------------------+----------+--------------------------------------------------|
-| ~tabularium-schemata~   | ~nil~    | Alist of named schemata, one row per database    |
-| ~tabularium-table-name~ | ~"data"~ | Name of the main table inside each database file |
-
-** Database connections
-
-| Variable                                   | Default | Description                           |
-|--------------------------------------------+---------+---------------------------------------|
-| ~tabularium-db-sqlite-wal-mode~            | ~t~     | Enable SQLite WAL mode                |
-| ~tabularium-db-sqlite-checkpoint-on-close~ | ~t~     | Checkpoint the WAL before closing     |
-| ~tabularium-db-close-on-suspend~           | ~t~     | Close connections when Emacs suspends |
-| ~tabularium-db-close-on-kill~              | ~t~     | Close connections when Emacs exits    |
-
-The defaults suit files synchronized between machines: WAL mode keeps writes fast, and checkpointing on close means the =-wal= and =-shm= sidecars are folded back into the database before anything is copied.  See *Syncing between machines* below.
-
-** Modeline
-
-These take effect once ~tabularium-modeline-setup~ has run.
-
-| Variable                             | Default | Description                                        |
-|--------------------------------------+---------+----------------------------------------------------|
-| ~tabularium-modeline-format~         | ~full~  | Segment format (~icon-only~, ~minimal~, or ~full~) |
-| ~tabularium-modeline-show-schema~    | ~t~     | Show the schema name beside the database name      |
-| ~tabularium-modeline-use-icon~       | ~nil~   | Use an icon in the segment                         |
-| ~tabularium-modeline-nerd-font-icon~ | ~nil~   | Nerd Font icon, when ~nerd-icons~ is available     |
-| ~tabularium-modeline-contextual~     | ~nil~   | Show the segment only in Tabularium buffers        |
-
-Per-schema settings (~:default-sort~, ~:quick-entry-fields~, ~:views~, ~:highlight~) are specified in the schema file.
-
-** Faces
-
-All faces are grouped under ~tabularium-faces~ and inherit from sensible defaults, so the package adapts to the current theme without further configuration.  Per-buffer remapping is used for the column-header line so theme tweaks do not bleed into unrelated buffers.
-
-| Face                              | Inherits from             | Purpose                                          |
-|-----------------------------------+---------------------------+--------------------------------------------------|
-| ~tabularium-list-header-face~     | ~header-line~             | Column-header line in view mode                  |
-| ~tabularium-join-header-face~     | ~header-line~             | Column-header line of a join (amber)             |
-| ~tabularium-pivot-header-face~    | ~header-line~             | Column-header line of a pivot (blue)             |
-| ~tabularium-marked-face~          | (theme-aware)             | Marked rows                                      |
-| ~tabularium-frozen-row-face~      | (theme-aware)             | Frozen rows and their leading ~∙~ indicator      |
-| ~tabularium-sort-indicator-face~  | ~font-lock-keyword-face~  | ~↑~/~↓~ arrows on actively-sorted column headers |
-| ~tabularium-query-replace-face~   | ~isearch~                 | Matches during query-replace                     |
-| ~tabularium-entry-current-field~  | (theme-aware)             | Highlighted column in entry mode                 |
-| ~tabularium-modeline-database~    | ~font-lock-constant-face~ | Database name in the modeline                    |
-| ~tabularium-modeline-schema~      | ~font-lock-type-face~     | Schema name in the modeline                      |
-| ~tabularium-modeline-icon-face~   | ~font-lock-keyword-face~  | Modeline icon                                    |
-| ~tabularium-modeline-bracket~     | ~shadow~                  | Brackets in the modeline                         |
-| ~tabularium-modeline-filter-face~ | ~font-lock-warning-face~  | Active filter / view-status indicator            |
-
-* Bare Keymap
-
-For users who do not load ~tabularium-menu~ (and so do not depend on ~hydra~ or ~transient~), ~tabularium-command-map~ exposes the same top-level commands as a regular Emacs prefix keymap.  Bind it to any prefix key:
-
-#+begin_src elisp
-(require 'tabularium)
+#+BEGIN_SRC emacs-lisp
 (global-set-key (kbd "C-c t") tabularium-command-map)
-#+end_src
+#+END_SRC
 
-~=~ loads a database's schema file again and opens the database, which is the way back in when a schema did not load and there is no table open to reload it from.  Closing a database with ~tabularium-close~ forgets its schemata until it is next opened.  A schema file belongs to one database: importing it into another, that database gets a copy of its own, written beside it, with every table name another database holds numbered on, and the first database's tables, file, and registry row are left as they were.  Locating a schema file for imported data borrows its columns and leaves the file alone.  The full key table mirrors the main menu layout:
+Alternatively, a more complete interface is provided by the optional ~tabularium-menu~ module (recommended).  It uses the transient menus, part of Emacs, by default; setting ~tabularium-menu-system~ to ~hydra~ uses the hydra menus instead:
 
-| Key   | Command                                       |
-|-------+-----------------------------------------------|
-| =o=   | ~tabularium-open~                             |
-| =O=   | ~tabularium-open-and-view~                    |
-| =c=   | ~tabularium-close~                            |
-| =r=   | ~tabularium-registry~                         |
-| =$=   | ~tabularium-rename-database~                  |
-| =R=   | ~tabularium-register-database~                |
-| =N=   | ~tabularium-new-row~                          |
-| =P=   | ~tabularium-prompt-entry~                     |
-| =Q=   | ~tabularium-quick-entry~                      |
-| =v=   | ~tabularium-view~                             |
-| =/=   | ~tabularium-find~                             |
-| =t=   | ~tabularium-last~                             |
-| =?=   | ~tabularium-describe-database~                |
-| ~=~   | ~tabularium-reload-schema~                    |
-| =e e= | ~tabularium-export~                           |
-| =e a= | ~tabularium-export-all~                       |
-| =e v= | ~tabularium-export-visible~                   |
-| =e r= | ~tabularium-export-range~                     |
-| =i i= | ~tabularium-import~                           |
-| =i a= | ~tabularium-import-append~                    |
-| =s=   | ~tabularium-sync-prepare~                     |
-| =C C= | ~tabularium-create-database~                  |
-| =C Q= | ~tabularium-create-database-quick~            |
-| =C H= | ~tabularium-create-database-from-header~      |
-| =C S= | ~tabularium-create-database-from-schema-file~ |
-| =. .= | ~tabularium-schema-edit~                      |
-| =. v= | ~tabularium-schema-view~                      |
-| =. == | ~tabularium-schema-reload~                    |
-| =. w= | ~tabularium-schema-switch~                    |
-| =. $= | ~tabularium-schema-rename-column~             |
-| =. += | ~tabularium-view-column-add~                  |
-| =# s= | ~tabularium-aggregate-sum~                    |
-| =# m= | ~tabularium-aggregate-min-max~                |
-| =# d= | ~tabularium-aggregate-mean-sd~                |
-| =# i= | ~tabularium-aggregate-median-iqr~             |
-| =# #= | ~tabularium-aggregate-column-summary~         |
+#+BEGIN_SRC emacs-lisp
+(require 'tabularium-menu)                 ; transient menus by default
+;; (setq tabularium-menu-system 'hydra)    ; or hydra, if installed
+(keymap-global-set "C-c t" tabularium-menu-binding)
+#+END_SRC
 
-The =C=, =.=, and =#= rows are themselves prefix keymaps (~tabularium-create-command-map~, ~tabularium-schema-command-map~, and ~tabularium-aggregate-command-map~) and may be bound directly to a key if preferred.
+Bound to ~tabularium-menu-binding~, the key opens the menu, and without the menu module it is the prefix of ~tabularium-command-map~, whose keys ~which-key~ lists.
 
-This map is independent of the menu system; users who prefer ~tabularium-menu~ can ignore it, and users who prefer a flat keymap need not load ~tabularium-menu~ at all.
+* Documentation
 
-* Technical Details
+The manual describes every facility of the package, with examples.
 
-** File structure
+- In Emacs, the manual is available as the Info node =(tabularium)=, opened by ~tabularium-manual~ or from the Info directory with =C-h i=.
+- Online, it is published at [[https://phmcc.codefloe.page/tabularium/][phmcc.codefloe.page/tabularium]] (alternatively, [[https://phmcc.github.io/tabularium/][phmcc.github.io/tabularium]]).
+- The source is located at [[file:doc/manual.org][doc/manual.org]], from which =make docs= builds both forms.
+- The examples and figures of the manual are drawn from the two example databases described under [[*Example databases][Example databases]], whose schema files and rows reside in [[file:examples/][examples/]]; =make examples= builds them from a shell.
 
-| File                          | Description                                                  |
-|-------------------------------+--------------------------------------------------------------|
-| ~tabularium.el~               | Core: view mode, entry mode, registry, import/export, wizard |
-| ~tabularium-db.el~            | Database backend interface (EIEIO)                           |
-| ~tabularium-db-postgresql.el~ | PostgreSQL backend (optional, experimental)                  |
-| ~tabularium-menu.el~          | Hydra and Transient menu definitions                         |
-| ~tabularium-modeline.el~      | Mode-line integration                                        |
+The history of changes is recorded in [[file:CHANGELOG.org][CHANGELOG.org]], and planned work in [[file:ROADMAP.org][ROADMAP.org]].
 
-** Requirements
+* Development
 
-- Emacs 29.1+ (built-in SQLite support via ~sqlite.el~)
-- SQLite 3.31+
-- Optional: ~hydra~, ~transient~ (for menu interface)
-
-** Syncing between machines
-
-Database and schema files are designed to travel together.  Before syncing or suspending, ~tabularium-sync-prepare~ checkpoints and closes all connections to ensure a clean state.  ~tabularium-sync-checkpoint~ flushes the write-ahead log without disconnecting.  ~tabularium-sync-cleanup-wal-files~ removes any orphaned =-wal= and =-shm= files left by interrupted sessions; it is safe to run when the database is closed.  ~tabularium-sync-fix-paths~ converts any absolute home directory paths in schema files to =~/= notation, ensuring portability across machines with different home directories.
-
-TSV export provides human-readable diffs suitable for version control.
-
-** Debugging
-
-~tabularium-completion-debug~ inspects the completion configuration and current candidates for any column.  ~tabularium-undo-history~ displays the recorded undo and redo stacks for the current table.  ~tabularium-completion-clear-cache~ forces a reload of vocabulary files on the next completion request.  Setting ~tabularium-debug~ to a non-nil value enables verbose diagnostic messages during completion and autofill operations.
-
-* Contributing
-
-Contributions are welcome.  Please open an issue to discuss major changes, follow existing code style, and update documentation as appropriate.
+All package Emacs Lisp files reside in =lisp/=.  The test suite resides in =test/=.  The Makefile runs the tests (=make test=), byte-compiles each file with warnings as errors (=make compile=), runs package-lint and checkdoc (=make lint= and =make checkdoc=), and builds the manual (=make docs=); =make check= runs all four checks, and =make check-all EMACSES="emacs-29.4 emacs"= runs them under each Emacs named.  Contributions are welcome; major changes are best discussed in an issue first.
 
 * License
 
-GPL-3.0-or-later
+GNU General Public License, version 3 or later (/see/ [[file:LICENSE][LICENSE]]).

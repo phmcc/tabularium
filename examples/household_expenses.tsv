@@ -1,0 +1,155 @@
+date	category	amount	note
+2026-01-03	Food	63.00	Grocery store
+2026-01-03	Food	32.15	Takeout
+2026-01-03	Transport	85.00	Transit pass
+2026-01-07	Food	23.63	Farmers market
+2026-01-08	Utilities	98.51	Electricity
+2026-01-10	Food	79.99	Grocery store
+2026-01-10	Food	78.67	Restaurant
+2026-01-10	Transport	12.48	Parking
+2026-01-12	Transport	46.83	Fuel
+2026-01-12	Utilities	69.99	Internet
+2026-01-13	Transport	4.78	Parking
+2026-01-14	Food	40.90	Farmers market
+2026-01-15	Utilities	35.62	Water
+2026-01-15	Other	35.84	Pharmacy
+2026-01-17	Food	86.80	Grocery store
+2026-01-18	Other	24.30	Pharmacy
+2026-01-19	Transport	50.97	Fuel
+2026-01-21	Food	31.42	Farmers market
+2026-01-21	Utilities	55.00	Phone
+2026-01-24	Food	88.96	Grocery store
+2026-01-26	Transport	49.94	Fuel
+2026-01-28	Food	40.93	Farmers market
+2026-01-28	Transport	8.44	Parking
+2026-01-30	Food	73.12	Bakery
+2026-01-31	Food	97.75	Grocery store
+2026-02-02	Transport	53.29	Fuel
+2026-02-03	Transport	85.00	Transit pass
+2026-02-04	Food	27.41	Farmers market
+2026-02-06	Food	32.30	Takeout
+2026-02-07	Food	93.57	Grocery store
+2026-02-08	Utilities	97.84	Electricity
+2026-02-10	Transport	7.04	Parking
+2026-02-11	Food	31.19	Farmers market
+2026-02-12	Utilities	69.99	Internet
+2026-02-14	Food	141.61	Grocery store
+2026-02-14	Food	52.03	Bakery
+2026-02-14	Other	120.00	Gift
+2026-02-15	Utilities	40.41	Water
+2026-02-16	Transport	47.74	Fuel
+2026-02-18	Food	33.12	Farmers market
+2026-02-18	Other	28.98	Bookshop
+2026-02-21	Food	135.45	Grocery store
+2026-02-21	Food	44.91	Restaurant
+2026-02-21	Transport	13.27	Parking
+2026-02-21	Utilities	55.00	Phone
+2026-02-25	Food	43.52	Farmers market
+2026-02-25	Transport	15.99	Parking
+2026-02-28	Food	135.41	Grocery store
+2026-02-28	Food	30.29	Restaurant
+2026-03-02	Transport	9.76	Parking
+2026-03-03	Transport	85.00	Transit pass
+2026-03-03	Other	22.85	Pharmacy
+2026-03-03	Other	57.06	Bookshop
+2026-03-04	Food	35.87	Farmers market
+2026-03-06	Food	35.38	Takeout
+2026-03-06	Other	31.33	Pharmacy
+2026-03-07	Food	65.27	Grocery store
+2026-03-07	Food	60.64	Takeout
+2026-03-08	Utilities	68.87	Electricity
+2026-03-09	Transport	49.10	Fuel
+2026-03-11	Food	18.81	Farmers market
+2026-03-12	Utilities	69.99	Internet
+2026-03-13	Food	71.88	Takeout
+2026-03-13	Other	14.50	Bookshop
+2026-03-14	Food	97.80	Grocery store
+2026-03-15	Utilities	42.94	Water
+2026-03-16	Transport	57.36	Fuel
+2026-03-21	Food	108.77	Grocery store
+2026-03-21	Utilities	55.00	Phone
+2026-03-23	Transport	43.24	Fuel
+2026-03-25	Food	29.00	Farmers market
+2026-03-25	Other	24.42	Pharmacy
+2026-03-28	Food	92.30	Grocery store
+2026-03-30	Transport	47.74	Fuel
+2026-04-02	Other	249.00	Bicycle repair
+2026-04-03	Food	44.05	Bakery
+2026-04-03	Transport	85.00	Transit pass
+2026-04-04	Food	115.19	Grocery store
+2026-04-08	Food	24.18	Farmers market
+2026-04-08	Transport	15.39	Parking
+2026-04-08	Utilities	77.85	Electricity
+2026-04-10	Food	81.48	Restaurant
+2026-04-11	Food	65.86	Grocery store
+2026-04-11	Food	89.40	Takeout
+2026-04-12	Utilities	69.99	Internet
+2026-04-12	Other	22.24	Pharmacy
+2026-04-13	Transport	40.67	Fuel
+2026-04-14	Transport	5.16	Parking
+2026-04-15	Food	36.98	Farmers market
+2026-04-15	Utilities	36.55	Water
+2026-04-17	Food	89.67	Restaurant
+2026-04-18	Food	135.67	Grocery store
+2026-04-18	Food	82.86	Takeout
+2026-04-20	Transport	53.58	Fuel
+2026-04-21	Utilities	55.00	Phone
+2026-04-22	Food	39.93	Farmers market
+2026-04-22	Transport	6.48	Parking
+2026-04-25	Food	107.43	Grocery store
+2026-04-27	Transport	54.00	Fuel
+2026-04-27	Transport	10.09	Parking
+2026-04-29	Transport	14.82	Parking
+2026-05-01	Food	71.50	Takeout
+2026-05-02	Food	129.81	Grocery store
+2026-05-03	Transport	85.00	Transit pass
+2026-05-04	Transport	41.93	Fuel
+2026-05-06	Food	36.68	Farmers market
+2026-05-08	Food	60.01	Bakery
+2026-05-08	Utilities	117.98	Electricity
+2026-05-09	Food	98.54	Grocery store
+2026-05-09	Food	68.07	Takeout
+2026-05-11	Transport	34.61	Fuel
+2026-05-12	Utilities	69.99	Internet
+2026-05-15	Utilities	31.79	Water
+2026-05-16	Food	65.88	Grocery store
+2026-05-16	Other	41.82	Bookshop
+2026-05-18	Transport	34.80	Fuel
+2026-05-19	Transport	312.40	Car service
+2026-05-20	Food	24.89	Farmers market
+2026-05-20	Other	35.56	Pharmacy
+2026-05-21	Utilities	55.00	Phone
+2026-05-22	Food	37.20	Restaurant
+2026-05-23	Food	123.39	Grocery store
+2026-05-23	Food	28.95	Takeout
+2026-05-27	Food	27.36	Farmers market
+2026-05-29	Food	60.29	Restaurant
+2026-05-30	Food	119.35	Grocery store
+2026-05-30	Food	70.46	Restaurant
+2026-06-01	Transport	39.86	Fuel
+2026-06-03	Food	34.16	Farmers market
+2026-06-03	Transport	85.00	Transit pass
+2026-06-05	Food	57.73	Restaurant
+2026-06-06	Food	66.88	Grocery store
+2026-06-06	Food	41.76	Bakery
+2026-06-08	Transport	45.17	Fuel
+2026-06-08	Utilities	97.35	Electricity
+2026-06-10	Food	20.40	Farmers market
+2026-06-12	Food	28.30	Restaurant
+2026-06-12	Utilities	69.99	Internet
+2026-06-13	Food	125.03	Grocery store
+2026-06-15	Transport	42.81	Fuel
+2026-06-15	Utilities	46.48	Water
+2026-06-17	Food	40.23	Farmers market
+2026-06-17	Transport	8.13	Parking
+2026-06-18	Transport	7.01	Parking
+2026-06-19	Food	74.44	Bakery
+2026-06-20	Food	138.47	Grocery store
+2026-06-20	Food	67.25	Bakery
+2026-06-20	Other	22.98	Pharmacy
+2026-06-21	Utilities	55.00	Phone
+2026-06-24	Food	44.45	Farmers market
+2026-06-24	Other	37.13	Pharmacy
+2026-06-26	Other	15.09	Pharmacy
+2026-06-27	Food	107.10	Grocery store
+2026-06-29	Transport	55.45	Fuel

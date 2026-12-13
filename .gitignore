@@ -1,0 +1,6 @@
+lisp/*.elc
+test/*.elc
+test/archive/
+doc/*.info
+doc/index.html
+doc/html/

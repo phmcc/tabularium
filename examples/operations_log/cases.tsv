@@ -1,0 +1,63 @@
+case_id	patient_id	surgeon_id	op_date	approach	indication	urgency	asa	ebl	op_note	los
+1	2	1	2026-07-29	Laparoscopic	Gastrointestinal stromal tumor	Elective	3	490		5
+2	48	2	2025-08-17	Robotic	Pancreatic adenocarcinoma	Urgent	2	720	* Findings\nSoft gland, 3 mm duct; no vascular involvement.\n* Reconstruction\nPancreaticojejunostomy, duct to mucosa; hepaticojejunostomy; antecolic gastrojejunostomy.	8
+3	21	4	2025-09-22	Open	Gastrointestinal stromal tumor	Urgent	4	350		7
+4	23	3	2026-07-21	Laparoscopic	Symptomatic cholelithiasis	Urgent	2	20		1
+5	8	1	2026-04-12	Laparoscopic	Pancreatic adenocarcinoma, staging	Elective	2	0		0
+6	38	4	2025-07-21	Laparoscopic	Symptomatic cholelithiasis	Elective	2	10		0
+7	46	1	2026-02-22	Robotic	IPMN	Urgent	3	600	* Findings\nSoft gland, 3 mm duct; no vascular involvement.\n* Reconstruction\nPancreaticojejunostomy, duct to mucosa; hepaticojejunostomy; antecolic gastrojejunostomy.	7
+8	6	3	2026-04-08	Laparoscopic	Symptomatic cholelithiasis	Elective	1	20		0
+9	47	1	2025-02-09	Laparoscopic	Gastric adenocarcinoma, staging	Elective	1	0		0
+10	43	2	2026-10-02	Robotic	Pancreatic adenocarcinoma	Elective	2	400	* Findings\nSoft gland, 3 mm duct; no vascular involvement.\n* Reconstruction\nPancreaticojejunostomy, duct to mucosa; hepaticojejunostomy; antecolic gastrojejunostomy.	11
+11	15	1	2026-08-12	Laparoscopic	Gastric adenocarcinoma, staging	Elective	2	0		0
+12	42	4	2025-03-29	Laparoscopic	Gastric adenocarcinoma, staging	Elective	2	0		1
+13	4	2	2025-08-12	Robotic	IPMN	Elective	2	770	* Findings\nSoft gland, 3 mm duct; no vascular involvement.\n* Reconstruction\nPancreaticojejunostomy, duct to mucosa; hepaticojejunostomy; antecolic gastrojejunostomy.	7
+14	30	3	2025-11-06	Open	Colon adenocarcinoma	Elective	2	240		6
+15	40	1	2026-07-10	Laparoscopic	Gastrointestinal stromal tumor	Elective	2	280		9
+16	3	1	2025-10-18	Open	Peritoneal mesothelioma	Elective	3	450		7
+17	43	2	2025-08-21	Laparoscopic	Colorectal liver metastasis	Elective	3	180		2
+18	1	1	2025-03-09	Open	Gastric adenocarcinoma	Elective	2	290		6
+19	40	3	2025-01-07	Laparoscopic	Rectal adenocarcinoma	Elective	3	390		6
+20	3	3	2026-09-07	Open	Colon adenocarcinoma	Elective	3	190		7
+21	16	4	2026-04-12	Open	Colorectal peritoneal metastases	Elective	2	1240		11
+22	46	1	2025-09-26	Open	Gastrointestinal stromal tumor	Elective	3	400		5
+23	27	2	2025-10-24	Laparoscopic	Symptomatic cholelithiasis	Elective	3	20		1
+24	25	1	2026-05-26	Open	Appendiceal mucinous neoplasm	Elective	3	1450		14
+25	31	2	2026-06-26	Open	Colorectal liver metastasis	Elective	2	280		4
+26	6	1	2026-05-18	Open	Pancreatic neuroendocrine tumor	Elective	3	250		5
+27	35	4	2025-09-18	Open	Appendiceal mucinous neoplasm	Elective	3	1110		10
+28	29	2	2025-04-12	Laparoscopic	Colorectal liver metastasis	Urgent	3	700		6
+29	11	1	2025-12-01	Laparoscopic	Pancreatic adenocarcinoma	Elective	4	220		6
+30	36	2	2025-09-25	Laparoscopic	Mucinous cystic neoplasm	Elective	3	360		5
+31	37	2	2026-03-20	Robotic	IPMN	Urgent	2	800		10
+32	19	2	2026-07-25	Robotic	Pancreatic adenocarcinoma	Elective	2	500		5
+33	29	2	2025-07-29	Laparoscopic	Hepatocellular carcinoma	Elective	3	1260		5
+34	19	2	2026-05-30	Robotic	IPMN	Elective	3	540		6
+35	6	4	2026-03-18	Open	Colorectal peritoneal metastases	Elective	3	960		10
+36	29	1	2026-03-31	Open	Colorectal peritoneal metastases	Elective	2	1140		8
+37	46	1	2026-04-13	Open	Pancreatic adenocarcinoma	Elective	2	490		6
+38	7	3	2025-03-12	Laparoscopic	Symptomatic cholelithiasis	Elective	2	30		0
+39	13	4	2026-07-10	Laparoscopic	Pancreatic adenocarcinoma, staging	Elective	2	0		1
+40	38	1	2026-01-17	Robotic	Pancreatic adenocarcinoma	Elective	4	190		7
+41	37	1	2026-08-13	Open	Pancreatic adenocarcinoma	Elective	3	630		8
+42	24	1	2025-02-01	Robotic	Ampullary adenocarcinoma	Elective	3	650		10
+43	26	4	2025-07-18	Open	Peritoneal mesothelioma	Elective	4	1250		14
+44	30	1	2026-07-08	Laparoscopic	Gastric adenocarcinoma, staging	Elective	2	0		1
+45	20	1	2026-06-02	Open	IPMN	Elective	3	630		6
+46	39	2	2025-03-10	Open	Pancreatic adenocarcinoma	Elective	2	620		11
+47	1	2	2025-04-10	Open	Pancreatic neuroendocrine tumor	Elective	3	310		5
+48	19	1	2025-06-11	Open	Ampullary adenocarcinoma	Elective	2	750		10
+49	14	3	2025-09-04	Laparoscopic	Symptomatic cholelithiasis	Urgent	2	10		1
+50	28	2	2026-01-09	Open	Hepatocellular carcinoma	Elective	3	1270		8
+51	2	3	2026-02-24	Robotic	Colon adenocarcinoma	Elective	3	70		3
+52	36	2	2026-03-30	Open	Colorectal liver metastasis	Elective	2	480		6
+53	4	3	2026-04-04	Robotic	Rectal adenocarcinoma	Elective	3	140		5
+54	40	2	2026-06-11	Robotic	IPMN	Elective	3	770		10
+55	1	1	2025-12-20	Open	Ampullary adenocarcinoma	Elective	3	290		7
+56	38	4	2026-05-11	Laparoscopic	Gallbladder polyp	Elective	3	20		0
+57	44	1	2025-02-02	Laparoscopic	Gastrointestinal stromal tumor	Elective	2	350		9
+58	30	1	2025-11-10	Open	Peritoneal mesothelioma	Elective	3	1970		12
+59	41	1	2025-05-10	Laparoscopic	Gastric adenocarcinoma, staging	Elective	3	0		0
+60	16	4	2025-03-12	Laparoscopic	Gastric adenocarcinoma	Elective	3	230		5
+61	17	1	2025-06-07	Open	Appendiceal mucinous neoplasm	Elective	3	540		14
+62	3	4	2025-07-11	Open	Mucinous cystic neoplasm	Elective	2	130		3

@@ -1,0 +1,24 @@
+complication_id	case_id	complication	grade	pod	treatment
+1	18	Chyle leak	I	6	Low-fat diet
+2	20	Atrial fibrillation	II	6	Rate control
+3	21	Urinary tract infection	II	11	Antibiotics
+4	23	Urinary tract infection	II	2	Antibiotics
+5	23	SSI, superficial	I	1	Wound opened at bedside
+6	25	Atrial fibrillation	II	1	Rate control
+7	28	Post-hepatectomy liver failure	IVa	5	ICU support
+8	32	SSI, organ/space	IIIa	4	Percutaneous drainage
+9	32	Atrial fibrillation	II	5	Rate control
+10	34	Hemorrhage	IIIa	4	Angioembolization
+11	35	Pneumonia	II	9	Antibiotics
+12	36	Ileus	I	9	Bowel rest
+13	36	SSI, superficial	I	1	Wound opened at bedside
+14	37	Delayed gastric emptying	II	3	Nasogastric tube; prokinetics
+15	37	Atrial fibrillation	II	2	Rate control
+16	43	Hemorrhage	IIIa	8	Angioembolization
+17	45	Atrial fibrillation	II	3	Rate control
+18	45	Urinary tract infection	II	5	Antibiotics
+19	46	SSI, organ/space	IIIa	3	Percutaneous drainage
+20	51	SSI, organ/space	IIIa	3	Percutaneous drainage
+21	58	Ileus	I	4	Bowel rest
+22	60	Urinary tract infection	II	1	Antibiotics
+23	61	Atrial fibrillation	II	3	Rate control

@@ -1,0 +1,98 @@
+procedure_id	case_id	rank	name	site	nodes_removed	subsite
+1	1	10	Distal gastrectomy	Stomach	37	Antrum
+2	2	10	Pancreaticoduodenectomy	Pancreas	30	Head
+3	2	20	Cholecystectomy	Gallbladder		Fundus
+4	3	10	Distal gastrectomy	Stomach	17	Antrum
+5	4	10	Cholecystectomy	Gallbladder		Fundus
+6	5	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+7	6	10	Cholecystectomy	Gallbladder		Fundus
+8	7	10	Pancreaticoduodenectomy	Pancreas	26	Head
+9	8	10	Cholecystectomy	Gallbladder		Fundus
+10	9	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+11	10	10	Pancreaticoduodenectomy	Pancreas	25	Head
+12	10	20	Cholecystectomy	Gallbladder		Fundus
+13	11	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+14	12	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+15	13	10	Pancreaticoduodenectomy	Pancreas	20	Head
+16	13	20	Cholecystectomy	Gallbladder		Fundus
+17	14	10	Right hemicolectomy	Colon	17	Ascending
+18	15	10	Distal gastrectomy	Stomach	24	Antrum
+19	16	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+20	16	20	Cytoreductive surgery with HIPEC	Peritoneum	3	Diffuse
+21	16	30	Omentectomy	Omentum		Greater omentum
+22	16	40	Splenectomy	Spleen		Hilum
+23	17	10	Liver segmentectomy	Liver		Segment 6
+24	18	10	Distal gastrectomy	Stomach	33	Antrum
+25	19	10	Low anterior resection	Rectum	26	Upper rectum
+26	19	20	Diverting loop ileostomy	Ileum		Terminal ileum
+27	20	10	Right hemicolectomy	Colon	21	Ascending
+28	21	10	Cytoreductive surgery with HIPEC	Peritoneum	4	Diffuse
+29	21	20	Omentectomy	Omentum		Greater omentum
+30	22	10	Distal gastrectomy	Stomach	22	Antrum
+31	23	10	Cholecystectomy	Gallbladder		Fundus
+32	24	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+33	24	20	Cytoreductive surgery with HIPEC	Peritoneum	4	Diffuse
+34	24	30	Omentectomy	Omentum		Greater omentum
+35	24	40	Splenectomy	Spleen		Hilum
+36	25	10	Liver segmentectomy	Liver		Segment 6
+37	26	10	Distal pancreatectomy	Pancreas	18	Tail
+38	26	20	Splenectomy	Spleen		Hilum
+39	27	10	Cytoreductive surgery with HIPEC	Peritoneum	1	Diffuse
+40	27	20	Omentectomy	Omentum		Greater omentum
+41	28	10	Right hepatectomy	Liver		Right lobe
+42	29	10	Distal pancreatectomy	Pancreas	18	Tail
+43	29	20	Splenectomy	Spleen		Hilum
+44	30	10	Distal pancreatectomy	Pancreas	14	Tail
+45	31	10	Pancreaticoduodenectomy	Pancreas	28	Head
+46	31	20	Cholecystectomy	Gallbladder		Fundus
+47	32	10	Pancreaticoduodenectomy	Pancreas	29	Head
+48	32	20	Cholecystectomy	Gallbladder		Fundus
+49	33	10	Right hepatectomy	Liver		Right lobe
+50	34	10	Pancreaticoduodenectomy	Pancreas	19	Head
+51	35	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+52	35	20	Cytoreductive surgery with HIPEC	Peritoneum	3	Diffuse
+53	35	30	Omentectomy	Omentum		Greater omentum
+54	35	40	Splenectomy	Spleen		Hilum
+55	36	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+56	36	20	Cytoreductive surgery with HIPEC	Peritoneum	1	Diffuse
+57	36	30	Omentectomy	Omentum		Greater omentum
+58	37	10	Pancreaticoduodenectomy	Pancreas	22	Head
+59	37	20	Cholecystectomy	Gallbladder		Fundus
+60	38	10	Cholecystectomy	Gallbladder		Fundus
+61	39	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+62	40	10	Distal pancreatectomy	Pancreas	14	Tail
+63	40	20	Splenectomy	Spleen		Hilum
+64	41	10	Pancreaticoduodenectomy	Pancreas	27	Head
+65	41	20	Cholecystectomy	Gallbladder		Fundus
+66	42	10	Pancreaticoduodenectomy	Pancreas	19	Head
+67	42	20	Cholecystectomy	Gallbladder		Fundus
+68	43	10	Cytoreductive surgery with HIPEC	Peritoneum	2	Diffuse
+69	43	20	Splenectomy	Spleen		Hilum
+70	44	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+71	45	10	Pancreaticoduodenectomy	Pancreas	23	Head
+72	45	20	Cholecystectomy	Gallbladder		Fundus
+73	46	10	Pancreaticoduodenectomy	Pancreas	28	Head
+74	46	20	Cholecystectomy	Gallbladder		Fundus
+75	47	10	Distal pancreatectomy	Pancreas	16	Tail
+76	48	10	Pancreaticoduodenectomy	Pancreas	13	Head
+77	48	20	Cholecystectomy	Gallbladder		Fundus
+78	49	10	Cholecystectomy	Gallbladder		Fundus
+79	50	10	Right hepatectomy	Liver		Right lobe
+80	51	10	Right hemicolectomy	Colon	18	Ascending
+81	52	10	Right hepatectomy	Liver		Right lobe
+82	53	10	Low anterior resection	Rectum	18	Upper rectum
+83	53	20	Diverting loop ileostomy	Ileum		Terminal ileum
+84	54	10	Pancreaticoduodenectomy	Pancreas	24	Head
+85	54	20	Cholecystectomy	Gallbladder		Fundus
+86	55	10	Pancreaticoduodenectomy	Pancreas	28	Head
+87	55	20	Cholecystectomy	Gallbladder		Fundus
+88	56	10	Cholecystectomy	Gallbladder		Fundus
+89	57	10	Distal gastrectomy	Stomach	36	Antrum
+90	58	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+91	58	20	Cytoreductive surgery with HIPEC	Peritoneum	4	Diffuse
+92	59	10	Diagnostic laparoscopy	Peritoneum		Diffuse
+93	60	10	Distal gastrectomy	Stomach	33	Antrum
+94	61	10	Cytoreductive surgery with HIPEC	Peritoneum	3	Diffuse
+95	61	20	Omentectomy	Omentum		Greater omentum
+96	62	10	Distal pancreatectomy	Pancreas	14	Tail
+97	62	20	Splenectomy	Spleen		Hilum

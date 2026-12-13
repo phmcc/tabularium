@@ -17,7 +17,7 @@ The following features are tentatively planned for future releases:
 - [X] Cascade snapshotting, so undo restores children
 - [X] =t= table prefix: switch, step, list, reorder, follow a key
 - [X] =l= / =L= master–detail with a locked filter
-- [X] =(parent ...)=, =(children ...)=, =(lookup-in ...)= in formulas
+- [X] =(parent ...)=, =(children ...)=, =(lookup-in ...)= in formulae
 - [X] =t ?= link integrity, =t == ghost tables
 - [X] =i= dispatcher and associated import function variants
 - [X] =e= dispatcher and associated import function variants
@@ -63,37 +63,67 @@ The following features are tentatively planned for future releases:
 - [X] Cross-tabulation
 - [X] Dynamic grouping
 
+** v0.7.1
+
+- [X] Duplication copies the scaffold, then asks about the data, for databases, tables, and columns alike
+- [X] =_= copies data alone, as text, for databases, tables, and columns
+- [X] Forms titled by label, with labels and values lined up and cut short past the box
+
 ** v0.8.0
 
-- [ ] Modularization into smaller files for easier maintenance, along the lines of magit, one file per section of =tabularium.el= as v0.7.0 numbers them:
-  | File                      | Sections                                                                |
-  |---------------------------+-------------------------------------------------------------------------|
-  | =tabularium.el=           | 0 Prerequisites, 1 Foundation, 11 UI Integration, 12 Provide            |
-  | =tabularium-core.el=      | 2.1 Database Connection, 2.2 Candidates, 2.3 Tables and Links           |
-  | =tabularium-undo.el=      | 2.4 Undo and Redo, 2.5 Kill Ring System                                 |
-  | =tabularium-details.el=   | 2.6 Key Hints, 2.7 Display Ornamentation, 2.8 Details Buffers           |
-  | =tabularium-registry.el=  | 3 Registry, less the wizard                                             |
-  | =tabularium-wizard.el=    | 3.9 Database Creation Wizard, 3.10 Copying a Database                   |
-  | =tabularium-schema.el=    | 4.1–4.3 Schema Definition, File Operations, Commands; 4.5 Linked Tables |
-  | =tabularium-compute.el=   | 4.4 Computed Columns                                                    |
-  | =tabularium-complete.el=  | 4.6 Completion, 4.7 Related Column Autofill                             |
-  | =tabularium-highlight.el= | 4.8 Highlight Rules                                                     |
-  | =tabularium-view.el=      | 5 View and Navigation                                                   |
-  | =tabularium-entry.el=     | 6 Data Row                                                              |
-  | =tabularium-edit.el=      | 7.1 Row Operations, 7.2 Column Operations, 7.6 Fill Operations          |
-  | =tabularium-filter.el=    | 7.3 Filter, 7.4 Find/Replace                                            |
-  | =tabularium-aggregate.el= | 7.5 Aggregate Operations                                                |
-  | =tabularium-import.el=    | 8 Import and Export                                                     |
-  | =tabularium-join.el=      | 9 Joins                                                                 |
-  | =tabularium-pivot.el=     | 10 Pivots                                                               |
-- [ ] Hydra menus and the PostgreSQL backend as packages of their own, so every file of =tabularium= byte-compiles without =no-byte-compile=
-- [ ] Modeline and menus revision/updates
+- [X] Modularization into smaller files for easier maintenance, along the lines of magit, one file per section of =tabularium.el= as v0.7.0 numbers them:
+  | File                      | Sections                                                                                                        |
+  |---------------------------+-----------------------------------------------------------------------------------------------------------------|
+  | =tabularium.el=           | 11 UI Integration, 12 Provide, and the loading of the modules                                                   |
+  | =tabularium-core.el=      | 0 Prerequisites, 1 Foundation, the shared macros, 2.1 Database Connection, 2.2 Candidates, 2.3 Tables and Links |
+  | =tabularium-undo.el=      | 2.4 Undo and Redo, 2.5 Kill Ring System                                                                         |
+  | =tabularium-details.el=   | 2.6 Key Hints, 2.7 Display Ornamentation, 2.8 Details Buffers                                                   |
+  | =tabularium-registry.el=  | 3 Registry, less the wizard                                                                                     |
+  | =tabularium-wizard.el=    | 3.9 Database Creation Wizard, 3.10 Copying a Database                                                           |
+  | =tabularium-schema.el=    | 4.1–4.3 Schema Definition, File Operations, Commands; 4.5 Linked Tables                                         |
+  | =tabularium-compute.el=   | 4.4 Computed Columns                                                                                            |
+  | =tabularium-complete.el=  | 4.6 Completion, 4.7 Related Column Autofill                                                                     |
+  | =tabularium-highlight.el= | 4.8 Highlight Rules                                                                                             |
+  | =tabularium-view.el=      | 5 View and Navigation                                                                                           |
+  | =tabularium-entry.el=     | 6 Data Row                                                                                                      |
+  | =tabularium-edit.el=      | 7.1 Row Operations, 7.2 Column Operations, 7.6 Fill Operations                                                  |
+  | =tabularium-filter.el=    | 7.3 Filter, 7.4 Find/Replace                                                                                    |
+  | =tabularium-aggregate.el= | 7.5 Aggregate Operations                                                                                        |
+  | =tabularium-import.el=    | 8 Import and Export                                                                                             |
+  | =tabularium-join.el=      | 9 Joins                                                                                                         |
+  | =tabularium-pivot.el=     | 10 Pivots                                                                                                       |
+- [X] The Lisp files in =lisp/=, with the version and requirements in =tabularium.el= alone
+- [X] A manual, written in Org and built as Info and as one-page HTML
+- [X] Immutable keys: an assigned key never changes and is never reused, the order of the rows is declared by their data (=:default-sort= with several columns) or by an order column, and an ordinal numbers the rows as shown
+- [X] Scoped foreign keys, whose completion and validation are held to the parent rows of a shared grandparent
+- [X] Modeline and menus revision/updates
+- [X] Indices on foreign key columns
+- [X] One test file, organized by module
 
 ** Near future
 
+- [ ] The hydra menus and the PostgreSQL backend byte-compile without =no-byte-compile=, whether or not hydra and emacsql are installed
+- [ ] SQL console
+  - A buffer for typing SQL against the database of the current table, with the results shown in a table buffer
+  - A query that only reads runs at once.  A statement that writes goes around the schema's checks, the undo history, and the computed columns, so the console says so before it runs one, and then refreshes every view of a table it changed
+  - Goes through the generic functions of ~tabularium-db~, so the console serves PostgreSQL as soon as that backend exists
+
+- [ ] Preview pane
+  - A side window that shows the row at point in full, each label beside its value, and follows point as it moves
+  - Built on the forms of v0.7.1, which already line up labels and values and cut long values short
+
+- [ ] A working PostgreSQL backend (v0.9.0 or later)
+  - The core composes SQLite's dialect: =?= placeholders, =PRAGMA=, =sqlite_master=, =rowid=, =GLOB=, =AUTOINCREMENT=
+  - The dialect goes behind the generic functions of ~tabularium-db~, which the backend then implements in full, transactions and catalog included
+
+- [ ] Column rules by property
+  - Rules that select columns by what they are rather than what they hold: their type, computed or stored, a foreign key, auxiliary
+  - Kept in the list of filter rules beside the column rules by content, removed by =w=, and saved with views
+  - To settle first: which prevails when such a rule and =c h=, =c s=, or =~= disagree about a column
+
 - [ ] Audit Log / Diff
   - [ ] Track all changes over time
-  - [ ] View history for any entry
+  - [ ] View history for any row
   - [ ] Compare versions
 
 - [ ] Print/PDF Export
@@ -105,7 +135,7 @@ The following features are tentatively planned for future releases:
 
 - [ ] Frozen Columns
   - [ ] Pin leftmost columns so they stay visible while scrolling horizontally
-  - [ ] Requires working around tabulated-list-mode's single-line-per-row rendering (no native frozen-column concept)-—-likely an hscroll/overlay approach or a side-by-side window arrangement
+  - [ ] Requires working around tabulated-list-mode's single-line-per-row rendering (no native frozen-column concept)---likely an hscroll/overlay approach or a side-by-side window arrangement
 
 - [ ] Charts
   - [ ] Integration with gnuplot/GraphViz

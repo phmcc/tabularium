@@ -1,0 +1,26 @@
+#+TITLE: Import fixtures
+
+* Inventory
+
+#+NAME: inventory
+| id | item          | quantity | price | restocked  |
+|----+---------------+----------+-------+------------|
+|  1 | Notebook      |      120 |  2.40 | 2026-08-01 |
+|  2 | Pencil        |      500 |  0.35 | 2026-07-15 |
+|  3 | Stapler       |       14 | 12.99 | 2026-06-30 |
+|  4 | Binder clips  |      220 |  0.10 | 2026-08-12 |
+|  5 | Label tape    |       36 |  8.75 | 2026-05-20 |
+
+* Contacts
+
+#+NAME: contacts
+| id | name        | email               |
+|----+-------------+---------------------|
+|  1 | Alice Smith | alice@example.org   |
+|  2 | Bob Jones   | bob@example.org     |
+
+* No name
+
+| a | b |
+|---+---|
+| 1 | 2 |

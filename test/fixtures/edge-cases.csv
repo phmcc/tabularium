@@ -1,0 +1,7 @@
+id,name,city,note
+1,Alpha,Boston,
+2,Beta,,Has no city
+3,Gamma,Chicago,Plain note
+4,Delta,Denver,"Multi-line
+note continues here"
+5,Epsilon,Seattle,"Quote ""inside"" the note"
