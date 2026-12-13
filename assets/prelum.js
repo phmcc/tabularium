@@ -130,8 +130,11 @@
      with this script. */
   var hint = document.createElement("p");
   hint.className = "pr-keys";
-  [["n", "next"], ["p", "previous"], ["t", "contents"], ["i", "search"]].forEach(function (k, i) {
-    if (i) hint.appendChild(document.createTextNode(" \u00b7 "));
+  /* Two keys to a line: those that turn the page, then those that
+     leave it for the contents or the index. */
+  [["n", "next"], ["p", "previous"], ["t", "contents"], ["i", "index"]].forEach(function (k, i) {
+    if (i === 2) hint.appendChild(document.createElement("br"));
+    else if (i) hint.appendChild(document.createTextNode(" \u00b7 "));
     hint.appendChild(text("kbd", "", k[0]));
     hint.appendChild(document.createTextNode(" " + k[1]));
   });
