@@ -9,7 +9,7 @@
 #+HTML:   </picture>
 #+HTML: </p>
 
-*Tabularium* is a system for the entry, inspection, and management of structured data within GNU Emacs.  Its data reside in SQL databases, and its interface consists of ordinary Emacs buffers: a tabular view of each table, a form for each row, and a registry of every known database.  It is intended for datasets of thousands to hundreds of thousands of rows, such as research registries, case logs, inventories, ledgers, and other databases in which structure is known in advance or is worth explicit declaration.
+*Tabularium* is a package for the entry, inspection, and management of structured data within GNU Emacs.  Its data reside in SQL databases, and its interface consists of ordinary Emacs buffers: a tabular view of each table, a form for each row, and a registry of every known database.  It is intended for datasets of thousands to hundreds of thousands of rows, such as research registries, case logs, inventories, ledgers, and other databases in which structure is known in advance or is worth explicit declaration.
 
 #+HTML: <p align="center">
 #+HTML:   <img src="doc/img/screenshots/overview.png" alt="Tabularium filling the screen: the cases of an operations log, filtered, sorted, and colored by five highlight rules, with a frozen row and three marked rows; beside them, the form of one case and the list of the highlight rules" width="100%">
